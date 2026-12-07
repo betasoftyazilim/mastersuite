@@ -12,6 +12,7 @@ Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Codex) prov
   - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, ~84% schema token reduction).
 - **Live Browser & UI/UX Engineering:**
   - `vercel-labs/agent-browser` integration (`agent_browser_open`, `agent_browser_snapshot` with `@e1`/`@e2` refs, `agent_browser_smoke` for 375px/1280px overflow, broken images & console errors).
+  - Microsoft **Playwright MCP** (`@playwright/mcp`) bundled in `.mcp.json` for accessibility-tree E2E browser workflows.
   - `design_dna_extract(url)` for palette, font, radius, and CSS variable extraction.
   - `audit_ui` (`ui.js`): Bootstrap 5 grid lint, WCAG 2.2 AA contrast/focus, AI-cliché humanness check, and **Zero Inline CSS/JS + Semantic HTML5** enforcement (`style=""`, `<style>`, `on*=`, inline `<script>`).
 - **SEO, Schema.org & PageSpeed (`pagespeed.web.dev`):**
