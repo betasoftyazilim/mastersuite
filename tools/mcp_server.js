@@ -237,8 +237,33 @@ for (const mod of ['fs_tools', 'shell_tools', 'web_tools', 'browser_tools', 'age
   }
 }
 const BUILTIN_BY_NAME = new Map(BUILTIN.map((t) => [t.name, t]));
-const SCHEMA_BY_NAME = new Map([...BUILTIN, ...MODULE_TOOLS].map((t) => [t.name, t.inputSchema]));
-const ALL_TOOLS = [...BUILTIN, ...MODULE_TOOLS].map(trimDef);
+const LITE_META_TOOLS = [
+  {
+    name: 'tool_search',
+    description: 'Search hidden MCP tools by keyword and return matching tool schemas.',
+    annotations: RO,
+    inputSchema: S({ query: str('Keyword or tool prefix') }, ['query']),
+    run: (a) => {
+      const q = String(a.query || '').toLowerCase();
+      const hits = ALL_TOOLS.filter((t) => t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)).slice(0, 12);
+      return JSON.stringify(hits, null, 2);
+    }
+  },
+  {
+    name: 'tool_exec',
+    description: 'Execute any master-suite tool discovered via tool_search by name and arguments.',
+    annotations: RW,
+    inputSchema: S({ name: str('Target tool name'), arguments: { type: 'object', description: 'Tool arguments object' } }, ['name']),
+    run: (a, signal) => handleToolCall(posArg(a.name, 'name'), a.arguments || {}, signal)
+  }
+];
+for (const mt of LITE_META_TOOLS) BUILTIN_BY_NAME.set(mt.name, mt);
+const ALL_RAW_TOOLS = [...BUILTIN, ...MODULE_TOOLS];
+const SCHEMA_BY_NAME = new Map([...ALL_RAW_TOOLS, ...LITE_META_TOOLS].map((t) => [t.name, t.inputSchema]));
+const ALL_TOOLS = ALL_RAW_TOOLS.map(trimDef);
+const LITE_CORE_NAMES = new Set(['route_task', 'plan_task', 'fs_read', 'fs_edit', 'fs_write', 'fs_grep', 'shell_run', 'verify_code', 'tool_search', 'tool_exec']);
+const LITE_TOOLS = [...ALL_TOOLS, ...LITE_META_TOOLS.map(trimDef)].filter((t) => LITE_CORE_NAMES.has(t.name));
+const LISTED_TOOLS = process.env.MASTER_SUITE_LITE === '1' ? LITE_TOOLS : ALL_TOOLS;
 // tools that bound their own output (a max_chars/limit argument or a budgeted result) are not cut a second time
 const EXEMPT_FROM_COMPACT = new Set(['fs_read', 'fs_grep', 'fs_glob', 'fs_list', 'get_domain_guidance', 'shell_run', 'shell_output', 'web_fetch', 'browser_read_page', 'browser_get_text', 'browser_eval', 'browser_network']);
 
@@ -305,7 +330,7 @@ async function handleMessage(msg) {
         });
       }
       case 'ping': return okResp(id, {});
-      case 'tools/list': return okResp(id, { tools: ALL_TOOLS });
+      case 'tools/list': return okResp(id, { tools: LISTED_TOOLS });
       // not declared in capabilities, but answered empty so a probing client never sees an error
       case 'resources/list': return okResp(id, { resources: [] });
       case 'prompts/list': return okResp(id, { prompts: [] });

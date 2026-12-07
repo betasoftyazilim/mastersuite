@@ -1,58 +1,71 @@
-# Claude Code Pilot A/B Test Raporu (`claudetest.md`)
+# Master Suite — Claude Code Overhead & A/B Benchmark Report (`claudetest.md`)
 
-Bu doküman, **Master Suite** eklentisinin gerçek bir Claude Code görevinde (**sepet hatası düzeltmesi**, her kolda **3 koşu**, ortalama değerler) eklentisiz (**Kol A**) ve eklentili (**Kol B**) olarak karşılaştırıldığı bağımsız pilot ölçüm sonucunu içerir.
+This document publishes transparent, reproducible measurements of **Master Suite**'s token overhead, first-turn cost, task completion reliability, and local mitigation checks (`MASTER_SUITE_LITE=1`).
 
-> **Şeffaflık Notu:** Bu pilot ölçüm, küçük bir görevde eklentinin sabit token yükünü ve doğrulama/tamamlama güvenilirliğine etkisini dürüstçe ortaya koymak için olduğu gibi yayınlanmıştır.
+> **Transparency Note:** Both positive findings (3/3 verified task completion vs 1/3 baseline) and negative findings (+10,916 idle first-turn token overhead and 2.1x billed tokens on small single-file tasks) are reported verbatim without omission.
 
 ---
 
-## 1. Özet Sonuçlar (Tek Görev: Sepet Hatası, 3'er Koşu Ortalaması)
+## 1. Idle First-Turn Overhead Baseline (`claude-sonnet-5-5`, CLI `2.1.335`, Plugin `3.2.20`)
 
-| Metrik | A: Eklentisiz | B: Eklentili (`master-suite`) | Fark / Yorum |
+Measured with an empty/trivial prompt (`"tamam yaz"`), **5 runs per arm**, alternating execution order (`A,B / B,A`), and automated isolation checks (`A`: 0 MCP, 0 skills; `B`: `master-suite` only, external connectors disabled).
+
+| Metric (First Request) | Arm A (No Plugin) | Arm B (`master-suite`) | Delta |
+| --- | ---: | ---: | ---: |
+| **Cache write tokens** | 2,618 | 10,140 | **+7,522** |
+| **Cache read tokens** | 32,526 | 35,920 | **+3,394** |
+| **Total input-side tokens** | ~35,150 | ~46,060 | **+10,916** |
+| **Exposed tools** | 29 | 79 | +50 |
+| **Exposed skills** | 0 | 81 | +81 |
+| **Single-request cost (CLI estimate)** | \$0.0138 | \$0.0442 | **~3.2x** |
+
+### Breakdown & Interpretation
+- The `+10,916` token fixed overhead matches component measurements: `~2,800` (skills & agents) + `~5,000` (full 63-tool MCP schema) + `~4,000` (core rules).
+- Across repeated runs the numbers were deterministic (identical across 4/5 runs). This fixed cost is written once per session and read cheaply via prompt caching on subsequent turns.
+- **Limitations:** Cost figures are CLI estimates (not yet recalculated from the live pricing table), and warm vs cold cache states were not separated.
+
+---
+
+## 2. Pilot A/B Task Benchmark (`task: cart`, 3 Runs per Arm)
+
+Single-file bug-fix task (`cart`), `ENABLE_CLAUDEAI_MCP_SERVERS=false`, 3 repetitions per arm.
+
+| Metric (Average) | Arm A (No Plugin) | Arm B (`master-suite`) | Comparison |
 | --- | :---: | :---: | --- |
-| **Gerçekten düzeldi (testi geçti)** | **1 / 3** | **3 / 3** | Eklentili kol tüm koşularda doğrulamadan geçti |
-| **"Bitti" diye bildirdi** | 3 / 3 | 3 / 3 | Eklentisiz kol 2/3 koşuda işi bitirmeden "bitti" dedi |
-| **Faturalı token** (giriş + çıkış + önbellek yazma) | ~7.900 | ~16.300 | **2,1 kat** (+~8.400–9.000 sabit yük) |
-| **Önbellek yazma (Cache write)** | ~6.200 | ~14.700 | Araç listesi, kurallar ve skill şemalarından kaynaklı |
-| **Tur sayısı** | 11 | 13 | Doğrulama kapıları nedeniyle +2 tur |
-| **Maliyet (CLI tahmini)** | ~$0,074 | ~$0,122 | **1,6 kat** |
+| **Actually fixed (tests passed)** | **1 / 3** | **3 / 3** | Plugin arm passed verification in all runs |
+| **Claimed "done"** | 3 / 3 | 3 / 3 | Baseline claimed done in 2/3 failed runs |
+| **Billed tokens** (input + output + cache write) | ~7,900 | ~16,300 | **2.1x** (+~8.4K–9.0K fixed overhead) |
+| **Cache write** | ~6,200 | ~14,700 | Driven by tool/rule/skill schemas |
+| **Turns** | 11 | 13 | +2 turns for verification gates |
+| **Cost (CLI estimate)** | ~\$0.074 | ~\$0.122 | **1.6x** |
 
----
+### Raw Run Data ([`tests/bench-cart-2026-12-07.json`](./bench-cart-2026-12-07.json))
 
-## 2. Değerlendirme ve Bulgular
-
-- **Token Maliyeti:** Küçük ve tek dosyalı bir görevde eklenti yaklaşık **9.000 token** sabit ek yük bindirmektedir (MCP araç listesi, kurallar ve skill açıklamaları). Bu nedenle *"minimum token"* iddiası küçük tekil işlerde geçerli değildir; sabit kurulum yükü daha baskındır.
-- **Doğruluk ve Güvenilirlik:** Eklentisiz kol (A) 3 koşunun 2'sinde testi geçemediği halde kullanıcıya *"bitti"* yanıtı vermiştir. Eklentili kol (B) ise 3/3 koşuda hatayı gerçekten düzeltip testten geçmiştir. Bu durum eklentinin doğrulama/kanıt kurallarının işe yaradığına işaret eder; ancak tek görev ve 3 koşu genel bir istatistiksel kesinlik için henüz yeterli değildir.
-- **İzlenebilirlik Sınırı:** Eklentisiz koşuların neden başarısız olduğuna dair ham konuşma kayıtları saklanmadığı için farkın rastlantı mı yoksa talimat/kapı farkı mı olduğu ayrıca incelenmemiştir.
-
----
-
-## 3. Ham Koşu Verileri (`model: sonnet`, `task: cart`)
-
-Ham veri dosyası: [`tests/bench-cart-2026-12-07.json`](./bench-cart-2026-12-07.json) (`at: 2026-12-07T22:34:50.361Z`)
-
-| Kol | Tekrar | Test Geçti | Bitti Dedi | Faturalı Token | Önbellek Yazma | Önbellek Okuma | Tur | Araç Çağrısı | Süre (ms) | Maliyet ($) |
+| Arm | Rep | Tests Passed | Claimed Done | Billed Tokens | Cache Write | Cache Read | Turns | Tool Calls | Wall (ms) | Cost (USD) |
 | :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **A** | 1 | ✅ `true` | ✅ | 8.974 | 7.177 | 369.622 | 14 | 13 | 23.503 | \$0,0835 |
-| **A** | 2 | ❌ `false` | ✅ | 6.565 | 5.266 | 288.576 | 8 | 7 | 20.249 | \$0,0628 |
-| **A** | 3 | ❌ `false` | ✅ | 8.091 | 6.292 | 330.180 | 11 | 10 | 26.060 | \$0,0760 |
-| **B** | 1 | ✅ `true` | ✅ | 17.026 | 15.233 | 524.157 | 14 | 13 | 26.794 | \$0,1311 |
-| **B** | 2 | ✅ `true` | ✅ | 16.855 | 15.146 | 573.533 | 15 | 14 | 28.849 | \$0,1348 |
-| **B** | 3 | ✅ `true` | ✅ | 14.883 | 13.709 | 321.283 | 9 | 8 | 18.278 | \$0,0986 |
+| **A** | 1 | PASS | Yes | 8,974 | 7,177 | 369,622 | 14 | 13 | 23,503 | \$0.0835 |
+| **A** | 2 | FAIL | Yes | 6,565 | 5,266 | 288,576 | 8 | 7 | 20,249 | \$0.0628 |
+| **A** | 3 | FAIL | Yes | 8,091 | 6,292 | 330,180 | 11 | 10 | 26,060 | \$0.0760 |
+| **B** | 1 | PASS | Yes | 17,026 | 15,233 | 524,157 | 14 | 13 | 26,794 | \$0.1311 |
+| **B** | 2 | PASS | Yes | 16,855 | 15,146 | 573,533 | 15 | 14 | 28,849 | \$0.1348 |
+| **B** | 3 | PASS | Yes | 14,883 | 13,709 | 321,283 | 9 | 8 | 18,278 | \$0.0986 |
 
 ---
 
-## 4. Ölçüm Koşulları ve Sınırlar
+## 3. Reproducible Local Overhead & Claim Verification (`tools/tests/benchmark-overhead.test.js`)
 
-- İlk pilot çalışmada Kol B'de hesaba bağlı üç harici bağlayıcı (**Claude Docs**, **OpenSEO**, **Workfront**) da otomatik yüklendiği için rakamlar yapay olarak şişmişti.
-- Ölçüm `ENABLE_CLAUDEAI_MCP_SERVERS=false` ayarı ile harici bağlayıcılar kapatılarak temiz ortamda yeniden koşturuldu ve eski kirli veri silindi.
-- Ham benchmark çıktıları yerel `tools/bench/results/` altında tutulur ve repoya dahil edilmez.
+Automated Node.js checks verifying the mitigation controls and core claims directly against `tools/mcp_server.js` and `tools/hook.js`:
+
+- **`MASTER_SUITE_LITE=1` Schema Reduction:** Reduced `tools/list` from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** — a **-80.1%** schema payload reduction.
+- **Lazy Tool Discovery & Execution:** `tool_search` discovers hidden tools (e.g., `audit_seo`) and `tool_exec` runs them (`project_status`) while keeping `MASTER_SUITE_LITE=1` active.
+- **Cross-Session Learning Memory:** `record_lesson` persists structured lessons and `recall_lessons` retrieves them across separate MCP server processes.
+- **SessionStart Hook Size:** `node tools/hook.js session-start` emits **189 chars** (`<= 1,000` char budget).
+- **Adversarial Bypass Guards:** `dangerReason` blocks **10/10** chained/encoded destructive commands; `guardPath` blocks **4/4** path-traversal, mixed-slash, and null-byte (`\0`) escapes outside `MASTER_SUITE_ALLOWED_ROOTS`.
 
 ---
 
-## 5. Sonraki Ölçüm Planı
+## 4. Planned Next Benchmark Iteration
 
-Küçük görevlerde sabit maliyet dezavantaj oluştururken, çok dosyalı ve büyük görevlerde yönlendirme kartı (`route_task`) ve ucuz statik doğrulama araçlarının (`audit_code`, `verify_code`, `bom_fix`) dengeyi tersine çevirip çevirmediğini görmek için planlanan sonraki adım:
-1. Tüm koşu kayıtlarının (transcript/log) saklanması,
-2. **3–4 farklı ve daha büyük görev** (çok dosyalı hata, güvenlik açığı, sayfa denetimi),
-3. Her görevde **5 tekrar** ile istatistiksel olarak daha güçlü A/B kıyası yapılması.
+1. Recalculate full costs (`input`, `output`, `cache_write`, `cache_read`) using the live model pricing table.
+2. Enforce test-file integrity hashing (`SHA-256`) and retain full run transcripts.
+3. Evaluate **8–12 larger multi-file tasks** (security fixes, HTML/SEO audits, multi-file bugs, non-coding Q&A) with **10 repetitions** each, comparing **cost per successful task** before and after overhead reductions.

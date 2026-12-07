@@ -78,6 +78,7 @@ function allowedRoots() {
 
 function resolvePath(p) {
   if (!p || typeof p !== 'string') throw new Error('"path" parametresi zorunlu');
+  if (p.includes('\0')) throw new Error('Geçersiz yol: null bayt içeremez');
   const expanded = p === '~' || p.startsWith('~/') || p.startsWith('~\\') ? path.join(os.homedir(), p.slice(1)) : p;
   const abs = path.resolve(expanded);
   const roots = allowedRoots();
@@ -93,6 +94,7 @@ function resolvePath(p) {
 
 /** Path argument of a check tool: untouched without a sandbox, otherwise resolved and confined like fs_*. */
 function guardPath(p) {
+  if (typeof p === 'string' && p.includes('\0')) throw new Error('Geçersiz yol: null bayt içeremez');
   return typeof p === 'string' && p && allowedRoots().length ? resolvePath(p) : p;
 }
 
