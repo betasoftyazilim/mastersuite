@@ -10,7 +10,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Read|Edit|Write|MultiEdit|mcp__.*__fs_(read|write|edit)",
+        "matcher": "^(Read|Edit|Write|MultiEdit|NotebookEdit|mcp__(plugin_master-suite_)?master-suite__fs_(read|write|edit))$",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/hook.js\" post", "timeout": 10 }
         ]

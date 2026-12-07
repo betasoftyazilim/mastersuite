@@ -117,9 +117,15 @@ pip install ruff sqlfluff
 
 ---
 
-## Verification & Maintenance
+## Verification & Test Report
+
+See the full, reproducible test report in [`tests/README.md`](./tests/README.md) (**271 PASS, 0 FAIL, 1 SKIP** across MCP protocol/security, static audits, routing, and hygiene):
 
 ```bash
+node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js
+node tools/tests/skill-routing-regression.js
+node tools/tests/audits.test.js
+node tools/tests/mcp.test.js
 node tools/validate.js orchestration
 node tools/verify.js tools/mcp_server.js
 node tools/lint.js --list

@@ -280,15 +280,6 @@ const markerNames = () => new Set(ADAPTERS.flatMap((a) => a.markers || []));
 
 /** Executable for a spec. On Windows only runnable entries count (.exe/.com/.cmd/.bat): the extensionless npm/composer shims are sh scripts. */
 function which(spec, cwd) {
-  const compBin = path.resolve(__dirname, '..', 'companents', 'bin');
-  for (const dir of [compBin, BUNDLED_BIN]) {
-    for (const exe of spec.exes || [spec.exe]) {
-      const base = path.join(dir, exe);
-      for (const cand of WIN ? [base, base + '.exe', base + '.com', base + '.cmd', base + '.bat'] : [base]) {
-        if (fs.existsSync(cand)) return cand;
-      }
-    }
-  }
   for (const l of spec.local || []) {
     const p = path.join(cwd, ...l.split('/'));
     for (const cand of WIN ? [p + '.bat', p + '.cmd', p + '.exe'] : [p]) if (fs.existsSync(cand)) return cand;
@@ -299,8 +290,20 @@ function which(spec, cwd) {
     const lines = r.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     if (!WIN) { if (lines[0]) return lines[0]; continue; }
     const rank = (p) => { const e = path.extname(p).toLowerCase(); return e === '.exe' ? 0 : e === '.com' ? 1 : (e === '.cmd' || e === '.bat') ? 2 : 9; };
-    const best = lines.filter((p) => rank(p) < 9).sort((a, b) => rank(a) - rank(b))[0];
+    const runnable = lines.filter((p) => rank(p) < 9);
+    if (!runnable.length) continue;
+    const firstDir = path.dirname(runnable[0]).toLowerCase();
+    const best = runnable.filter((p) => path.dirname(p).toLowerCase() === firstDir).sort((a, b) => rank(a) - rank(b))[0];
     if (best) return best;
+  }
+  const compBin = path.resolve(__dirname, '..', 'companents', 'bin');
+  for (const dir of [compBin, BUNDLED_BIN]) {
+    for (const exe of spec.exes || [spec.exe]) {
+      const base = path.join(dir, exe);
+      for (const cand of WIN ? [base + '.exe', base + '.com', base + '.cmd', base + '.bat'] : [base]) {
+        if (fs.existsSync(cand)) return cand;
+      }
+    }
   }
   return null;
 }

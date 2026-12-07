@@ -21,7 +21,13 @@ jobs:
         run: node tools/validate.js orchestration
       - name: Check UTF-8 BOM & Encoding
         run: node tools/bom.js tools rules agents README.md package.json
-      - name: Run Core Unit Tests
-        run: node --test tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js
+      - name: Run Unit & Hygiene Tests
+        run: node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js
+      - name: Run Audits Tests
+        run: node tools/tests/audits.test.js
+      - name: Run MCP Server & Hook Tests
+        run: node tools/tests/mcp.test.js
+      - name: Run Skill Routing Regression
+        run: node tools/tests/skill-routing-regression.js
       - name: Verify MCP Server Boot & Tool Count
         run: node -e "const {spawnSync}=require('child_process'); const r=spawnSync(process.execPath,['tools/mcp_server.js'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'}); const t=JSON.parse(r.stdout.trim()).result.tools; if(t.length<50) process.exit(1); console.log('MCP_TOOLS_OK:', t.length);"

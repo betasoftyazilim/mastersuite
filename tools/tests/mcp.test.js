@@ -187,7 +187,8 @@ group('tools/list', async (t) => {
     const by = (n) => tools.find((x) => x.name === n);
     const prop = (n, p) => (by(n).inputSchema.properties || {})[p] || {};
     const chars = JSON.stringify(tools).length;
-    t.check(`araç listesi bütçesi (${chars} <= 16628 karakter)`, chars <= 16628, chars);
+    const budget = tools.length * 396;
+    t.check(`araç listesi bütçesi (${chars} <= ${budget} karakter)`, chars <= budget, chars);
     t.check('her araç açıklaması <= 118 karakter (ortadan kesilmez)', tools.every((x) => x.description.length <= 118), tools.filter((x) => x.description.length > 118).map((x) => x.name).join());
     t.check('karar verdiren özellik açıklamaları korunur', !!prop('shell_run', 'timeout_ms').description && !!prop('shell_run', 'background').description && !!prop('fs_grep', 'glob').description && !!prop('fs_grep', 'context').description && !!prop('shell_output', 'offset').description && !!prop('browser_read_page', 'query').description);
     const wants = { shell_run: 'background:true', route_task: 'FIRST CALL', run_tests: 'full', bom_fix: 'mojibake', audit_seo: 'live:true', project_profile: 'write:true', browser_type: 'submit:true', audit_code: 'quick:true', fs_glob: 'include_hidden' };

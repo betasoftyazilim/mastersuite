@@ -119,8 +119,12 @@ function isBomStrict(file) {
 function killTree(pid) {
   if (!pid) return;
   try {
-    if (IS_WIN) spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
-    else {
+    if (IS_WIN) {
+      const r = spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
+      if (r.error || r.status !== 0) {
+        try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
+      }
+    } else {
       try { process.kill(-pid, 'SIGKILL'); } catch { process.kill(pid, 'SIGKILL'); }
     }
   } catch { /* already gone */ }
