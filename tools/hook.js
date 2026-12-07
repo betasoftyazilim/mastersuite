@@ -196,6 +196,22 @@ function post(input) {
         }
         if (claim(sid, rel)) notes.push(block);
       }
+      const lessonKey = 'lessons-' + hit.domain;
+      if (!fs.existsSync(flagFile(sid, lessonKey)) && claim(sid, lessonKey)) {
+        const lf = path.join(os.homedir(), '.master-suite', 'lessons.json');
+        if (fs.existsSync(lf)) {
+          try {
+            const all = JSON.parse(noBom(fs.readFileSync(lf, 'utf8')));
+            const matched = (Array.isArray(all) ? all : [])
+              .filter((l) => String(l.category || '').toLowerCase() === hit.domain.toLowerCase())
+              .sort((a, b) => (b.hits || 0) - (a.hits || 0))
+              .slice(0, 3);
+            if (matched.length) {
+              notes.push(`[master-suite learned lessons for ${hit.domain} — avoid repeating]\n` + matched.map((l) => `- ${l.symptom} -> ${l.fix}`).join('\n'));
+            }
+          } catch { /* ignore */ }
+        }
+      }
       pruneOldState();
     }
   }

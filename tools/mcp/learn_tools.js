@@ -58,6 +58,12 @@ function loadLessons() {
 function saveLessons(list) {
   fs.mkdirSync(STORE_DIR, { recursive: true });
   fs.writeFileSync(STORE_FILE, JSON.stringify(list, null, 2), 'utf8');
+  const promoted = list.filter((l) => (Number(l.hits) || 1) >= 2);
+  if (promoted.length) {
+    const md = '# Promoted Guardrail Rules (Auto-generated from recurring mistakes)\n\n'
+      + promoted.map((l) => `- **[${l.category}]** ${l.symptom} -> ${l.fix} (hits: ${l.hits})`).join('\n') + '\n';
+    fs.writeFileSync(path.join(STORE_DIR, 'promoted_rules.md'), md, 'utf8');
+  }
 }
 
 const S = (properties, required = []) => ({ type: 'object', properties, ...(required.length ? { required } : {}) });
