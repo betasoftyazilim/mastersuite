@@ -1,0 +1,79 @@
+# Master Suite — Minimum-Token Engineering, UI/UX, SEO & Security Plugin
+
+Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Codex) providing **61 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
+
+---
+
+## Core Capabilities
+
+- **Token Optimization:**
+  - `MASTER_SUITE_MAX_CHARS=4000` (default output cap with automatic spill-to-file).
+  - `MAX_RULES_CHARS=4500` one-time per-domain rule injection via `tools/hook.js`.
+  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, ~84% schema token reduction).
+- **Live Browser & UI/UX Engineering:**
+  - `vercel-labs/agent-browser` integration (`agent_browser_open`, `agent_browser_snapshot` with `@e1`/`@e2` refs, `agent_browser_smoke` for 375px/1280px overflow, broken images & console errors).
+  - `design_dna_extract(url)` for palette, font, radius, and CSS variable extraction.
+  - `audit_ui` (`ui.js`): Bootstrap 5 grid lint, WCAG 2.2 AA contrast/focus, AI-cliché humanness check, and **Zero Inline CSS/JS + Semantic HTML5** enforcement (`style=""`, `<style>`, `on*=`, inline `<script>`).
+- **SEO, Schema.org & PageSpeed (`pagespeed.web.dev`):**
+  - `audit_seo` (`seo.js`): 14 KB initial-payload budget, Meta/Canonical, Open Graph & Twitter Cards, JSON-LD `@graph` validation (with 2025–2026 deprecated type warnings), `vitals`, `geo`, and live PageSpeed Insights v5 API (`psi.js`).
+- **OWASP Top 10:2025 & SAST Security:**
+  - `rules/security.md` (OWASP 2025 A01–A10, Project CodeGuard, Supply Chain A03, Fail-Closed A10).
+  - `audit_security` & `scan_code` + `run_linters` (`gitleaks`, `trivy`, `phpstan`, `php-cs-fixer`, `composer-audit`, `biome`, `htmlhint`, `ruff`, `sqlfluff`, `clippy`, `actionlint`, `hadolint`, `shellcheck`).
+  - Instant `PostToolUse` hook (`hook.js`) for BOM removal, syntax checking, secret leak detection, and prompt-injection scanning.
+- **Developer Power Tools & Self-Improving Memory:**
+  - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`).
+  - `recall_lessons` & `record_lesson` backed by global `~/.master-suite/lessons.json`.
+  - Built-in workflows: `tdd`, `handoff`, `verification-before-completion`, `systematic-debugging`, `self-improvement`, `security-audit`.
+
+---
+
+## Directory Structure
+
+```text
+master-suite/
+├── .claude-plugin/plugin.json   Plugin manifest (name: master-suite)
+├── .mcp.json                    Local MCP server config (tools/mcp_server.js)
+├── agents/                      Specialized agent definitions
+├── skills/                      Modular SKILL.md hubs + skills_manifest.md
+├── rules/                       core.md + per-domain rules (html, design, security, php, python, typescript, net, go, rust...)
+├── schema/                      orchestration.json & domain schemas
+├── hooks/hooks.json             SessionStart memory + PostToolUse quality/BOM/security gates
+├── companents/                  Local shared runtime bins (bin/), package caches (cache/), and libs (libs/)
+└── tools/                       mcp_server.js, CLI auditors (verify, ui, seo, security, lint, bom), and tests/
+```
+
+---
+
+## Quick Setup
+
+1. Register the MCP server in your client (`mcp_config.json` or `.mcp.json`):
+   ```json
+   {
+     "mcpServers": {
+       "master-suite": {
+         "command": "node",
+         "args": ["./tools/mcp_server.js"],
+         "env": {
+           "MASTER_SUITE_MAX_CHARS": "4000"
+         }
+       }
+     }
+   }
+   ```
+   *(Add `"MASTER_SUITE_LITE": "1"` for minimal 10-tool startup with `tool_search` + `tool_exec`.)*
+
+2. Optional global CLI dependencies for full linter/browser power:
+   ```bash
+   npm install -g agent-browser repomix @ast-grep/cli @biomejs/biome htmlhint skills
+   ```
+
+---
+
+## Verification & Maintenance
+
+```bash
+node tools/validate.js orchestration
+node tools/verify.js tools/mcp_server.js
+node tools/lint.js --list
+node skills/skills_manifest_builder.js --write
+```

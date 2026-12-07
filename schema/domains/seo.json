@@ -1,0 +1,92 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "seo",
+  "skill": "skills/seotools/SKILL.md",
+  "description": "Enterprise Technical SEO, Core Web Vitals, Schema.org JSON-LD, Robots/Sitemap, Log Crawl Budget, SERP Domination, Fast Ping, Featured Snippet Bait, Low-Hanging Fruits, Entity Graph & 28-Module SEOTools Suite.",
+  "layers": [
+    {
+      "id": "technical-seo",
+      "responsibility": "18-engine audit, 14KB initial payload budget, canonical, hreflang, indexation directives, redirects, security headers",
+      "owns": ["robots.txt", "sitemap*.xml", "guncelleme/**", ".htaccess", "nginx.conf"]
+    },
+    {
+      "id": "structured-data",
+      "responsibility": "Schema.org JSON-LD generation, Microdata & OpenGraph Rich Results AST extraction, Entity sameAs knowledge graph",
+      "owns": ["**/*schema*.json", "**/*jsonld*", "**/*.html"]
+    },
+    {
+      "id": "core-web-vitals",
+      "responsibility": "Lighthouse CI, Core Web Vitals (LCP, CLS, INP) asset budgets and render-blocking mitigation",
+      "owns": ["lighthouserc*.json", "**/*.html", "**/*.css", "**/*.js"]
+    },
+    {
+      "id": "ranking-and-traffic",
+      "responsibility": "SERP Ranking Score Booster, fast indexing pings, position zero snippet bait, low-hanging fruits GSC quick wins, dwell time optimization, topic cluster authority and information gain",
+      "owns": ["**/*gsc*.json", "**/*serp*.json", "docs/seo/**"]
+    },
+    {
+      "id": "crawler-and-logs",
+      "responsibility": "GoAccess web access log parsing, Googlebot crawl frequency, crawl budget waste prevention and IndexNow instant push",
+      "owns": ["**/access.log", "**/logs/**"]
+    },
+    {
+      "id": "content-and-semantics",
+      "responsibility": "Trafilatura boilerplate stripping, word count, readability, keyword density, headings hierarchy, image alt and GEO/AEO optimization",
+      "owns": ["**/*.html", "**/*.php", "**/*.md", "llms*.txt"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "seo-expert",
+      "agent": "seo-expert",
+      "responsibility": "Engine V3.0 SEO/GEO/AEO audits, 28-tool SEOTools execution, SERP Domination, Fast Indexing, Featured Snippet Baiting, Low-Hanging Fruit Traffic Booster, Dwell Time and Topic Cluster authority.",
+      "how": [
+        "node tools/seo.js <url> [--live]",
+        "node tools/seotools.js serp_score <hedef_url> [--keyword=...]",
+        "node tools/seotools.js ping <url> [--sitemap=...]",
+        "node tools/seotools.js snippet_optimizer <url|dosya> [--title=...]",
+        "node tools/seotools.js low_hanging_fruits [gsc_data]",
+        "node tools/seotools.js dwell_time <url|dosya>",
+        "node tools/seotools.js entity_graph <url|dosya>",
+        "node tools/seotools.js information_gain <url|dosya>",
+        "node tools/seotools.js topic_cluster <url|dosya> [--keyword=...]",
+        "node tools/seotools.js advertools [robots|sitemap|serp]",
+        "node tools/seotools.js lighthouse <url> [--lhci]",
+        "node tools/seotools.js extruct <url|dosya>",
+        "node tools/seotools.js goaccess <log_dosyasi>",
+        "node tools/seotools.js gsc <veri_veya_url>",
+        "node tools/seotools.js serp <sorgu>",
+        "node tools/seotools.js trafilatura <url|dosya>",
+        "node tools/seotools.js broken_links <url|dosya>",
+        "node tools/seotools.js redirects <url>",
+        "node tools/seotools.js indexnow <host> <key> [urls]",
+        "node tools/seotools.js hreflang <url|dosya>",
+        "node tools/seotools.js canonical <url|dosya>",
+        "node tools/seotools.js headings <url|dosya>",
+        "node tools/seotools.js images <url|dosya>",
+        "node tools/seotools.js security_headers <url>",
+        "node tools/seotools.js sitemap_generator <baseUrl>",
+        "node tools/seotools.js llms_txt <dosya|url>",
+        "node tools/seotools.js readability <url|dosya>",
+        "node tools/seotools.js keywords <url|dosya> --keyword=...",
+        "node tools/seotools.js geo_aeo <url|dosya>",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": [
+    "SERP Sıralama Puanının en az 85+ olması (serp_score_booster.js)",
+    "Tek H1 ve atlamasız başlık hiyerarşisi (headings.js / seo.js --only headings)",
+    "JSON-LD ve OpenGraph doğruluğu (extruct.js / seo.js --only schema,social)",
+    "robots.txt ve sitemap.xml uyumluluğu (advertools.js robots/sitemap)",
+    "Core Web Vitals kriterleri LCP <= 2.5s, CLS <= 0.1, INP <= 200ms (lighthouse.js)",
+    "Googlebot crawl loglarında 4xx/5xx hatasız tarama bütçesi (goaccess.js)",
+    "İç ve dış bağlantılarda kırık link olmaması ve tanımlı çapa metinleri (broken_links.js)",
+    "Görsellerde alt etiketi ve CLS önleyici width/height boyutları (images.js)",
+    "Kanonik URL'nin self-referencing ve HTTPS olması (canonical.js)",
+    "İçerik anahtar kelime yoğunluğunun %1-%3 bandında olması ve ceza riski taşımaması (keywords.js)",
+    "Google Information Gain için en az 2 özgün veri/vaka veya karşılaştırma tablosu bulunması (information_gain.js)",
+    "CTR kancalı başlık ve 40-50 kelimelik Featured Snippet bait özet paragrafı bulunması (snippet_optimizer.js)",
+    "Dwell time için ilk ekranda kanca ve interaktif öğelerin bulunması (dwell_time_optimizer.js)"
+  ]
+}

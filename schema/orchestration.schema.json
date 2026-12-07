@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://master-suite.local/schema/orchestration.schema.json",
+  "title": "master-suite orchestration schema v3",
+  "description": "Task-driven routing contract. A free-text task and/or file paths resolve to an INTENT, one or more DOMAINS, and from there to the skill module, agents, tools and rules to use; multi-step work is turned into a plan from PLAN TEMPLATES that the project-manager agent expands. Consumed by tools/route.js (route_task), tools/project.js plan (plan_task) and checked by tools/validate.js orchestration.",
+  "type": "object",
+  "required": ["project", "version", "tokenPolicy", "rules", "qualityGates", "agents", "domains", "intents", "planTemplates", "routing_rules", "workflow"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "project": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "SemVer of this orchestration data." },
+    "description": { "type": "string" },
+
+    "tokenPolicy": {
+      "type": "object",
+      "description": "Minimum-token operating rules every agent and tool follows.",
+      "required": ["principle", "loadOrder", "caps", "tierModels", "memory"],
+      "additionalProperties": false,
+      "properties": {
+        "principle": { "type": "string" },
+        "loadOrder": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "What to read, in order; nothing outside this list unless the card says so." },
+        "caps": {
+          "type": "object",
+          "required": ["cardLines", "toolOutputChars", "fileReadLines"],
+          "additionalProperties": false,
+          "properties": {
+            "cardLines": { "type": "integer", "minimum": 5 },
+            "toolOutputChars": { "type": "integer", "minimum": 500, "description": "Longer tool output is cut and spilled to a log file." },
+            "fileReadLines": { "type": "integer", "minimum": 20 }
+          }
+        },
+        "tierModels": {
+          "type": "object",
+          "description": "Agent tier -> suggested model for the Agent tool ('inherit' = omit the model parameter).",
+          "required": ["lean", "standard", "deep"],
+          "additionalProperties": false,
+          "properties": {
+            "lean": { "type": "string" },
+            "standard": { "type": "string" },
+            "deep": { "type": "string" }
+          }
+        },
+        "memory": { "type": "array", "items": { "type": "string" }, "description": "Persistent artifacts that replace re-reading and re-discovery." }
+      }
+    },
+
+    "rules": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Always-on rule files (paths under rules/)." },
+
+    "qualityGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "check"],
+        "additionalProperties": false,
+        "properties": { "id": { "type": "string" }, "check": { "type": "string" } }
+      }
+    },
+
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "domains", "tier", "role", "when", "runs", "skills"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Agent frontmatter name." },
+          "path": { "type": "string", "description": "agents/... file." },
+          "domains": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Domain ids this agent serves (first = primary)." },
+          "tier": { "type": "string", "enum": ["lean", "standard", "deep"], "description": "lean = mechanical/report work (cheap model ok); deep = hard reasoning." },
+          "role": { "type": "string" },
+          "when": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "runs": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Exact commands/tools, in order." },
+          "skills": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "skill", "agent", "commands", "aliases", "rules", "tools", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "skill": { "type": "string", "pattern": "^skills/[a-z-]+/SKILL\\.md$" },
+          "agent": { "type": "string", "description": "Default lead agent id (agents[].id)." },
+          "commands": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^/[a-z0-9-]+$" } },
+          "aliases": { "type": "array", "items": { "type": "string" }, "description": "Words in a free-text task that indicate this domain (ASCII, lowercase)." },
+          "module": { "type": "string", "description": "Default skills/-relative module to read first for this domain." },
+          "moduleByExt": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Extension -> module override (e.g. .go -> code/polyglot/go.md)." },
+          "protocol": { "type": "string", "description": "qa/protocols/<protocol>normaltest.md key for this domain." },
+          "rules": { "type": "array", "items": { "type": "string" }, "description": "Domain rulebooks, read on demand." },
+          "tools": { "type": "array", "items": { "type": "string" }, "description": "tools/ scripts to run for this domain." },
+          "triggers": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "extensions": { "type": "array", "items": { "type": "string" }, "description": "'.ext' (suffix, compound ok) or a basename glob such as 'test_*.py'." },
+              "keywords": { "type": "array", "items": { "type": "string" }, "description": "Substrings of the last path segments (lowercase)." }
+            }
+          },
+          "detail": { "type": "string", "pattern": "^schema/domains/[a-z-]+\\.json$" }
+        }
+      }
+    },
+
+    "intents": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Task types. Order = tie-break priority (specific before generic).",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "keywords", "lead", "support", "modules", "tools", "plan", "tokenMode"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "keywords": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "ASCII-folded lowercase stems/phrases matched against the task text." },
+          "domains": { "type": "array", "items": { "type": "string" }, "description": "Domains implied by the intent when none can be inferred from text/paths." },
+          "lead": { "type": "string", "description": "Agent id, '@domain' (matched domain's agent) or 'main' (no sub-agent)." },
+          "leadByDomain": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Override lead per domain id; key 'default' is the fallback." },
+          "support": { "type": "array", "items": { "type": "string" } },
+          "modules": { "type": "array", "items": { "type": "string" }, "description": "skills/-relative module files to read (nothing else)." },
+          "ruleHints": { "type": "array", "items": { "type": "string" }, "description": "Substrings of rule file names to prefer; empty = the domain's first rule only." },
+          "protocols": { "type": "boolean", "description": "Add qa/protocols/<protocol>normaltest.md for each matched domain." },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "plan": {
+            "type": "object",
+            "required": ["mode"],
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "type": "string", "enum": ["none", "inline", "pm"], "description": "none = just do it; inline = short numbered list kept in chat; pm = project-manager writes docs/plan.md." },
+              "template": { "type": "string", "description": "planTemplates[].id" }
+            }
+          },
+          "tokenMode": { "type": "string", "enum": ["lean", "standard", "deep"], "description": "lean = no sub-agent unless asked; deep = multi-agent allowed." }
+        }
+      }
+    },
+
+    "planTemplates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "phases"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "phases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "title", "owner", "steps", "gate"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "owner": { "type": "string", "description": "Agent id, '@lead' (the card's lead) or 'main'." },
+                "steps": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Turkish plan lines; {verify} expands to the matched domains' verification commands." },
+                "gate": { "type": "string", "description": "Acceptance criterion that closes the phase." }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "routing_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["condition", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "condition": { "type": "string" },
+          "action": { "type": "string" },
+          "domains": { "type": "array", "items": { "type": "string" }, "description": "Rule applies when at least minMatch of these domains matched. Omit = count all matched domains." },
+          "minMatch": { "type": "integer", "minimum": 0, "description": "Default 0 (always show)." }
+        }
+      }
+    },
+
+    "workflow": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}

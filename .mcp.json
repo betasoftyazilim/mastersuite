@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "master-suite": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/tools/mcp_server.js"
+      ],
+      "env": {
+        "MASTER_SUITE_MAX_CHARS": "4000",
+        "NPM_CONFIG_CACHE": "${CLAUDE_PLUGIN_ROOT}/companents/cache/npm",
+        "COMPOSER_CACHE_DIR": "${CLAUDE_PLUGIN_ROOT}/companents/cache/composer",
+        "PIP_CACHE_DIR": "${CLAUDE_PLUGIN_ROOT}/companents/cache/pip",
+        "CARGO_TARGET_DIR": "${CLAUDE_PLUGIN_ROOT}/companents/cache/cargo-target"
+      }
+    }
+  }
+}

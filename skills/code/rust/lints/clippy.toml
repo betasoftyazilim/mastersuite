@@ -1,0 +1,20 @@
+# Place next to the workspace root Cargo.toml (or in .cargo/). Companion of lints.toml.
+msrv = "1.75"
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-dbg-in-tests = true
+allow-print-in-tests = true
+cognitive-complexity-threshold = 25
+too-many-arguments-threshold = 7
+type-complexity-threshold = 250
+disallowed-methods = [
+  { path = "std::thread::sleep", reason = "blocks the executor in async code; use tokio::time::sleep (tests: tokio::time::pause)" },
+  { path = "std::env::set_var", reason = "not thread-safe once threads exist; set before starting the runtime or pass config explicitly" },
+  { path = "std::mem::uninitialized", reason = "undefined behavior; use MaybeUninit" },
+  { path = "tokio::spawn", reason = "keep the JoinHandle in a JoinSet/TaskTracker so shutdown can drain it", allow-invalid = true },
+]
+disallowed-types = [
+  { path = "std::collections::HashMap", reason = "use FxHashMap/AHashMap on hot paths with trusted keys; keep HashMap for untrusted keys (HashDoS)", allow-invalid = true },
+]

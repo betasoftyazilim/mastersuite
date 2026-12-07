@@ -1,0 +1,15 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "release",
+  "skill": "skills/release/SKILL.md",
+  "description": "Release readiness, package integrity, SBOM/provenance, dependency risk and rollback evidence.",
+  "layers": [
+    { "id": "preflight", "responsibility": "Version, changelog, secrets and regression evidence", "owns": ["CHANGELOG*", "HISTORY*", "release/**", ".github/workflows/**"] },
+    { "id": "supply-chain", "responsibility": "CycloneDX/SPDX SBOM, vulnerabilities and provenance", "owns": ["bom*.json", "sbom*.json", "*.cdx.json", "*.spdx.json"] },
+    { "id": "rollback", "responsibility": "Recovery and deployment reversal procedure", "owns": ["**/*rollback*", "**/*revert*", "deploy/**"] }
+  ],
+  "roles": [
+    { "id": "release-engineer", "agent": "release-engineer", "responsibility": "Checks a release candidate without publishing it", "how": ["node tools/release.js <path>", "Inspect package metadata and SBOM", "Report literal output"] }
+  ],
+  "verification": ["Version and changelog evidence exists or is explicitly SKIPPED", "No release-root secrets/private keys", "SBOM format is valid or explicitly SKIPPED", "Rollback evidence is recorded"]
+}

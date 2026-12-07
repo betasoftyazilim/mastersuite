@@ -1,0 +1,10 @@
+companents/cache/
+companents/bin/*.exe
+companents/bin/*.phar
+tools/bin/*.exe
+node_modules/
+.agentskills-venv/
+__pycache__/
+.env
+*.log
+*.tmp

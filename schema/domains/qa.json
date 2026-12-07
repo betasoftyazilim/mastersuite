@@ -1,0 +1,72 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "qa",
+  "skill": "skills/qa/SKILL.md",
+  "description": "QA, verification and engineering discipline.",
+  "layers": [
+    {
+      "id": "qa-automation",
+      "responsibility": "Playwright web tests, isolated fixtures, per-language runners",
+      "owns": ["**/tests/**", "**/*.test.*", "**/*.spec.*", "playwright.config.*"]
+    },
+    {
+      "id": "verification",
+      "responsibility": "Iron Law: verify.js after every change, literal output",
+      "owns": ["**/phpunit.xml", ".github/workflows/**"]
+    },
+    {
+      "id": "debugging",
+      "responsibility": "Four-step root-cause debugging, defense-in-depth",
+      "owns": ["**/logs/**", "**/*.log"]
+    },
+    {
+      "id": "bug-hunting",
+      "responsibility": "AST analysis, race conditions, edge cases",
+      "owns": ["**/*.php", "**/*.cs", "**/*.py", "**/*.ts", "**/*.js"]
+    },
+    {
+      "id": "review-and-meta",
+      "responsibility": "Doubt-driven review, simplification, MCP and skill building",
+      "owns": ["**/SKILL.md", "**/.mcp.json"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "qa-engineer",
+      "agent": "qa-engineer",
+      "responsibility": "Unit/integration/E2E tests and bug hunting: logic flaws, edge cases, races, leaks, regressions.",
+      "how": [
+        "Read qa/discipline/zero-error-doctrine.md and rules/qa.md only",
+        "node tools/test.js <dil> <yol> --mode=normal|full",
+        "node tools/scan.js <yol>",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol>",
+        "node tools/audit.js <yol>",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "zero-error-verifier",
+      "agent": "zero-error-verifier",
+      "responsibility": "Independent verifier: runs the matching compiler/linter/test tools and reports literal output.",
+      "how": [
+        "node tools/verify.js <yol>",
+        "node tools/scan.js <yol>",
+        "node tools/audit.js <yol>",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "polyglot-code-reviewer",
+      "agent": "polyglot-code-reviewer",
+      "responsibility": "Independent second-opinion review against the per-language rules; concrete, cited findings only.",
+      "how": ["node tools/scan.js <yol>", "node tools/verify.js <yol>", "Report the literal output"]
+    }
+  ],
+  "verification": [
+    "Komut çıktısı aynen raporlandı",
+    "Normal protokol geçti; sürüm öncesi tam protokol geçti",
+    "Aynı hata kalıbı tüm kodda tarandı"
+  ]
+}

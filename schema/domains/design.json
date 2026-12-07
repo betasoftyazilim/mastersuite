@@ -1,0 +1,44 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "design",
+  "skill": "skills/design/SKILL.md",
+  "description": "Görsel Tasarım, Estetik, UI/UX, Design Engineering ve Anti-Slop Estetik Yeteneği (Anthropic, UI/UX Pro Max, Taste Skill, Vercel, Emil Kowalski, Bencium UX).",
+  "layers": [
+    {
+      "id": "design-intelligence",
+      "responsibility": "60-30-10 renk rolü, çok katmanlı yumuşak gölgeler, 8-point ritmik boşluk sistemi",
+      "owns": ["**/*.css", "**/*.scss", "**/*.sass", "**/design-tokens/**", "**/theme/**"]
+    },
+    {
+      "id": "motion-engineering",
+      "responsibility": "Doğal cubic-bezier geçişler, mikro etkileşimler, scale(0.98), prefers-reduced-motion",
+      "owns": ["**/*.css", "**/animations/**"]
+    },
+    {
+      "id": "ui-ux-scannability",
+      "responsibility": "Tipografi hiyerarşisi, okunabilirlik (measure max 70ch), Fitts Kanunu dokunma bütçesi (min 44x44px)",
+      "owns": ["**/*.html", "**/views/**", "**/templates/**", "**/components/**"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "frontend-developer",
+      "agent": "frontend-developer",
+      "responsibility": "Görsel tasarım standartlarını, renk dengesini ve mikro etkileşimleri arayüze kusursuz uygular.",
+      "how": [
+        "rules/design.md ve rules/html.md oku",
+        "Anti-slop kurallarını uygula (generic gradyan ve kart yığılması yasağı)",
+        "8-point grid aralıklarını doğrula",
+        "node tools/ui.js <dosya>",
+        "Raporla"
+      ]
+    }
+  ],
+  "verification": [
+    "Anti-slop denetimi temiz (generic mor gradyan ve boğucu kart yok)",
+    "Ritmik 8-point boşluk (4px/8px katları)",
+    "Fitts kanunu: dokunma hedefleri minimum 44x44px",
+    "Gövde satır yüksekliği 1.5-1.6, başlık satır yüksekliği 1.1-1.25"
+  ]
+}
+

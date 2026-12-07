@@ -1,0 +1,46 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "net",
+  "skill": "skills/code/SKILL.md",
+  "description": ".NET 9/10, C# 12-14, WPF/XAML, EF Core (SQLite + SQL Server).",
+  "layers": [
+    {
+      "id": "language",
+      "responsibility": "C# strict typing, pattern matching, resource safety",
+      "owns": ["**/*.cs", "**/*.csproj", "**/*.sln"]
+    },
+    {
+      "id": "desktop-ui",
+      "responsibility": "WPF XAML, CommunityToolkit.Mvvm, Dispatcher thread safety",
+      "owns": ["**/*.xaml", "**/ViewModels/**", "**/Views/**"]
+    },
+    {
+      "id": "data",
+      "responsibility": "EF Core dual-engine migrations, connection pooling, transaction isolation",
+      "owns": ["**/Migrations/**", "**/*DbContext*.cs", "**/Data/**"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "dotnet-architect",
+      "agent": "dotnet-architect",
+      "responsibility": "Implements and reviews C#/.NET 9-10, ASP.NET Core, WPF, EF Core and .NET release evidence.",
+      "how": [
+        "Read code/net/csharp-expert.md, the matching skills/net module and rules/net.md",
+        "dotnet build (node tools/verify.js <yol> for a single file without a project)",
+        "node tools/audit.js <yol> --only=csharp,xaml",
+        "node tools/uiux.js <yol> when XAML/WPF UI is involved",
+        "node tools/lint.js <yol> --only=dotnet-format,dotnet-package-audit",
+        "node tools/architecture.js <yol> when architecture configuration/tests exist",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": [
+    "dotnet build hatasız (uyarılar incelendi)",
+    "dotnet format --verify-no-changes temiz",
+    "NuGet doğrudan ve transitif güvenlik taraması temiz veya açıkça SKIPPED",
+    "UI iş parçacığı dışında UI erişimi yok (Dispatcher)",
+    "Migration Up/Down çalışıyor, mevcut tablolara dokunulmadı"
+  ]
+}

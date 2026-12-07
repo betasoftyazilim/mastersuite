@@ -1,0 +1,14 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "architecture",
+  "skill": "skills/architecture/SKILL.md",
+  "description": "Dependency direction, layer boundaries, circular dependency detection and executable architecture rules.",
+  "layers": [
+    { "id": "boundaries", "responsibility": "Declared layers and forbidden dependency edges", "owns": [".master-suite-architecture.json", "architecture.config.json", "src/**", "app/**"] },
+    { "id": "architecture-tests", "responsibility": "Executable namespace/module architecture tests", "owns": ["**/*ArchitectureTests*/**", "**/*architecture*test*", "**/.dependency-cruiser*", "**/dependency-cruiser.*"] }
+  ],
+  "roles": [
+    { "id": "reviewer", "agent": "architecture-reviewer", "responsibility": "Finds concrete layer violations and cycles", "how": ["node tools/architecture.js <path>", "Run configured architecture tests or dependency-cruiser", "Report literal output"] }
+  ],
+  "verification": ["Architecture config parses", "No configured forbidden edge or circular layer dependency", "Missing optional config is explicitly SKIPPED"]
+}

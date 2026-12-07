@@ -1,0 +1,38 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "python",
+  "skill": "skills/code/SKILL.md",
+  "description": "Python 3.12+: strict typing, PEP 8, ruff, pytest.",
+  "layers": [
+    {
+      "id": "typing",
+      "responsibility": "PEP 484 annotations, mypy",
+      "owns": ["**/*.py", "**/*.pyi", "pyproject.toml"]
+    },
+    {
+      "id": "concurrency",
+      "responsibility": "asyncio, thread safety, no blocking calls in async",
+      "owns": ["**/*async*.py", "**/workers/**"]
+    },
+    {
+      "id": "testing",
+      "responsibility": "pytest suites, fixtures, isolation",
+      "owns": ["**/test_*.py", "**/*_test.py", "**/conftest.py"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "developer",
+      "agent": "developer",
+      "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
+      "how": [
+        "Read code/python/python-expert.md and rules/python.md only",
+        "python -m py_compile <dosya>",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": ["python -m py_compile hatasız", "ruff/mypy temiz", "pytest geçti"]
+}

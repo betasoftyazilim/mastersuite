@@ -1,0 +1,20 @@
+{
+  "description": "Master Suite: project memory at session start, BOM guard and one-time per-language rule injection after file tools.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/hook.js\" session-start", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|mcp__.*__fs_(read|write|edit)",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/hook.js\" post", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

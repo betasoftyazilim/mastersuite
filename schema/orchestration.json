@@ -1,0 +1,2708 @@
+{
+  "$schema": "./orchestration.schema.json",
+  "project": "master-suite",
+  "version": "3.2.0",
+  "description": "Task-driven orchestration: task text or paths -> intent -> domains -> agent + module + rule file + tools; plan templates for the project-manager; quality gates and a minimum-token policy.",
+  "tokenPolicy": {
+    "principle": "Route first, read only what the card lists, let tools do the mechanical work, cap and spill long output, remember what was learned in files instead of re-reading.",
+    "loadOrder": [
+      "route_task card",
+      "the one rule file named on the card",
+      "the hub module named on the card",
+      "hub SKILL.md only when the card asks"
+    ],
+    "caps": {
+      "cardLines": 22,
+      "toolOutputChars": 6000,
+      "fileReadLines": 300
+    },
+    "tierModels": {
+      "lean": "haiku",
+      "standard": "sonnet",
+      "deep": "inherit"
+    },
+    "memory": [
+      "docs/proje_profili.json (project.js profile: stack, commands, entry points)",
+      "docs/plan.md (project.js plan)",
+      "docs/devir.md (project.js log)",
+      "tool output spill logs (temp/master-suite)"
+    ]
+  },
+  "rules": [
+    "rules/core.md",
+    "rules/ai-reliability.md"
+  ],
+  "qualityGates": [
+    {
+      "id": "syntax",
+      "check": "php -l / node --check / py_compile / tsc --noEmit passes for every changed file (tools/verify.js)"
+    },
+    {
+      "id": "bom",
+      "check": "No UTF-8 BOM (0xEF 0xBB 0xBF): node tools/bom.js --fix <file>"
+    },
+    {
+      "id": "security",
+      "check": "No raw SQL concatenation, unescaped output or exposed secrets (tools/scan.js, tools/security.js)"
+    },
+    {
+      "id": "proof",
+      "check": "Completion is reported with literal command output, never a paraphrase"
+    }
+  ],
+  "agents": [
+    {
+      "id": "developer",
+      "path": "agents/developer.md",
+      "domains": [
+        "php",
+        "python",
+        "typescript",
+        "net",
+        "polyglot"
+      ],
+      "tier": "standard",
+      "role": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
+      "when": [
+        "*.php, *.py, *.ts/*.js, *.cs/*.xaml or *.cpp/*.go/*.java/*.rs is written or changed",
+        "A bug in those languages must be fixed"
+      ],
+      "runs": [
+        "node tools/bom.js --fix <dosya> (php)",
+        "php -l <dosya> | python -m py_compile <dosya> | npx tsc --noEmit | dotnet build",
+        "node tools/verify.js <yol>",
+        "node tools/audit.js <yol>",
+        "node tools/lint.js <yol>"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "backend-developer",
+      "path": "agents/backend-developer.md",
+      "domains": [
+        "backend"
+      ],
+      "tier": "standard",
+      "role": "API/IPC contracts, service layer, 3NF schemas, indexes, two-step migrations, query tuning.",
+      "when": [
+        "An API, endpoint, service or IPC contract is designed or changed",
+        "Schema, index, migration or slow-query work"
+      ],
+      "runs": [
+        "node tools/audit.js <yol> --only=sql",
+        "node tools/scan.js <yol>",
+        "node tools/verify.js <yol>",
+        "EXPLAIN <sorgu> (before running)"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "security-expert",
+      "path": "agents/security-expert.md",
+      "domains": [
+        "backend",
+        "php"
+      ],
+      "tier": "standard",
+      "role": "OWASP Top 10 audit and fixes: SQLi, XSS, CSRF, IDOR, secrets, weak crypto, security headers.",
+      "when": [
+        "Authentication, sessions, uploads, secrets or raw user input are touched",
+        "A security audit is requested"
+      ],
+      "runs": [
+        "node tools/security.js <yol> [--url=<https://...>]",
+        "node tools/scan.js <yol>"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "frontend-developer",
+      "path": "agents/frontend-developer.md",
+      "domains": [
+        "html"
+      ],
+      "tier": "standard",
+      "role": "Semantic HTML5, Bootstrap 5.3 + Alpine.js, responsive UI, WCAG 2.2 AA, clean W3C export.",
+      "when": [
+        "A page, component or stylesheet is created or changed",
+        "Accessibility or export-quality work"
+      ],
+      "runs": [
+        "node tools/ui.js <yol>",
+        "node tools/seo.js <dosya> --only headings,dom",
+        "node tools/verify.js <yol>"
+      ],
+      "skills": [
+        "skills/html/SKILL.md",
+        "skills/html/design/workflow.md"
+      ]
+    },
+    {
+      "id": "seo-expert",
+      "path": "agents/seo-expert.md",
+      "domains": [
+        "html"
+      ],
+      "tier": "standard",
+      "role": "Engine V3.0 SEO/GEO/AEO audits, JSON-LD, heading/landmark structure, Core Web Vitals, drop-in fixes.",
+      "when": [
+        "A live site or page needs an SEO/GEO/AEO audit",
+        "Schema.org or heading-structure work"
+      ],
+      "runs": [
+        "node tools/seo.js <url> [--live]",
+        "node tools/seo.js <url> --only schema,headings",
+        "node tools/seotools.js <tool> [target] [options]"
+      ],
+      "skills": [
+        "skills/html/SKILL.md",
+        "skills/seotools/SKILL.md"
+      ]
+    },
+    {
+      "id": "writer",
+      "path": "agents/writer.md",
+      "domains": [
+        "html"
+      ],
+      "tier": "lean",
+      "role": "Natural editorial/marketing copy and technical documentation (README, OpenAPI, runbooks, CHANGELOG).",
+      "when": [
+        "Copy or documentation must be written"
+      ],
+      "runs": [
+        "node tools/ui.js --only content <yol>"
+      ],
+      "skills": [
+        "skills/html/SKILL.md"
+      ]
+    },
+    {
+      "id": "qa-engineer",
+      "path": "agents/qa-engineer.md",
+      "domains": [
+        "qa"
+      ],
+      "tier": "standard",
+      "role": "Unit/integration/E2E tests and bug hunting: logic flaws, edge cases, races, leaks, regressions.",
+      "when": [
+        "Tests must be written or run",
+        "Hidden bugs, edge cases or leaks are suspected"
+      ],
+      "runs": [
+        "node tools/test.js <dil> <yol> --mode=normal|full",
+        "node tools/scan.js <yol>",
+        "node tools/verify.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md"
+      ]
+    },
+    {
+      "id": "zero-error-verifier",
+      "path": "agents/zero-error-verifier.md",
+      "domains": [
+        "qa",
+        "polyglot"
+      ],
+      "tier": "lean",
+      "role": "Independent verifier: runs the matching compiler/linter/test tools and reports literal output.",
+      "when": [
+        "Right after any code change, before saying done"
+      ],
+      "runs": [
+        "node tools/verify.js <yol>",
+        "node tools/scan.js <yol>",
+        "node tools/audit.js <yol>",
+        "node tools/lint.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md"
+      ]
+    },
+    {
+      "id": "polyglot-code-reviewer",
+      "path": "agents/polyglot-code-reviewer.md",
+      "domains": [
+        "qa"
+      ],
+      "tier": "standard",
+      "role": "Independent second-opinion review against the per-language rules; concrete, cited findings only.",
+      "when": [
+        "The user asks for an independent review",
+        "A change crosses a language boundary"
+      ],
+      "runs": [
+        "node tools/scan.js <yol>",
+        "node tools/verify.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md"
+      ]
+    },
+    {
+      "id": "mobile-engineer",
+      "path": "agents/mobile-engineer.md",
+      "domains": [
+        "mobile"
+      ],
+      "tier": "deep",
+      "role": "Native Android (Kotlin/Compose) and iOS (SwiftUI) engineering plus mobile Core Web Vitals.",
+      "when": [
+        "Android/iOS code or mobile performance work"
+      ],
+      "runs": [
+        "node tools/audit.js <yol> --only=mobile",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol>"
+      ],
+      "skills": [
+        "skills/mobile/SKILL.md"
+      ]
+    },
+    {
+      "id": "devops-engineer",
+      "path": "agents/devops-engineer.md",
+      "domains": [
+        "devops"
+      ],
+      "tier": "standard",
+      "role": "Docker, Nginx/Apache, SSL/TLS, CI/CD, secrets, zero-downtime deployment and rollback.",
+      "when": [
+        "Docker, web-server, SSL, CI/CD or release work"
+      ],
+      "runs": [
+        "node tools/security.js --url=<https://...>",
+        "node tools/scan.js <yol>"
+      ],
+      "skills": [
+        "skills/devops/SKILL.md"
+      ]
+    },
+    {
+      "id": "architecture-reviewer",
+      "path": "agents/architecture-reviewer.md",
+      "domains": [
+        "architecture"
+      ],
+      "tier": "deep",
+      "role": "Reviews dependency direction, layer boundaries, circular dependencies and architecture-test evidence.",
+      "when": [
+        "Architecture boundaries or modularity are changed",
+        "A dependency cycle or layer violation is suspected"
+      ],
+      "runs": [
+        "node tools/architecture.js <yol>"
+      ],
+      "skills": [
+        "skills/architecture/SKILL.md"
+      ]
+    },
+    {
+      "id": "release-engineer",
+      "path": "agents/release-engineer.md",
+      "domains": [
+        "release"
+      ],
+      "tier": "deep",
+      "role": "Release readiness, package integrity, SBOM/provenance, dependency risk and rollback evidence.",
+      "when": [
+        "A release, package or deployment artifact is prepared",
+        "Supply-chain evidence is requested"
+      ],
+      "runs": [
+        "node tools/release.js <yol>"
+      ],
+      "skills": [
+        "skills/release/SKILL.md"
+      ]
+    },
+    {
+      "id": "observability-engineer",
+      "path": "agents/observability-engineer.md",
+      "domains": [
+        "observability"
+      ],
+      "tier": "standard",
+      "role": "Reviews structured logging, telemetry context, health signals, redaction and SLO evidence.",
+      "when": [
+        "Logging, tracing, metrics or health endpoints change",
+        "An incident requires operational evidence"
+      ],
+      "runs": [
+        "node tools/observability.js <yol>"
+      ],
+      "skills": [
+        "skills/observability/SKILL.md"
+      ]
+    },
+    {
+      "id": "performance-engineer",
+      "path": "agents/performance-engineer.md",
+      "domains": [
+        "performance"
+      ],
+      "tier": "deep",
+      "role": "Measured performance budgets, safe load tests, latency regressions and resource usage.",
+      "when": [
+        "A performance budget or load-test script changes",
+        "A latency, throughput or resource regression is suspected"
+      ],
+      "runs": [
+        "node tools/performance.js <yol>"
+      ],
+      "skills": [
+        "skills/performance/SKILL.md"
+      ]
+    },
+    {
+      "id": "dotnet-architect",
+      "path": "agents/dotnet-architect.md",
+      "domains": [
+        "net"
+      ],
+      "tier": "deep",
+      "role": "Dedicated C#/.NET 9-10 architect for ASP.NET Core, WPF, EF Core, architecture tests and release verification.",
+      "when": [
+        "C#/.NET architecture, EF Core, WPF or ASP.NET work changes",
+        "A .NET release needs independent verification"
+      ],
+      "runs": [
+        "dotnet build",
+        "dotnet test",
+        "node tools/audit.js <yol> --only=csharp,xaml",
+        "node tools/lint.js <yol> --only=dotnet-format,dotnet-package-audit",
+        "node tools/architecture.js <yol>"
+      ],
+      "skills": [
+        "skills/net/SKILL.md"
+      ]
+    },
+    {
+      "id": "reliability-reviewer",
+      "path": "agents/reliability-reviewer.md",
+      "domains": [
+        "ai-reliability"
+      ],
+      "tier": "deep",
+      "role": "Independent review of assumptions, evidence, safety boundaries, verification scope and prompt-injection risks.",
+      "when": [
+        "A high-risk or multi-step task needs a second opinion",
+        "The plugin rules/skills/agents structure is audited"
+      ],
+      "runs": [
+        "node tools/reliability.js <yol>"
+      ],
+      "skills": [
+        "skills/ai-reliability/SKILL.md"
+      ]
+    },
+    {
+      "id": "ui-ux-reviewer",
+      "path": "agents/ui-ux-reviewer.md",
+      "domains": [
+        "ui-ux"
+      ],
+      "tier": "deep",
+      "role": "Cross-platform UI/UX and accessibility reviewer for Web, .NET XAML/WPF, Android/Compose and iOS/SwiftUI.",
+      "when": [
+        "A screen, component, design system or responsive layout changes",
+        "Accessibility, keyboard, touch target or visual-state quality is requested"
+      ],
+      "runs": [
+        "node tools/uiux.js <yol>",
+        "node tools/ui.js <yol>",
+        "node tools/audit.js <yol> --only=csharp,xaml|mobile",
+        "node tools/verify.js <yol>"
+      ],
+      "skills": [
+        "skills/ui-ux/SKILL.md",
+        "skills/html/design/workflow.md"
+      ]
+    },
+    {
+      "id": "project-manager",
+      "path": "agents/project-manager.md",
+      "domains": [
+        "project-manager"
+      ],
+      "tier": "standard",
+      "role": "Builds docs/plan.md from plan templates, slices atomic tasks with owners and verification, enforces the 4 quality gates.",
+      "when": [
+        "A multi-step or multi-domain task",
+        "A new project, roadmap or sprint"
+      ],
+      "runs": [
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
+        "node tools/project.js status"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "rust-engineer",
+      "path": "agents/rust-engineer.md",
+      "domains": [
+        "rust"
+      ],
+      "tier": "standard",
+      "role": "Senior Rust engineer: implements, fixes, refactors and ports Rust (tokio servers, unsafe/FFI, CLI, libraries) with layered reasoning and compiler-proven results.",
+      "when": [
+        "*.rs or Cargo.toml is written or changed",
+        "A Rust bug must be fixed or code ported to Rust"
+      ],
+      "runs": [
+        "node tools/rust.js <yol> --cargo",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol>"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "rust-reviewer",
+      "path": "agents/rust-reviewer.md",
+      "domains": [
+        "rust"
+      ],
+      "tier": "standard",
+      "role": "Independent read-only Rust reviewer: verifies claims against code, runs the Rust gate, reports prioritized findings with evidence.",
+      "when": [
+        "A Rust change from another author or agent must be accepted or audited"
+      ],
+      "runs": [
+        "node tools/rust.js <yol> --cargo"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "rust-build-resolver",
+      "path": "agents/rust-build-resolver.md",
+      "domains": [
+        "rust"
+      ],
+      "tier": "standard",
+      "role": "Rust compile/build-error specialist: fixes cargo check/clippy/test failures with minimal one-error-at-a-time changes and stops after 3 failed attempts.",
+      "when": [
+        "cargo check/clippy/test is red and the cause is not obvious",
+        "A dependency, feature or lifetime error loops"
+      ],
+      "runs": [
+        "cargo check -p <crate> --message-format=short",
+        "node tools/rust.js <yol>"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
+      "id": "rust-researcher",
+      "path": "agents/rust-researcher.md",
+      "domains": [
+        "rust"
+      ],
+      "tier": "standard",
+      "role": "Read-only Rust documentation researcher: looks up the real API/version/features of a crate or std item (local registry source, docs.rs, crates.io, RustSec) so code never guesses.",
+      "when": [
+        "An unfamiliar crate or API will be used",
+        "A method or feature flag 'should exist' but is unverified",
+        "A dependency must be chosen"
+      ],
+      "runs": [
+        "web_fetch docs.rs / crates.io / rustsec.org",
+        "cargo tree -e features -i <crate>"
+      ],
+      "skills": [
+        "skills/code/SKILL.md"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "php",
+      "skill": "skills/code/SKILL.md",
+      "agent": "developer",
+      "commands": [
+        "/php"
+      ],
+      "aliases": [
+        "php",
+        "laravel",
+        "codeigniter",
+        "symfony",
+        "composer",
+        "pdo",
+        "wordpress",
+        "phpunit"
+      ],
+      "module": "code/php/php-expert.md",
+      "protocol": "php",
+      "rules": [
+        "rules/php.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".php"
+        ],
+        "keywords": [
+          "composer.json",
+          "artisan",
+          "phpunit"
+        ]
+      },
+      "detail": "schema/domains/php.json"
+    },
+    {
+      "id": "net",
+      "skill": "skills/code/SKILL.md",
+      "agent": "dotnet-architect",
+      "commands": [
+        "/net"
+      ],
+      "aliases": [
+        "c#",
+        "csharp",
+        "dotnet",
+        ".net",
+        "wpf",
+        "xaml",
+        "efcore",
+        "entity framework",
+        "nuget",
+        "mvvm",
+        "visual studio"
+      ],
+      "module": "code/net/csharp-expert.md",
+      "protocol": "net",
+      "rules": [
+        "rules/net.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/lint.js",
+        "tools/uiux.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".cs",
+          ".csproj",
+          ".sln",
+          ".xaml",
+          ".razor"
+        ]
+      },
+      "detail": "schema/domains/net.json"
+    },
+    {
+      "id": "html",
+      "skill": "skills/html/SKILL.md",
+      "agent": "frontend-developer",
+      "commands": [
+        "/html",
+        "/a11y",
+        "/bootstrap",
+        "/content",
+        "/docs",
+        "/dom",
+        "/schema",
+        "/seo",
+        "/ui",
+        "/profesyonel",
+        "/seotools"
+      ],
+      "aliases": [
+        "html",
+        "css",
+        "bootstrap",
+        "tailwind",
+        "alpine",
+        "sayfa",
+        "frontend",
+        "seo",
+        "schema",
+        "json-ld",
+        "landing",
+        "responsive",
+        "erisilebilirlik",
+        "a11y",
+        "profesyonel tasarim",
+        "profesyonel yapida",
+        "premium-web-art-director",
+        "seotools"
+      ],
+      "module": "html/frontend-web-expert.md",
+      "protocol": "html",
+      "rules": [
+        "rules/html.md",
+        "rules/seo.md",
+        "rules/design.md"
+      ],
+      "tools": [
+        "tools/ui.js",
+        "tools/uiux.js",
+        "tools/seo.js",
+        "tools/verify.js",
+        "tools/design.js",
+        "tools/seotools.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".html",
+          ".htm",
+          ".css",
+          ".scss",
+          ".svelte",
+          ".vue",
+          ".twig",
+          ".blade.php"
+        ],
+        "keywords": [
+          "bootstrap",
+          "tailwind",
+          "sitemap",
+          "robots.txt",
+          "readme",
+          "json-ld"
+        ]
+      },
+      "detail": "schema/domains/html.json"
+    },
+    {
+      "id": "mobile",
+      "skill": "skills/mobile/SKILL.md",
+      "agent": "mobile-engineer",
+      "commands": [
+        "/mobile"
+      ],
+      "aliases": [
+        "android",
+        "ios",
+        "apk",
+        "kotlin",
+        "swift",
+        "swiftui",
+        "jetpack compose",
+        "composable",
+        "compose ekran",
+        "compose ui",
+        "mobil",
+        "flutter"
+      ],
+      "module": "mobile/android-apk.md",
+      "protocol": "mobile",
+      "rules": [
+        "rules/mobile.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/uiux.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".kt",
+          ".kts",
+          ".swift",
+          ".gradle"
+        ],
+        "keywords": [
+          "androidmanifest",
+          "swiftui",
+          "compose"
+        ]
+      },
+      "detail": "schema/domains/mobile.json"
+    },
+    {
+      "id": "backend",
+      "skill": "skills/code/SKILL.md",
+      "agent": "backend-developer",
+      "commands": [
+        "/backend",
+        "/api",
+        "/db",
+        "/sec"
+      ],
+      "aliases": [
+        "api",
+        "endpoint",
+        "rest api",
+        "restful",
+        "webhook",
+        "sql",
+        "veritabani",
+        "tablo",
+        "semasi",
+        "semayi",
+        "sema degis",
+        "sema tasar",
+        "migration",
+        "mysql",
+        "mssql",
+        "postgres",
+        "sqlite",
+        "redis",
+        "servis",
+        "ipc",
+        "rpc",
+        "sorgu"
+      ],
+      "module": "code/backend/backend-api-expert.md",
+      "protocol": "backend",
+      "rules": [
+        "rules/backend.md"
+      ],
+      "tools": [
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".sql"
+        ],
+        "keywords": [
+          "migration",
+          "controller",
+          "endpoint",
+          "repository"
+        ]
+      },
+      "detail": "schema/domains/backend.json"
+    },
+    {
+      "id": "python",
+      "skill": "skills/code/SKILL.md",
+      "agent": "developer",
+      "commands": [
+        "/python",
+        "/py"
+      ],
+      "aliases": [
+        "python",
+        "django",
+        "fastapi",
+        "flask",
+        "pytest",
+        "pip",
+        "pandas"
+      ],
+      "module": "code/python/python-expert.md",
+      "protocol": "python",
+      "rules": [
+        "rules/python.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".py",
+          ".pyi"
+        ],
+        "keywords": [
+          "pyproject",
+          "requirements.txt"
+        ]
+      },
+      "detail": "schema/domains/python.json"
+    },
+    {
+      "id": "typescript",
+      "skill": "skills/code/SKILL.md",
+      "agent": "developer",
+      "commands": [
+        "/typescript",
+        "/ts"
+      ],
+      "aliases": [
+        "typescript",
+        "javascript",
+        "node",
+        "nodejs",
+        "npm",
+        "react",
+        "vue",
+        "svelte",
+        "vite",
+        "express",
+        "vitest",
+        "jest",
+        "electron"
+      ],
+      "module": "code/typescript/gotchas.md",
+      "protocol": "ts",
+      "rules": [
+        "rules/typescript.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".ts",
+          ".tsx",
+          ".js",
+          ".jsx",
+          ".mjs",
+          ".cjs"
+        ],
+        "keywords": [
+          "package.json",
+          "tsconfig"
+        ]
+      },
+      "detail": "schema/domains/typescript.json"
+    },
+    {
+      "id": "polyglot",
+      "skill": "skills/code/SKILL.md",
+      "agent": "developer",
+      "commands": [
+        "/polyglot"
+      ],
+      "aliases": [
+        "c++",
+        "cpp",
+        "golang",
+        "go",
+        "java",
+        "spring"
+      ],
+      "module": "code/polyglot/cpp.md",
+      "moduleByExt": {
+        ".cpp": "code/polyglot/cpp.md",
+        ".cc": "code/polyglot/cpp.md",
+        ".cxx": "code/polyglot/cpp.md",
+        ".h": "code/polyglot/cpp.md",
+        ".hpp": "code/polyglot/cpp.md",
+        ".go": "code/polyglot/go.md",
+        ".java": "code/polyglot/java.md"
+      },
+      "rules": [
+        "rules/polyglot.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/test.js",
+        "tools/scan.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".cpp",
+          ".cc",
+          ".cxx",
+          ".h",
+          ".hpp",
+          ".go",
+          ".java"
+        ],
+        "keywords": [
+          "go.mod",
+          "cmakelists",
+          "pom.xml"
+        ]
+      },
+      "detail": "schema/domains/polyglot.json"
+    },
+    {
+      "id": "rust",
+      "skill": "skills/code/SKILL.md",
+      "agent": "rust-engineer",
+      "commands": [
+        "/rust"
+      ],
+      "aliases": [
+        "rust",
+        "cargo",
+        "tokio",
+        "axum",
+        "hyper",
+        "clippy",
+        "rustc",
+        "crate",
+        "borrow checker",
+        "lifetime"
+      ],
+      "module": "code/rust/rust-expert.md",
+      "protocol": "rust",
+      "rules": [
+        "rules/rust.md"
+      ],
+      "tools": [
+        "tools/rust.js",
+        "tools/verify.js",
+        "tools/lint.js",
+        "tools/rust_skillcheck.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".rs"
+        ],
+        "keywords": [
+          "cargo.toml",
+          "cargo.lock",
+          "clippy.toml",
+          "rust-toolchain"
+        ]
+      },
+      "detail": "schema/domains/rust.json"
+    },
+    {
+      "id": "devops",
+      "skill": "skills/devops/SKILL.md",
+      "agent": "devops-engineer",
+      "commands": [
+        "/devops"
+      ],
+      "aliases": [
+        "docker",
+        "nginx",
+        "apache",
+        "ssl",
+        "https",
+        "ci/cd",
+        "pipeline",
+        "deploy",
+        "sunucu",
+        "hosting",
+        "docker compose",
+        "docker-compose",
+        "kubernetes",
+        "cron",
+        "vps"
+      ],
+      "module": "devops/standards.md",
+      "protocol": "devops",
+      "rules": [
+        "rules/devops.md"
+      ],
+      "tools": [
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".dockerfile",
+          ".yml",
+          ".yaml",
+          ".conf"
+        ],
+        "keywords": [
+          "dockerfile",
+          "docker-compose",
+          "nginx",
+          ".htaccess"
+        ]
+      },
+      "detail": "schema/domains/devops.json"
+    },
+    {
+      "id": "qa",
+      "skill": "skills/qa/SKILL.md",
+      "agent": "qa-engineer",
+      "commands": [
+        "/qa",
+        "/hunt",
+        "/mcp",
+        "/test",
+        "/verify"
+      ],
+      "aliases": [
+        "test",
+        "e2e",
+        "playwright",
+        "regresyon",
+        "coverage",
+        "kalite"
+      ],
+      "module": "qa/discipline/zero-error-doctrine.md",
+      "rules": [
+        "rules/qa.md"
+      ],
+      "tools": [
+        "tools/verify.js",
+        "tools/test.js",
+        "tools/scan.js",
+        "tools/lint.js",
+        "tools/audit.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".test.ts",
+          ".spec.ts",
+          ".test.js",
+          ".spec.js",
+          "test_*.py",
+          "*_test.py",
+          "*Test.php",
+          "*_test.go",
+          "*Test.cs"
+        ]
+      },
+      "detail": "schema/domains/qa.json"
+    },
+    {
+      "id": "project-manager",
+      "skill": "skills/project-manager/SKILL.md",
+      "agent": "project-manager",
+      "commands": [
+        "/project-manager",
+        "/auto",
+        "/pm",
+        "/safe",
+        "/suite"
+      ],
+      "aliases": [
+        "sprint",
+        "roadmap",
+        "yol haritasi",
+        "milestone"
+      ],
+      "module": "project-manager/standards.md",
+      "rules": [
+        "rules/system.md"
+      ],
+      "tools": [
+        "tools/project.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "plan.md",
+          "devir.md",
+          "_oku.txt",
+          "roadmap"
+        ]
+      },
+      "detail": "schema/domains/project-manager.json"
+    },
+    {
+      "id": "architecture",
+      "skill": "skills/architecture/SKILL.md",
+      "agent": "architecture-reviewer",
+      "commands": [
+        "/architecture"
+      ],
+      "aliases": [
+        "architecture",
+        "mimari",
+        "layer",
+        "katman",
+        "dependency graph",
+        "circular dependency",
+        "modular monolith"
+      ],
+      "module": "architecture/SKILL.md",
+      "rules": [
+        "rules/architecture.md"
+      ],
+      "tools": [
+        "tools/architecture.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "architecture",
+          "mimari",
+          "katman",
+          "circular dependency",
+          "dependency rule"
+        ]
+      },
+      "detail": "schema/domains/architecture.json"
+    },
+    {
+      "id": "release",
+      "skill": "skills/release/SKILL.md",
+      "agent": "release-engineer",
+      "commands": [
+        "/release"
+      ],
+      "aliases": [
+        "release",
+        "yayın",
+        "sürüm",
+        "sbom",
+        "cyclonedx",
+        "supply chain",
+        "provenance",
+        "rollback"
+      ],
+      "module": "release/SKILL.md",
+      "rules": [
+        "rules/release.md"
+      ],
+      "tools": [
+        "tools/release.js",
+        "tools/scan.js",
+        "tools/lint.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "release",
+          "yayın",
+          "sürüm",
+          "sbom",
+          "supply chain",
+          "rollback"
+        ]
+      },
+      "detail": "schema/domains/release.json"
+    },
+    {
+      "id": "observability",
+      "skill": "skills/observability/SKILL.md",
+      "agent": "observability-engineer",
+      "commands": [
+        "/observability"
+      ],
+      "aliases": [
+        "observability",
+        "telemetry",
+        "opentelemetry",
+        "tracing",
+        "metrics",
+        "structured logging",
+        "health endpoint",
+        "slo"
+      ],
+      "module": "observability/SKILL.md",
+      "rules": [
+        "rules/observability.md"
+      ],
+      "tools": [
+        "tools/observability.js",
+        "tools/security.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "observability",
+          "telemetry",
+          "opentelemetry",
+          "tracing",
+          "metrics",
+          "health endpoint",
+          "slo"
+        ]
+      },
+      "detail": "schema/domains/observability.json"
+    },
+    {
+      "id": "performance",
+      "skill": "skills/performance/SKILL.md",
+      "agent": "performance-engineer",
+      "commands": [
+        "/performance"
+      ],
+      "aliases": [
+        "performance",
+        "performans",
+        "latency",
+        "throughput",
+        "load test",
+        "stress test",
+        "benchmark",
+        "k6"
+      ],
+      "module": "performance/SKILL.md",
+      "rules": [
+        "rules/performance.md"
+      ],
+      "tools": [
+        "tools/performance.js",
+        "tools/seo.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "performance",
+          "performans",
+          "latency",
+          "throughput",
+          "load test",
+          "stress test",
+          "benchmark",
+          "k6"
+        ]
+      },
+      "detail": "schema/domains/performance.json"
+    },
+    {
+      "id": "ai-reliability",
+      "skill": "skills/ai-reliability/SKILL.md",
+      "agent": "reliability-reviewer",
+      "commands": [
+        "/ai-reliability"
+      ],
+      "aliases": [
+        "ai reliability",
+        "reliability",
+        "güvenilirlik",
+        "kanıt",
+        "varsayım",
+        "prompt injection",
+        "hata önleme"
+      ],
+      "module": "ai-reliability/SKILL.md",
+      "rules": [
+        "rules/ai-reliability.md"
+      ],
+      "tools": [
+        "tools/reliability.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "ai reliability",
+          "güvenilirlik",
+          "varsayım",
+          "prompt injection",
+          "hata önleme"
+        ]
+      },
+      "detail": "schema/domains/ai-reliability.json"
+    },
+    {
+      "id": "ui-ux",
+      "skill": "skills/ui-ux/SKILL.md",
+      "agent": "ui-ux-reviewer",
+      "commands": [
+        "/ui-ux"
+      ],
+      "aliases": [
+        "ui ux",
+        "ux",
+        "ui",
+        "design system",
+        "tasarım sistemi",
+        "wcag",
+        "accessibility",
+        "a11y",
+        "responsive design",
+        "wpf ui",
+        "xaml ui",
+        "mobil ui",
+        "compose ui",
+        "swiftui"
+      ],
+      "module": "ui-ux/design-system.md",
+      "rules": [
+        "rules/ui-ux.md"
+      ],
+      "tools": [
+        "tools/uiux.js",
+        "tools/ui.js",
+        "tools/audit.js",
+        "tools/seo.js"
+      ],
+      "triggers": {
+        "extensions": [
+          ".html",
+          ".htm",
+          ".css",
+          ".scss",
+          ".xaml",
+          ".xml",
+          ".kt",
+          ".kts",
+          ".swift",
+          ".tsx",
+          ".jsx",
+          ".vue",
+          ".svelte",
+          ".razor",
+          ".dart"
+        ],
+        "keywords": [
+          "ui",
+          "ux",
+          "design system",
+          "wcag",
+          "accessibility",
+          "responsive",
+          "wpf ui",
+          "xaml ui",
+          "mobil ui",
+          "compose ui",
+          "swiftui"
+        ]
+      },
+      "detail": "schema/domains/ui-ux.json"
+    }
+  ],
+  "intents": [
+    {
+      "id": "premium-web-design",
+      "title": "Profesyonel web tasarımı / araştırma ve sanat yönetimi",
+      "keywords": [
+        "profesyonel",
+        "premium-web-art-director",
+        "premium web tasarim",
+        "ust duzey web tasarim"
+      ],
+      "domains": [
+        "html"
+      ],
+      "lead": "frontend-developer",
+      "support": [],
+      "modules": [
+        "html/premium-web-art-director/SKILL.md"
+      ],
+      "tools": [
+        "node tools/ui.js <yol>",
+        "node tools/verify.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "feature"
+      },
+      "tokenMode": "standard",
+      "ruleHints": [
+        "html"
+      ]
+    },
+    {
+      "id": "plan-project",
+      "title": "Plan / project kickoff / roadmap",
+      "keywords": [
+        "plan",
+        "planla",
+        "yol haritasi",
+        "roadmap",
+        "sprint",
+        "yeni proje",
+        "proje baslat",
+        "gorev kirilim",
+        "kapsam",
+        "mimari tasarim",
+        "milestone",
+        "breakdown",
+        "project plan"
+      ],
+      "domains": [
+        "project-manager"
+      ],
+      "lead": "project-manager",
+      "support": [],
+      "modules": [
+        "project-manager/standards.md"
+      ],
+      "tools": [
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write"
+      ],
+      "plan": {
+        "mode": "pm",
+        "template": "project"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "security-audit",
+      "title": "Security audit / hardening",
+      "keywords": [
+        "guvenlik",
+        "owasp",
+        "sqli",
+        "sql injection",
+        "xss",
+        "csrf",
+        "idor",
+        "zafiyet",
+        "sizinti",
+        "yetki",
+        "parola",
+        "pentest",
+        "vulnerab",
+        "secret",
+        "exploit"
+      ],
+      "domains": [
+        "backend"
+      ],
+      "lead": "security-expert",
+      "support": [
+        "qa-engineer"
+      ],
+      "modules": [
+        "code/backend/security-expert.md"
+      ],
+      "tools": [
+        "node tools/security.js <yol>",
+        "node tools/scan.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "seo-audit",
+      "title": "SEO / GEO / AEO audit",
+      "keywords": [
+        "seo",
+        "sitemap",
+        "robots",
+        "canonical",
+        "meta description",
+        "json-ld",
+        "schema.org",
+        "core web vitals",
+        "lcp",
+        "cls",
+        "tarama",
+        "arama motoru",
+        "indeks",
+        "geo",
+        "aeo",
+        "hreflang"
+      ],
+      "domains": [
+        "html"
+      ],
+      "lead": "seo-expert",
+      "support": [],
+      "modules": [
+        "html/seo-expert.md"
+      ],
+      "ruleHints": [
+        "seo"
+      ],
+      "tools": [
+        "node tools/seo.js <url>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "standard"
+    },
+    {
+      "id": "db-design",
+      "title": "Database / schema / migration",
+      "keywords": [
+        "veritabani",
+        "tablo",
+        "semasi",
+        "semayi",
+        "sema degis",
+        "sema tasar",
+        "migration",
+        "indeks",
+        "index",
+        "sql",
+        "sorgu",
+        "query",
+        "normalizasyon",
+        "foreign key",
+        "iliski",
+        "mysql",
+        "postgres",
+        "sqlite",
+        "mssql"
+      ],
+      "domains": [
+        "backend"
+      ],
+      "lead": "backend-developer",
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "code/backend/database-dba.md",
+        "code/backend/sql-database-expert.md"
+      ],
+      "tools": [
+        "node tools/audit.js <yol> --only=sql",
+        "node tools/lint.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "migration"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "api-design",
+      "title": "API / endpoint / service contract",
+      "keywords": [
+        "api",
+        "endpoint",
+        "rest api",
+        "restful",
+        "webhook",
+        "servis",
+        "controller",
+        "route",
+        "ipc",
+        "rpc",
+        "json cevap",
+        "entegrasyon"
+      ],
+      "domains": [
+        "backend"
+      ],
+      "lead": "backend-developer",
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "code/backend/backend-api-expert.md"
+      ],
+      "tools": [
+        "node tools/scan.js <yol>"
+      ],
+      "plan": {
+        "mode": "none",
+        "template": "feature"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "deploy-devops",
+      "title": "Deploy / infrastructure / CI-CD",
+      "keywords": [
+        "deploy",
+        "docker",
+        "nginx",
+        "apache",
+        "ssl",
+        "https",
+        "ci/cd",
+        "pipeline",
+        "yayin",
+        "canliya",
+        "sunucu",
+        "hosting",
+        "cron",
+        "github actions",
+        "docker compose",
+        "docker-compose",
+        "kubernetes",
+        "paketle",
+        "uygulamayi derle",
+        "uygulamasini derle",
+        "projeyi derle",
+        "programi derle",
+        "setup olustur",
+        "setup hazirla",
+        "surum artir",
+        "surumu artir",
+        "kurulum paketi"
+      ],
+      "domains": [
+        "devops"
+      ],
+      "lead": "devops-engineer",
+      "leadByDomain": {
+        "mobile": "mobile-engineer",
+        "net": "developer",
+        "default": "devops-engineer"
+      },
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "devops/standards.md"
+      ],
+      "tools": [
+        "node tools/security.js --url=<https://...>"
+      ],
+      "plan": {
+        "mode": "pm",
+        "template": "release"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "test-qa",
+      "title": "Test / regression / E2E",
+      "keywords": [
+        "test",
+        "regresyon",
+        "e2e",
+        "playwright",
+        "phpunit",
+        "pest",
+        "pytest",
+        "vitest",
+        "jest",
+        "coverage",
+        "birim test",
+        "unit test",
+        "test yaz",
+        "test kos",
+        "kapsam testi"
+      ],
+      "domains": [
+        "qa"
+      ],
+      "lead": "qa-engineer",
+      "support": [],
+      "modules": [],
+      "protocols": true,
+      "tools": [
+        "node tools/test.js <dil> <yol> --mode=normal|full"
+      ],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "code-review",
+      "title": "Independent code review",
+      "keywords": [
+        "review",
+        "incele",
+        "gozden gecir",
+        "kod inceleme",
+        "denetle",
+        "second opinion",
+        "pr review"
+      ],
+      "domains": [],
+      "lead": "polyglot-code-reviewer",
+      "support": [],
+      "modules": [
+        "qa/discipline/bug-hunter.md"
+      ],
+      "tools": [
+        "node tools/scan.js <yol>"
+      ],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "refactor",
+      "title": "Refactor / simplify",
+      "keywords": [
+        "refactor",
+        "sadelestir",
+        "temizle",
+        "yeniden yapilandir",
+        "okunabilir",
+        "simplify",
+        "tekrar eden kod",
+        "optimize et kod"
+      ],
+      "domains": [],
+      "lead": "@domain",
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "qa/discipline/code-simplification.md"
+      ],
+      "tools": [
+        "node tools/verify.js <yol>"
+      ],
+      "plan": {
+        "mode": "none",
+        "template": "refactor"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "performance",
+      "title": "Performance / memory / latency",
+      "keywords": [
+        "performans",
+        "hiz",
+        "yavas",
+        "bellek",
+        "memory",
+        "optimizasyon",
+        "profil",
+        "cache",
+        "gecikme",
+        "latency",
+        "n+1",
+        "lcp"
+      ],
+      "domains": [],
+      "lead": "@domain",
+      "support": [
+        "qa-engineer"
+      ],
+      "modules": [],
+      "tools": [],
+      "plan": {
+        "mode": "none",
+        "template": "feature"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "docs",
+      "title": "Technical documentation",
+      "keywords": [
+        "dokuman",
+        "readme",
+        "changelog",
+        "openapi",
+        "swagger",
+        "kilavuz",
+        "wiki",
+        "documentation",
+        "belge yaz"
+      ],
+      "domains": [
+        "html"
+      ],
+      "lead": "writer",
+      "support": [],
+      "modules": [
+        "html/technical-writer.md"
+      ],
+      "tools": [],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "content",
+      "title": "Marketing / editorial content",
+      "keywords": [
+        "icerik",
+        "makale",
+        "blog",
+        "metin yaz",
+        "copy",
+        "urun aciklamasi",
+        "baslik oner",
+        "seo metni"
+      ],
+      "domains": [
+        "html"
+      ],
+      "lead": "writer",
+      "support": [],
+      "modules": [
+        "html/content-editor-expert.md"
+      ],
+      "tools": [
+        "node tools/ui.js --only content <yol>"
+      ],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "ui-build",
+      "title": "UI / page / component",
+      "keywords": [
+        "arayuz",
+        "tasarim",
+        "sayfa",
+        "ekran",
+        "html",
+        "css",
+        "bootstrap",
+        "tailwind",
+        "responsive",
+        "buton",
+        "tema",
+        "landing",
+        "menu",
+        "navbar",
+        "modal",
+        "ui",
+        "ux",
+        "component"
+      ],
+      "domains": [
+        "html"
+      ],
+      "lead": "@domain",
+      "support": [],
+      "modules": [],
+      "ruleHints": [
+        "html.md"
+      ],
+      "tools": [],
+      "plan": {
+        "mode": "none",
+        "template": "feature"
+      },
+      "tokenMode": "standard"
+    },
+    {
+      "id": "mcp-skill",
+      "title": "Build MCP server / skill / plugin part",
+      "keywords": [
+        "mcp",
+        "skill",
+        "eklenti",
+        "plugin",
+        "ajan olustur",
+        "agent olustur",
+        "komut ekle"
+      ],
+      "domains": [
+        "qa"
+      ],
+      "lead": "main",
+      "support": [],
+      "modules": [
+        "qa/meta/mcp-builder.md",
+        "qa/meta/skill-creator.md"
+      ],
+      "tools": [],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "fix-bug",
+      "title": "Bug fix / broken behavior",
+      "keywords": [
+        "hata",
+        "bug",
+        "duzelt",
+        "calismiyor",
+        "bozuk",
+        "crash",
+        "exception",
+        "fatal",
+        "500",
+        "patladi",
+        "fix",
+        "broken",
+        "error",
+        "undefined",
+        "sorun",
+        "beyaz ekran",
+        "acilmiyor",
+        "gelmiyor"
+      ],
+      "domains": [],
+      "lead": "@domain",
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "qa/discipline/systematic-debugging.md"
+      ],
+      "tools": [
+        "node tools/verify.js <yol>"
+      ],
+      "plan": {
+        "mode": "none",
+        "template": "bugfix"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "new-feature",
+      "title": "New feature / implementation",
+      "keywords": [
+        "ekle",
+        "yeni ozellik",
+        "gelistir",
+        "olustur",
+        "implement",
+        "add feature",
+        "build",
+        "kodla",
+        "entegre et",
+        "modul",
+        "yap",
+        "yaz",
+        "hazirla",
+        "yazalim",
+        "kur"
+      ],
+      "domains": [],
+      "lead": "@domain",
+      "support": [
+        "zero-error-verifier"
+      ],
+      "modules": [],
+      "tools": [
+        "node tools/verify.js <yol>"
+      ],
+      "plan": {
+        "mode": "none",
+        "template": "feature"
+      },
+      "tokenMode": "standard",
+      "ruleHints": []
+    },
+    {
+      "id": "status",
+      "title": "Status / handoff",
+      "keywords": [
+        "durum",
+        "devir",
+        "kaldigimiz",
+        "nerede kaldik",
+        "rapor",
+        "ilerleme",
+        "status",
+        "handoff"
+      ],
+      "domains": [
+        "project-manager"
+      ],
+      "lead": "main",
+      "support": [],
+      "modules": [],
+      "tools": [
+        "node tools/project.js status <proje>"
+      ],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "explain",
+      "title": "Explain / research (no change)",
+      "keywords": [
+        "nedir",
+        "nasil calisir",
+        "acikla",
+        "anlat",
+        "neden",
+        "what is",
+        "how does",
+        "explain",
+        "arastir",
+        "ornek goster",
+        "fark"
+      ],
+      "domains": [],
+      "lead": "main",
+      "support": [],
+      "modules": [],
+      "tools": [],
+      "plan": {
+        "mode": "none"
+      },
+      "tokenMode": "lean",
+      "ruleHints": []
+    },
+    {
+      "id": "architecture-review",
+      "title": "Architecture and dependency boundary review",
+      "keywords": [
+        "architecture",
+        "mimari",
+        "katman",
+        "circular dependency",
+        "dependency graph",
+        "modular monolith"
+      ],
+      "domains": [
+        "architecture"
+      ],
+      "lead": "architecture-reviewer",
+      "support": [
+        "reliability-reviewer"
+      ],
+      "modules": [
+        "architecture/SKILL.md"
+      ],
+      "tools": [
+        "node tools/architecture.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "deep",
+      "ruleHints": [
+        "architecture"
+      ]
+    },
+    {
+      "id": "release-readiness",
+      "title": "Release, SBOM and supply-chain readiness",
+      "keywords": [
+        "release",
+        "yayın",
+        "sürüm",
+        "sbom",
+        "cyclonedx",
+        "supply chain",
+        "provenance",
+        "rollback"
+      ],
+      "domains": [
+        "release",
+        "devops"
+      ],
+      "lead": "release-engineer",
+      "support": [
+        "qa-engineer",
+        "zero-error-verifier"
+      ],
+      "modules": [
+        "release/SKILL.md"
+      ],
+      "tools": [
+        "node tools/release.js <yol>",
+        "node tools/scan.js <yol>"
+      ],
+      "plan": {
+        "mode": "pm",
+        "template": "release"
+      },
+      "tokenMode": "deep",
+      "ruleHints": [
+        "release"
+      ]
+    },
+    {
+      "id": "observability-review",
+      "title": "Observability, telemetry and SRE review",
+      "keywords": [
+        "observability",
+        "telemetry",
+        "opentelemetry",
+        "tracing",
+        "metrics",
+        "health endpoint",
+        "slo"
+      ],
+      "domains": [
+        "observability"
+      ],
+      "lead": "observability-engineer",
+      "support": [
+        "security-expert"
+      ],
+      "modules": [
+        "observability/SKILL.md"
+      ],
+      "tools": [
+        "node tools/observability.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "standard",
+      "ruleHints": [
+        "observability"
+      ]
+    },
+    {
+      "id": "performance-review",
+      "title": "Performance budget and load-test review",
+      "keywords": [
+        "performance",
+        "performans",
+        "latency",
+        "throughput",
+        "load test",
+        "stress test",
+        "benchmark",
+        "k6"
+      ],
+      "domains": [
+        "performance"
+      ],
+      "lead": "performance-engineer",
+      "support": [
+        "qa-engineer",
+        "backend-developer"
+      ],
+      "modules": [
+        "performance/SKILL.md"
+      ],
+      "tools": [
+        "node tools/performance.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "deep",
+      "ruleHints": [
+        "performance"
+      ]
+    },
+    {
+      "id": "reliability-audit",
+      "title": "AI reliability and evidence audit",
+      "keywords": [
+        "ai reliability",
+        "güvenilirlik",
+        "varsayım",
+        "prompt injection",
+        "hata önleme",
+        "kanıt"
+      ],
+      "domains": [
+        "ai-reliability"
+      ],
+      "lead": "reliability-reviewer",
+      "support": [
+        "qa-engineer",
+        "security-expert"
+      ],
+      "modules": [
+        "ai-reliability/SKILL.md"
+      ],
+      "tools": [
+        "node tools/reliability.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "deep",
+      "ruleHints": [
+        "ai-reliability"
+      ]
+    },
+    {
+      "id": "ui-ux-audit",
+      "title": "Cross-platform UI/UX and accessibility audit",
+      "keywords": [
+        "ui ux",
+        "ux",
+        "design system",
+        "tasarım sistemi",
+        "wcag",
+        "accessibility",
+        "a11y",
+        "responsive design",
+        "wpf ui",
+        "xaml ui",
+        "mobil ui",
+        "compose ui",
+        "swiftui"
+      ],
+      "domains": [
+        "ui-ux"
+      ],
+      "lead": "ui-ux-reviewer",
+      "support": [
+        "frontend-developer",
+        "mobile-engineer",
+        "dotnet-architect",
+        "reliability-reviewer"
+      ],
+      "modules": [
+        "ui-ux/SKILL.md"
+      ],
+      "tools": [
+        "node tools/uiux.js <yol>",
+        "node tools/ui.js <yol>",
+        "node tools/verify.js <yol>"
+      ],
+      "plan": {
+        "mode": "inline",
+        "template": "audit"
+      },
+      "tokenMode": "deep",
+      "ruleHints": [
+        "ui-ux"
+      ]
+    }
+  ],
+  "planTemplates": [
+    {
+      "id": "project",
+      "title": "Yeni proje / büyük iş",
+      "phases": [
+        {
+          "id": "scope",
+          "title": "Kapsam ve hedef",
+          "owner": "project-manager",
+          "steps": [
+            "Hedef, kısıtlar ve kabul ölçütlerini en fazla 5 maddede yaz",
+            "docs/proje_profili.json oku (yoksa project.js profile çalıştır)",
+            "Etkilenen alanları (domain) ve riskleri listele"
+          ],
+          "gate": "Kabul ölçütleri yazılı"
+        },
+        {
+          "id": "design",
+          "title": "Mimari ve atama",
+          "owner": "project-manager",
+          "steps": [
+            "Her alan için ajan + modül ata (route_task kartı)",
+            "Alanlar arası sözleşmeleri (API, veritabanı, IPC) netleştir",
+            "Bağımlılık sırasını çıkar"
+          ],
+          "gate": "Her işin sahibi ve aracı belli"
+        },
+        {
+          "id": "slice",
+          "title": "Atomik görev kırılımı",
+          "owner": "project-manager",
+          "steps": [
+            "Görevleri tek doğrulamayla kapanacak atomik parçalara böl",
+            "Her göreve sahip ajan ve doğrulama komutu yaz",
+            "P0-P3 önceliklendir"
+          ],
+          "gate": "Her adım tek doğrulamayla kapanır"
+        },
+        {
+          "id": "build",
+          "title": "Uygulama",
+          "owner": "@lead",
+          "steps": [
+            "Görevleri sırayla uygula (okumadan yazma yok, cerrahi diff, BOM'suz UTF-8)",
+            "Her görev sonunda: {verify}",
+            "devir.md'ye kayıt düş (project.js log)"
+          ],
+          "gate": "Görev başına doğrulama çıktısı var"
+        },
+        {
+          "id": "verify",
+          "title": "Doğrulama ve 4/4 kalite kapısı",
+          "owner": "qa-engineer",
+          "steps": [
+            "Normal test protokolünü koştur (qa/protocols)",
+            "Sürüm öncesi tam regresyon",
+            "zero-error-verifier ile bağımsız doğrulama"
+          ],
+          "gate": "4/4 kalite kapısı PASS"
+        },
+        {
+          "id": "handoff",
+          "title": "Teslim ve devir",
+          "owner": "project-manager",
+          "steps": [
+            "plan.md adımlarını kapat",
+            "devir.md'yi özetle",
+            "Açık riskleri ve sonraki adımı yaz"
+          ],
+          "gate": "plan.md ve devir.md güncel"
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "Özellik / küçük geliştirme",
+      "phases": [
+        {
+          "id": "analyze",
+          "title": "Analiz",
+          "owner": "@lead",
+          "steps": [
+            "İlgili dosya ve sözleşmeleri oku (okumadan yazma yok)",
+            "Aynı kalıbın başka yerlerde kullanımını ara"
+          ],
+          "gate": "Etki alanı belli"
+        },
+        {
+          "id": "implement",
+          "title": "Uygulama",
+          "owner": "@lead",
+          "steps": [
+            "Cerrahi değişiklik yap (BOM'suz UTF-8, tasarım kilidi)"
+          ],
+          "gate": "Değişiklik yalnız hedef satırlarda"
+        },
+        {
+          "id": "verify",
+          "title": "Doğrulama",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "{verify}",
+            "Normal test protokolü"
+          ],
+          "gate": "Komut çıktısı kanıt olarak aktarıldı"
+        },
+        {
+          "id": "close",
+          "title": "Kapanış",
+          "owner": "main",
+          "steps": [
+            "devir.md'ye kayıt düş"
+          ],
+          "gate": "Kayıt yazıldı"
+        }
+      ]
+    },
+    {
+      "id": "bugfix",
+      "title": "Hata düzeltme",
+      "phases": [
+        {
+          "id": "reproduce",
+          "title": "Yeniden üret",
+          "owner": "@lead",
+          "steps": [
+            "Hatayı yeniden üret veya log/izden kanıtla"
+          ],
+          "gate": "Hata kanıtlı"
+        },
+        {
+          "id": "root",
+          "title": "Kök neden",
+          "owner": "@lead",
+          "steps": [
+            "Kök nedeni izle (qa/discipline/systematic-debugging.md), belirtiyi değil nedeni düzelt"
+          ],
+          "gate": "Kök neden tek cümleyle yazılı"
+        },
+        {
+          "id": "fix",
+          "title": "Düzeltme",
+          "owner": "@lead",
+          "steps": [
+            "En küçük güvenli değişiklikle düzelt"
+          ],
+          "gate": "Diff minimal"
+        },
+        {
+          "id": "sweep",
+          "title": "Tüm kodda tara",
+          "owner": "@lead",
+          "steps": [
+            "Aynı hata kalıbını tüm kod tabanında ara ve düzelt"
+          ],
+          "gate": "Aynı kalıp kalmadı"
+        },
+        {
+          "id": "verify",
+          "title": "Doğrulama",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "{verify}"
+          ],
+          "gate": "Hata artık üretilmiyor, çıktı kanıtlı"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Denetim (SEO / güvenlik)",
+      "phases": [
+        {
+          "id": "scope",
+          "title": "Kapsam",
+          "owner": "main",
+          "steps": [
+            "Hedef URL/yolu doğrula (canlı URL bilinmiyorsa kullanıcıya sor)"
+          ],
+          "gate": "Hedef net"
+        },
+        {
+          "id": "scan",
+          "title": "Tarama",
+          "owner": "@lead",
+          "steps": [
+            "{verify}"
+          ],
+          "gate": "Araç çıktıları toplandı"
+        },
+        {
+          "id": "triage",
+          "title": "Önceliklendirme",
+          "owner": "@lead",
+          "steps": [
+            "Bulguları P0-P3 olarak sırala (P0: engelleyici/kritik)"
+          ],
+          "gate": "Bulgular önceliklendirildi"
+        },
+        {
+          "id": "patch",
+          "title": "Onarım",
+          "owner": "@lead",
+          "steps": [
+            "Yerelde düzelt; değişen dosyaları guncelleme/ ağacına aynı yollarla paketle"
+          ],
+          "gate": "Yama hazır"
+        },
+        {
+          "id": "reverify",
+          "title": "Yeniden doğrulama",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "Taramayı tekrarla ve farkı raporla"
+          ],
+          "gate": "P0/P1 kalmadı"
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "Veritabanı şema değişikliği",
+      "phases": [
+        {
+          "id": "plan",
+          "title": "Plan ve yedek",
+          "owner": "backend-developer",
+          "steps": [
+            "Yedek al; çift adımlı (Up/Down) migration planla",
+            "Etkilenen sorguları ve modelleri listele"
+          ],
+          "gate": "Geri dönüş yolu var"
+        },
+        {
+          "id": "write",
+          "title": "Migration yaz",
+          "owner": "backend-developer",
+          "steps": [
+            "Up ve Down betiklerini yaz (3NF, indeksler, utf8mb4_turkish_ci)"
+          ],
+          "gate": "Betikler hazır"
+        },
+        {
+          "id": "dryrun",
+          "title": "Deneme",
+          "owner": "backend-developer",
+          "steps": [
+            "SQL Server/SQLite: DDL'i transaction içinde dene ve geri al. MySQL/MariaDB: DDL örtük commit eder, kopya/staging şemada dene (yedek ve Down betiği hazır)",
+            "EXPLAIN ile sorguları doğrula"
+          ],
+          "gate": "Hatasız ve indeksli"
+        },
+        {
+          "id": "apply",
+          "title": "Uygula",
+          "owner": "backend-developer",
+          "steps": [
+            "Uygula (üretimde yalnız sahibin onayıyla) ve etkilenen kod yollarını güncelle"
+          ],
+          "gate": "Uygulama şemayla uyumlu"
+        },
+        {
+          "id": "verify",
+          "title": "Doğrulama",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "{verify}"
+          ],
+          "gate": "Kanıt var"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "title": "Yayın / dağıtım",
+      "phases": [
+        {
+          "id": "preflight",
+          "title": "Ön kontrol",
+          "owner": "qa-engineer",
+          "steps": [
+            "Tam regresyon protokolünü koştur",
+            "Gizli bilgi taraması (scan.js)",
+            "Dosya adı büyük/küçük harf uyumu (Windows → Linux)"
+          ],
+          "gate": "Ön kontrol temiz"
+        },
+        {
+          "id": "package",
+          "title": "Paketle",
+          "owner": "devops-engineer",
+          "steps": [
+            "Derle/paketle; sürüm numarasını güncelle"
+          ],
+          "gate": "Paket hazır"
+        },
+        {
+          "id": "deploy",
+          "title": "Aşamalı yayın",
+          "owner": "devops-engineer",
+          "steps": [
+            "Önce hazırlık ortamına, sonra canlıya (sahibin açık onayıyla)"
+          ],
+          "gate": "Yayın tamam"
+        },
+        {
+          "id": "smoke",
+          "title": "Duman testi",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "Sağlık ucu ve kritik akışlar; güvenlik başlıkları (security.js --url)"
+          ],
+          "gate": "Kritik akışlar çalışıyor"
+        },
+        {
+          "id": "rollback",
+          "title": "Geri dönüş ve devir",
+          "owner": "project-manager",
+          "steps": [
+            "Geri dönüş adımını yaz; devir.md'ye işle"
+          ],
+          "gate": "Geri dönüş planı kayıtlı"
+        }
+      ]
+    },
+    {
+      "id": "refactor",
+      "title": "Sadeleştirme / yeniden yapılandırma",
+      "phases": [
+        {
+          "id": "baseline",
+          "title": "Taban çizgisi",
+          "owner": "qa-engineer",
+          "steps": [
+            "Davranışı koruyan mevcut testleri/komutları koştur ve sonucu kaydet"
+          ],
+          "gate": "Taban sonucu kayıtlı"
+        },
+        {
+          "id": "steps",
+          "title": "Küçük adımlar",
+          "owner": "@lead",
+          "steps": [
+            "Davranışı değiştirmeden küçük adımlarla sadeleştir (qa/discipline/code-simplification.md)"
+          ],
+          "gate": "Her adım davranış korur"
+        },
+        {
+          "id": "verify",
+          "title": "Doğrulama",
+          "owner": "zero-error-verifier",
+          "steps": [
+            "{verify}",
+            "Taban sonucuyla karşılaştır"
+          ],
+          "gate": "Sonuç taban çizgisiyle aynı"
+        }
+      ]
+    }
+  ],
+  "routing_rules": [
+    {
+      "condition": "The change spans two or more domains",
+      "action": "Check both sides of every contract you touched (field names, types, status codes, message shapes) and run each domain's verification.",
+      "minMatch": 2
+    },
+    {
+      "condition": "Client code calls server code (ts/js/html/mobile <-> php/net/python/backend)",
+      "action": "Read the endpoint handler and the caller together; confirm request/response shape on both sides; run both verifications.",
+      "domains": [
+        "typescript",
+        "html",
+        "mobile",
+        "php",
+        "net",
+        "python",
+        "backend"
+      ],
+      "minMatch": 2
+    },
+    {
+      "condition": "A .sql file, migration or model changed",
+      "action": "Two-step (Up/Down) migration; EXPLAIN affected queries; re-check every query and model using the changed columns.",
+      "domains": [
+        "backend"
+      ],
+      "minMatch": 1
+    },
+    {
+      "condition": "Server code renders HTML",
+      "action": "Escape all output (htmlspecialchars ENT_QUOTES UTF-8), single H1, alt+width/height on images, lang=\"tr\", meta charset first.",
+      "domains": [
+        "html",
+        "php",
+        "net",
+        "typescript",
+        "python"
+      ],
+      "minMatch": 2
+    },
+    {
+      "condition": "A PHP file was written or edited",
+      "action": "Two-stage: tools/bom.js --fix, then php -l; declare(strict_types=1) on line 1.",
+      "domains": [
+        "php"
+      ],
+      "minMatch": 1
+    },
+    {
+      "condition": "Authentication, sessions, uploads, secrets or raw user input are touched",
+      "action": "Load code/backend/security-expert.md and run tools/security.js + tools/scan.js before reporting done.",
+      "domains": [
+        "php",
+        "backend",
+        "typescript",
+        "python",
+        "net"
+      ],
+      "minMatch": 1
+    },
+    {
+      "condition": "A web, XAML/WPF or mobile UI changes",
+      "action": "Run the unified UI/UX gate, preserve platform-native semantics, check focus/accessible names/target sizes/states, and leave visual/device checks explicitly MANUAL when not executed.",
+      "domains": [
+        "html",
+        "net",
+        "mobile",
+        "ui-ux"
+      ],
+      "minMatch": 1
+    },
+    {
+      "condition": "Dockerfile, CI, web-server config or a release is involved",
+      "action": "Run the qa full protocol first; secrets only in .env; non-root containers; production deploy only with the owner's explicit approval.",
+      "domains": [
+        "devops"
+      ],
+      "minMatch": 1
+    },
+    {
+      "condition": "The task is multi-step or multi-domain, or starts a project",
+      "action": "Let the project-manager agent build docs/plan.md with plan_task before any code is touched.",
+      "domains": [
+        "project-manager"
+      ],
+      "minMatch": 1
+    }
+  ],
+  "workflow": [
+    "1. Route: call route_task (MCP) or `node tools/route.js \"<task>\" [--paths ...]`; follow the card, read nothing outside it.",
+    "2. Plan: \"none\" (small fix, feature, refactor) -> act at once, no plan or devir files; \"inline\" (audits, migrations) -> short numbered list in chat; \"pm\" (new project, release) -> project-manager runs plan_task and writes docs/plan.md.",
+    "3. Read before write: open only the card's modules and rule file, then the target files and the contracts around them.",
+    "4. Act surgically: smallest diff, UTF-8 without BOM, design lock, no unrelated refactor.",
+    "5. Verify: run the card's tools; fix until clean; sweep the whole code base for the same bug pattern.",
+    "6. Independent check: dispatch zero-error-verifier (lean tier) for multi-file or risky changes.",
+    "7. Cross-boundary: apply the routing_rules shown on the card.",
+    "8. Record: only in pm mode - log_devir once per finished step; refresh project_profile only if the stack changed. Small fixes write nothing.",
+    "9. Report: one-line telemetry per step, literal command output, then the two-line real usage report (Turkish)."
+  ]
+}

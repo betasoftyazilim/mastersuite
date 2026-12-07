@@ -1,0 +1,37 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "project-manager",
+  "skill": "skills/project-manager/SKILL.md",
+  "description": "Planning, task slicing, quality gates, handoff.",
+  "layers": [
+    {
+      "id": "planning",
+      "responsibility": "plan.md creation from plan templates, atomic tasks",
+      "owns": ["docs/plan.md", "PLAN.md"]
+    },
+    {
+      "id": "handoff",
+      "responsibility": "devir log and session state",
+      "owns": ["docs/devir.md", "_OKU.txt"]
+    },
+    {
+      "id": "governance",
+      "responsibility": "project-specific user directives",
+      "owns": ["docs/kullanici_talimatlari.md"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "project-manager",
+      "agent": "project-manager",
+      "responsibility": "Builds docs/plan.md from plan templates, slices atomic tasks with owners and verification, enforces the 4 quality gates.",
+      "how": [
+        "Read project-manager/standards.md and rules/system.md only",
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
+        "node tools/project.js status",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": ["plan.md adımları güncel", "devir.md son işlemi içeriyor", "4/4 kalite kapısı kanıtlı"]
+}

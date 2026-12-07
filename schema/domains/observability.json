@@ -1,0 +1,15 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "observability",
+  "skill": "skills/observability/SKILL.md",
+  "description": "Structured logs, telemetry context, health signals, redaction and SLO evidence.",
+  "layers": [
+    { "id": "logging", "responsibility": "Structured, correlated and redacted application logs", "owns": ["**/*.cs", "**/*.ts", "**/*.js", "**/*.py", "**/*.php", "**/*.go", "**/*.java", "**/*.rs"] },
+    { "id": "health", "responsibility": "Liveness/readiness endpoints and dependency health", "owns": ["**/*health*", "**/*readiness*", "**/*liveness*", "**/Program.cs", "**/Startup.cs"] },
+    { "id": "telemetry", "responsibility": "OpenTelemetry-compatible traces, metrics and semantic context", "owns": [".observability.json", "observability.config.json", "telemetry.config.json", "**/*telemetry*", "**/*tracing*"] }
+  ],
+  "roles": [
+    { "id": "sre-reviewer", "agent": "observability-engineer", "responsibility": "Finds unsafe logging and missing operational evidence", "how": ["node tools/observability.js <path>", "Inspect service entry point and telemetry config", "Report literal output"] }
+  ],
+  "verification": ["No secret-like fields in log statements", "Health/readiness requirements are configured or explicitly SKIPPED", "Telemetry context and SLO evidence are scoped to the service"]
+}

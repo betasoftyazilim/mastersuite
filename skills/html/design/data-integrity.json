@@ -1,0 +1,56 @@
+{
+  "colors": {
+    "sha256": "e5b552bb6c312437765fae5d347583ee235d4a979309b3a3afa66208aa224857",
+    "bytes": 37941,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/colors.csv",
+    "upstreamBlobAtDiscovery": "5d2bf7389105f8a824b504b57cc93c00dc1d7e0a"
+  },
+  "typography": {
+    "sha256": "9229aebd67c6679b61f5294c34e9264ceb814382f6dfaee73dd6dfc6c796abbb",
+    "bytes": 49998,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/typography.csv",
+    "upstreamBlobAtDiscovery": "70d107d107de30150863c965767320ec33ef29ad"
+  },
+  "ux": {
+    "sha256": "838f32e985b35e94fa2e3ff84837b5b72e2215057656fd3481deb6fa9d1bbd08",
+    "bytes": 27517,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv",
+    "upstreamBlobAtDiscovery": "4e7d52b296537a03513b18b2c3f2b946cc802051"
+  },
+  "styles": {
+    "sha256": "88e01f2fb633d88b0bd31dbdec48c5818b49e3102e45922fe7ffe48bd369ed63",
+    "bytes": 149479,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv",
+    "upstreamBlobAtDiscovery": "d1eb2c216e453005ffa8232ffb94491c183afe3c"
+  },
+  "landing": {
+    "sha256": "aa7e5ca680a6e7b3135a7469914ad7dce8b9ad091fb6408e4e2968bfae551034",
+    "bytes": 25450,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/landing.csv",
+    "upstreamBlobAtDiscovery": "34858160aa2789c49dca274d48bb116d51dd3f0a"
+  },
+  "products": {
+    "sha256": "232d239c131a293538fce89cae037f7801e9f14075656481760ecd639321c906",
+    "bytes": 75624,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/products.csv",
+    "upstreamBlobAtDiscovery": "9f40f1d1f9743c4a81603076dfbfd115bbb55246"
+  },
+  "charts": {
+    "sha256": "bab4b69137558b4fd1b187678c9703569d227fb44c6e1941abe58c70c0c4b298",
+    "bytes": 23366,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/charts.csv",
+    "upstreamBlobAtDiscovery": "c6f4f875fd5b34379f24dbb541539492366a1058"
+  },
+  "app": {
+    "sha256": "25efcb6ea4a5fa4faff560e91134c3960d6284491d730bf510afa2f080b62df3",
+    "bytes": 11047,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/app-interface.csv",
+    "upstreamBlobAtDiscovery": "95e328c807a23be02c9c32c736d0fa19109c6076"
+  },
+  "motion": {
+    "sha256": "21d5ef78b4e25634f408b1c0196485c5acb5cbfc3792416f4bff70d700761413",
+    "bytes": 14680,
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/motion.csv",
+    "upstreamBlobAtDiscovery": "8e0ca9ceb0e4cd4832aee60ac74713e1e1830de8"
+  }
+}

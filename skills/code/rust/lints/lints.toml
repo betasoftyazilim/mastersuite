@@ -1,0 +1,78 @@
+# Drop-in lint policy for Rust projects (machine-checkable half of rules/rust.md).
+# Copy the tables into the WORKSPACE ROOT Cargo.toml, then in every member crate add:
+#   [lints]
+#   workspace = true
+# Verify: cargo clippy --workspace --all-targets -- -D warnings
+# Every lint below was chosen because it catches a defect class seen in real reviews; remove a line only with a written reason.
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"          # each unsafe op inside unsafe fn needs its own unsafe block
+unused_must_use = "deny"                 # ignored Result/Future
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+# unsafe_code = "forbid"                 # enable for every crate that has no unsafe (most of them)
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# --- panics and error handling
+unwrap_used = "warn"                     # use "deny" for library crates; relax per-crate in tests via clippy.toml
+expect_used = "warn"
+panic = "warn"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"                # v[i] panics: use get()/iterators for untrusted indices
+unreachable = "warn"
+let_underscore_must_use = "warn"
+let_underscore_future = "deny"
+map_err_ignore = "warn"
+unwrap_in_result = "warn"
+panic_in_result_fn = "warn"
+
+# --- numeric and memory safety
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+cast_lossless = "warn"
+arithmetic_side_effects = "warn"         # enable for money/size/offset math; noisy elsewhere
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "warn"
+mem_forget = "deny"
+transmute_ptr_to_ptr = "deny"
+missing_safety_doc = "deny"
+
+# --- async / concurrency
+await_holding_lock = "deny"              # lock guard held across .await
+await_holding_refcell_ref = "deny"
+large_futures = "warn"
+future_not_send = "warn"
+rc_mutex = "deny"                        # Rc<Mutex<_>> is a design error
+mutex_atomic = "warn"
+significant_drop_tightening = "warn"
+significant_drop_in_scrutinee = "warn"
+
+# --- API and style hygiene
+dbg_macro = "deny"
+print_stdout = "warn"                    # library/server code logs with tracing
+print_stderr = "warn"
+use_debug = "warn"
+exit = "deny"                            # std::process::exit skips destructors
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+large_enum_variant = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+wildcard_enum_match_arm = "warn"         # new variants must break loudly
+string_slice = "warn"                    # byte-index slicing of str panics on UTF-8 boundaries
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+must_use_candidate = "warn"
+module_name_repetitions = "allow"        # pedantic noise
+too_many_lines = "allow"
+similar_names = "allow"
+
+# --- tests: keep unwrap/expect/panic usable inside #[cfg(test)] by shipping clippy.toml next to this file

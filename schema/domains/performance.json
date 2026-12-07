@@ -1,0 +1,14 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "performance",
+  "skill": "skills/performance/SKILL.md",
+  "description": "Numeric performance budgets, authorized load-test assets and measured regressions.",
+  "layers": [
+    { "id": "budgets", "responsibility": "Latency, error, throughput, memory and bundle budgets", "owns": ["performance.config.json", ".performance.json", "**/*budget*"] },
+    { "id": "load-tests", "responsibility": "Smoke/normal/stress test scripts with safe thresholds", "owns": ["**/k6/**", "**/*k6*.js", "**/*load*", "**/*stress*", "**/*benchmark*"] }
+  ],
+  "roles": [
+    { "id": "performance-engineer", "agent": "performance-engineer", "responsibility": "Checks budgets and parses load-test scripts without generating traffic", "how": ["node tools/performance.js <path>", "Run k6 only against an authorized environment", "Report exact thresholds and literal output"] }
+  ],
+  "verification": ["Budgets are positive numeric values", "Load scripts define thresholds", "No traffic is generated implicitly", "Missing k6 is explicitly SKIPPED"]
+}

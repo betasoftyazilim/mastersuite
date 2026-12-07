@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * Claude Code plugin hook (stdin JSON in, optional JSON out). Never blocks: every failure exits 0 silently.
+ *
+ *   hook.js session-start   injects a 3-5 line project memory (plan progress, last devir rows, stack) when docs/ exists,
+ *                           and starts a background offline Graphify code-graph rebuild (graphify update .)
+ *   hook.js post            PostToolUse for Read/Edit/Write/fs_*:
+ *                             1. strips a UTF-8 BOM from the file just written (Edit/Write) - only for file types where a BOM is a
+ *                                defect (PHP, JSON, JS, HTML, CSS, SQL, YAML, TXT, MD, .htaccess, .env: tools/lib/encoding.js
+ *                                DEFAULT_SCAN_EXTS); .ps1, .csv, .reg, .bat, .cs ... keep theirs - and says so,
+ *                             2. injects the matching rules/<domain>.md ONCE per session (dynamic rule loading:
+ *                                touching a .cs file loads only net.md, never php.md).
+ *
+ * Domain -> rules mapping comes from schema/orchestration.json (domains[].triggers.extensions, domains[].rules);
+ * core.md is imported by CLAUDE.md and is never injected here.
+ *
+ * Output budget: Claude Code replaces any additionalContext above 10,000 characters by a 2 KB preview, so one call injects at most
+ * MAX_TOTAL characters. A rule that does not fit is NOT marked as loaded and arrives on the next touch. The "loaded" state is one
+ * flag file per (session, rule) created with O_EXCL, so parallel hook processes never inject the same rule twice.
+ */
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const MAX_TOTAL = 9000;
+const STATE_DIR = path.join(os.tmpdir(), 'master-suite');
+// rule files that apply to a subset of the domain's extensions (seo.md is for pages, not for .css/.vue/.svelte)
+const RULE_ONLY_FOR = { 'rules/seo.md': ['.html', '.htm', '.twig', '.blade.php'] };
+
+function readStdin() {
+  try { return JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch { return {}; }
+}
+
+function out(event, text) {
+  if (!text) return;
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: text } }));
+}
+
+const noBom = (s) => (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s);
+
+function loadOrchestration() {
+  return JSON.parse(noBom(fs.readFileSync(path.join(ROOT, 'schema', 'orchestration.json'), 'utf8')));
+}
+
+/**
+ * Domains owning the longest matching extension (ties keep every tied domain, most specific = fewest extensions first),
+ * as an ordered rule list. A bare "Dockerfile" matches the ".dockerfile" trigger.
+ */
+function rulesForFile(file, orch) {
+  const base = path.basename(file).toLowerCase();
+  let len = 0;
+  let hits = [];
+  for (const d of orch.domains) {
+    if (!d.rules || !d.rules.length) continue;
+    for (const ext of (d.triggers && d.triggers.extensions) || []) {
+      const e = ext.toLowerCase();
+      const match = base.endsWith(e) || (e === '.dockerfile' && (base === 'dockerfile' || base.startsWith('dockerfile.')));
+      if (!match) continue;
+      if (e.length > len) { len = e.length; hits = [d]; } else if (e.length === len && !hits.includes(d)) hits.push(d);
+    }
+  }
+  if (!hits.length) return null;
+  const count = (d) => ((d.triggers && d.triggers.extensions) || []).length;
+  hits.sort((a, b) => count(a) - count(b));
+  const rules = [];
+  for (const d of hits) {
+    for (const rel of d.rules) {
+      const only = RULE_ONLY_FOR[rel];
+      if (only && !only.some((x) => base.endsWith(x))) continue;
+      if (!rules.includes(rel)) rules.push(rel);
+    }
+  }
+  return rules.length ? { domain: hits.map((d) => d.id).join('+'), rules } : null;
+}
+
+const safeId = (sid) => String(sid || 'default').replace(/[^\w-]/g, '_').slice(0, 80);
+const flagFile = (sid, rel) => path.join(STATE_DIR, `hook-${safeId(sid)}-${rel.replace(/[^\w.-]+/g, '_')}.flag`);
+
+/** Atomically marks a rule as loaded for this session. false = another hook (or an earlier call) already did. */
+function claim(sid, rel) {
+  try {
+    fs.mkdirSync(STATE_DIR, { recursive: true });
+    fs.closeSync(fs.openSync(flagFile(sid, rel), 'wx'));
+    return true;
+  } catch (err) {
+    return err.code !== 'EEXIST'; // unwritable state dir: fail open (inject) rather than lose the rule
+  }
+}
+
+function pruneOldState() {
+  try {
+    const limit = Date.now() - 3 * 24 * 3600 * 1000;
+    for (const f of fs.readdirSync(STATE_DIR)) {
+      if (!f.startsWith('hook-')) continue;
+      const p = path.join(STATE_DIR, f);
+      if (fs.statSync(p).mtimeMs < limit) fs.unlinkSync(p);
+    }
+  } catch { /* ignore */ }
+}
+
+/** Removes a leading UTF-8 BOM, but only from file types where a BOM is a defect. Returns true when it did. */
+function stripBom(file) {
+  try {
+    const fd = fs.openSync(file, 'r');
+    const head = Buffer.alloc(3);
+    const n = fs.readSync(fd, head, 0, 3, 0);
+    fs.closeSync(fd);
+    if (n === 3 && head[0] === 0xef && head[1] === 0xbb && head[2] === 0xbf && require('./mcp/common').isBomStrict(file)) {
+      const buf = fs.readFileSync(file);
+      fs.writeFileSync(file, buf.subarray(3));
+      return true;
+    }
+  } catch { /* ignore */ }
+  return false;
+}
+
+const isInside = (file, dir) => path.resolve(file).toLowerCase().startsWith(path.resolve(dir).toLowerCase() + path.sep);
+
+// PHP is often not on PATH on the owner's Windows machine; fall back to the canonical Prolocal install.
+function phpBin() {
+  if (process.platform !== 'win32') return 'php';
+  for (const dir of ['php-8.3.18-nts-Win32-vs16-x64', 'php-8.4.5-nts-Win32-vs17-x64']) {
+    const exe = path.join('C:\\Prolocal\\bin\\php', dir, 'php.exe');
+    if (fs.existsSync(exe)) return exe;
+  }
+  return 'php';
+}
+
+/** Fast syntax check after an Edit/Write (json, js, php, py). Returns an error summary, or null when OK or when the checker is unavailable. */
+function quickSyntaxCheck(file) {
+  const ext = path.extname(file).toLowerCase();
+  const opts = { encoding: 'utf8', timeout: 4000, windowsHide: true };
+  try {
+    if (ext === '.json') {
+      if (/^(ts|js)config.*\.json$/i.test(path.basename(file)) || /[\\/]\.vscode[\\/]/.test(file)) return null; // JSON with comments is legal there
+      JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+      return null;
+    }
+    if (ext === '.js' || ext === '.mjs' || ext === '.cjs') {
+      const r = spawnSync(process.execPath, ['--check', file], opts);
+      return r.status === 0 ? null : (r.stderr || r.stdout || 'JS syntax error').trim().split(/\r?\n/).slice(0, 3).join(' | ');
+    }
+    if (ext === '.php') {
+      const r = spawnSync(phpBin(), ['-l', file], opts);
+      if (r.error) return null;
+      const msg = (r.stderr || r.stdout || 'PHP syntax error').trim();
+      if (/Could not open input file/i.test(msg)) return null;
+      return r.status === 0 ? null : msg.split(/\r?\n/).slice(0, 2).join(' | ');
+    }
+    if (ext === '.py') {
+      const r = spawnSync('python', ['-m', 'py_compile', file], opts);
+      if (r.error) return null;
+      const msg = (r.stderr || r.stdout || 'Python syntax error').trim();
+      if (/Microsoft Store|was not found|bulunamad/i.test(msg)) return null; // Windows python alias, not a real interpreter
+      return r.status === 0 ? null : msg.split(/\r?\n/).slice(-2).join(' | ');
+    }
+  } catch (e) {
+    return e.message;
+  }
+  return null;
+}
+
+function post(input) {
+  const ti = input.tool_input || {};
+  const file = ti.file_path || ti.path || ti.notebook_path;
+  if (!file || typeof file !== 'string') return;
+  const abs = path.resolve(input.cwd || process.cwd(), file);
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return;
+  const tool = String(input.tool_name || '');
+  const notes = [];
+
+  if (/Edit|Write|fs_write|fs_edit/i.test(tool)) {
+    if (stripBom(abs)) notes.push(`BOM removed from ${path.basename(abs)} (UTF-8 without BOM is mandatory for this file type).`);
+    const syntaxError = quickSyntaxCheck(abs);
+    if (syntaxError) notes.push(`Syntax error in ${path.basename(abs)}: ${syntaxError}`);
+  }
+
+  if (!isInside(abs, ROOT)) {
+    const hit = rulesForFile(abs, loadOrchestration());
+    if (hit) {
+      const sid = input.session_id;
+      for (const rel of hit.rules) {
+        if (fs.existsSync(flagFile(sid, rel))) continue;
+        const f = path.join(ROOT, rel);
+        if (!fs.existsSync(f)) continue;
+        let block = `[master-suite ${rel} - loaded once for this session because you touched ${path.basename(abs)}]\n${noBom(fs.readFileSync(f, 'utf8')).trim()}`;
+        const room = MAX_TOTAL - (notes.length ? notes.join('\n\n').length + 2 : 0);
+        if (block.length > room) {
+          if (notes.length) continue; // does not fit next to what is queued: arrives on the next touch (not claimed)
+          block = `${block.slice(0, room - 60)}\n...(cut; full file: ${rel})`;
+        }
+        if (claim(sid, rel)) notes.push(block);
+      }
+      pruneOldState();
+    }
+  }
+  out('PostToolUse', notes.join('\n\n'));
+}
+
+// Graphify (https://github.com/Graphify-Labs/graphify): code knowledge graph, rebuilt in the background at session start.
+// Offline AST only (no LLM, nothing leaves the machine). Off with MASTER_SUITE_GRAPHIFY=0. Fails silently if the CLI is missing.
+function graphifyBin() {
+  const exe = process.platform === 'win32' ? 'graphify.exe' : 'graphify';
+  const dirs = (process.env.PATH || '').split(path.delimiter).concat(path.join(os.homedir(), '.local', 'bin'));
+  for (const d of dirs) { if (d && fs.existsSync(path.join(d, exe))) return path.join(d, exe); }
+  return null;
+}
+
+function graphifyStart(cwd) {
+  if (process.env.MASTER_SUITE_GRAPHIFY === '0') return '';
+  if (cwd === os.homedir() || cwd === path.parse(cwd).root) return '';
+  const bin = graphifyBin();
+  if (!bin) return '';
+  const graph = path.join(cwd, 'graphify-out', 'graph.json');
+  let age = Infinity;
+  try { age = Date.now() - fs.statSync(graph).mtimeMs; } catch { /* no graph yet */ }
+  if (age > 5 * 60 * 1000) {
+    fs.mkdirSync(STATE_DIR, { recursive: true });
+    const log = fs.openSync(path.join(STATE_DIR, 'graphify.log'), 'a');
+    const child = require('child_process').spawn(bin, ['update', '.'], {
+      cwd, detached: true, stdio: ['ignore', log, log], windowsHide: true,
+      env: { ...process.env, GRAPHIFY_BACKEND: 'none' },
+    });
+    child.on('error', () => {});
+    child.unref();
+  }
+  return fs.existsSync(graph)
+    ? '[graphify] Code graph: graphify-out/GRAPH_REPORT.md. For structure/dependency questions try `graphify query "<question>"`, `graphify path A B`, `graphify explain X` before grepping. Rebuilt in the background each session.'
+    : '[graphify] First code graph is building in the background (graphify-out/); use `graphify query` once it exists.';
+}
+
+function sessionStart(input) {
+  const cwd = path.resolve(input.cwd || process.cwd());
+  const docs = path.join(cwd, 'docs');
+  const notes = [];
+  if (fs.existsSync(path.join(docs, 'plan.md')) || fs.existsSync(path.join(docs, 'devir.md')) || fs.existsSync(path.join(docs, 'proje_profili.json'))) {
+    const P = require('./lib/project');
+    notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
+  }
+  try { const g = graphifyStart(cwd); if (g) notes.push(g); } catch { /* optional integration */ }
+  out('SessionStart', notes.join('\n\n'));
+}
+
+function main() {
+  const mode = process.argv[2];
+  const input = readStdin();
+  try {
+    if (mode === 'post') post(input);
+    else if (mode === 'session-start') sessionStart(input);
+  } catch { /* hooks must never break the session */ }
+}
+
+main();

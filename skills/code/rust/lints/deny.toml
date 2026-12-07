@@ -1,0 +1,29 @@
+# cargo-deny policy template (copy to the workspace root as deny.toml; adjust licences to the project policy)
+# Run: cargo deny check          (advisories, bans, licenses, sources)
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# Accepting an advisory needs a reason and an expiry; keep this list empty by default.
+ignore = []
+
+[licenses]
+version = 2
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0"]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"   # two versions of one crate = bigger binary + two licence obligations
+wildcards = "deny"           # "*" version requirements are forbidden
+highlight = "all"
+deny = [
+  # { crate = "openssl", wrappers = [] },   # example: forbid a crate (use rustls)
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

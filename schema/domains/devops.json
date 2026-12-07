@@ -1,0 +1,44 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "devops",
+  "skill": "skills/devops/SKILL.md",
+  "description": "Containers, Apache/Nginx, SSL/TLS, CI/CD, zero-downtime deployment.",
+  "layers": [
+    {
+      "id": "containers",
+      "responsibility": "Docker, multi-stage builds, rootless containers",
+      "owns": ["**/Dockerfile*", "**/docker-compose*.yml", ".dockerignore"]
+    },
+    {
+      "id": "webservers",
+      "responsibility": "Nginx/Apache configuration, HTTP/2, SSL hardening",
+      "owns": ["**/nginx*.conf", "**/httpd*.conf", ".htaccess"]
+    },
+    {
+      "id": "deployment",
+      "responsibility": "zero-downtime deployment, healthchecks, rollback",
+      "owns": [".github/workflows/**", "**/deploy*", "**/*.sh"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "devops-engineer",
+      "agent": "devops-engineer",
+      "responsibility": "Docker, Nginx/Apache, SSL/TLS, CI/CD, secrets, zero-downtime deployment and rollback.",
+      "how": [
+        "Read devops/standards.md and rules/devops.md only",
+        "node tools/security.js --url=<https://...>",
+        "node tools/scan.js <yol>",
+        "node tools/lint.js <yol> --only=actionlint,hadolint,kubeconform,tflint",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": [
+    "Gizli bilgi .env'de, imajda yok",
+    "Konteyner root değil, healthcheck var",
+    "Kubernetes/Terraform manifestleri doğrulanmış veya eksik araç açıkça SKIPPED",
+    "Güvenlik başlıkları tamam (security.js --url)",
+    "Geri dönüş adımı yazılı"
+  ]
+}

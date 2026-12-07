@@ -1,0 +1,51 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "php",
+  "skill": "skills/code/SKILL.md",
+  "description": "PHP 8.3/8.4 backend: strict typing, mini-MVC, PDO, OWASP, two-stage verification.",
+  "layers": [
+    {
+      "id": "core",
+      "responsibility": "strict types, mini-MVC routing, dependency injection",
+      "owns": ["**/*.php", "composer.json", "**/public/index.php"]
+    },
+    {
+      "id": "database",
+      "responsibility": "PDO prepared statements, keyset pagination, transactions",
+      "owns": ["**/models/**", "**/Models/**", "**/migrations/**"]
+    },
+    {
+      "id": "security",
+      "responsibility": "OWASP Top 10 hardening: XSS, CSRF, IDOR, mass assignment",
+      "owns": ["**/auth/**", "**/middleware/**", "**/.env*"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "developer",
+      "agent": "developer",
+      "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
+      "how": [
+        "Read code/php/php-expert.md and rules/php.md only",
+        "node tools/bom.js --fix <dosya>",
+        "php -l <dosya>",
+        "node tools/verify.js <yol>",
+        "node tools/audit.js <yol> --only=php",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "security-expert",
+      "agent": "security-expert",
+      "responsibility": "OWASP Top 10 audit and fixes: SQLi, XSS, CSRF, IDOR, secrets, weak crypto, security headers.",
+      "how": ["node tools/security.js <yol> [--url=<https://...>]", "node tools/scan.js <yol>", "Report the literal output"]
+    }
+  ],
+  "verification": [
+    "php -l <dosya> hatasız",
+    "bom.js temiz",
+    "Hazırlanmış sorgu ve htmlspecialchars ihlali yok (scan.js)",
+    "Dosya adı büyük/küçük harf uyumu (Windows → Linux)"
+  ]
+}

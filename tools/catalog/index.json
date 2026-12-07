@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "policy": "Root CLI paths stay stable for MCP, hooks and existing cards; categories document ownership without breaking callers.",
+  "categories": {
+    "orchestration": {
+      "purpose": "Task routing, project memory, plans and suite lifecycle.",
+      "tools": ["route.js", "project.js", "suite.js", "validate.js"]
+    },
+    "quality-security": {
+      "purpose": "Verification, tests, audits, encoding, static security and external linters, including API/IaC/.NET contracts.",
+      "tools": ["verify.js", "test.js", "audit.js", "scan.js", "security.js", "lint.js", "bom.js", "ui.js"]
+    },
+    "architecture-release": {
+      "purpose": "Architecture boundaries, release readiness, SBOM/provenance and rollback evidence.",
+      "tools": ["architecture.js", "release.js"]
+    },
+    "observability-performance": {
+      "purpose": "Structured telemetry, health signals, numeric performance budgets and safe k6 inspection.",
+      "tools": ["observability.js", "performance.js"]
+    },
+    "ai-reliability": {
+      "purpose": "Evidence-first reasoning and structural checks against false-green, unsupported certainty and instruction-bypass paths.",
+      "tools": ["reliability.js"]
+    },
+    "ui-ux": {
+      "purpose": "Cross-platform UI/UX, design-system, accessibility and target-size evidence for Web, XAML/WPF and mobile.",
+      "tools": ["uiux.js", "ui.js", "audit.js", "seo.js"]
+    },
+    "seo-web": {
+      "purpose": "Single SEO/GEO/AEO entry point with bounded modules.",
+      "tools": ["seo.js", "lib/seo/"]
+    },
+    "integration": {
+      "purpose": "Claude hook, MCP transport, MCP modules and local E2E server helper.",
+      "tools": ["hook.js", "mcp_server.js", "mcp/", "with_server.py"]
+    },
+    "shared-runtime": {
+      "purpose": "Internal reusable code; not direct user entry points.",
+      "tools": ["lib/"]
+    },
+    "verification": {
+      "purpose": "Regression tests and package smoke test.",
+      "tools": ["tests/", "healthcheck.js", "selftest.js"]
+    },
+    "bundled-runners": {
+      "purpose": "Version-pinned, SHA-256-verified Windows lint executables and shims.",
+      "tools": ["bin/actionlint.exe", "bin/hadolint.exe", "bin/shellcheck.exe", "bin/yamllint.cmd", "bin/markdownlint-cli2.cmd"]
+    }
+  },
+  "removed": {
+    "reason": "Unreferenced duplicate SEO files and unrelated provider-specific permission/telemetry helpers were removed after backup.",
+    "backup": "%TEMP%\\master-suite-tools-prune-20261019"
+  }
+}

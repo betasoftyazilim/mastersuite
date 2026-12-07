@@ -1,0 +1,52 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "backend",
+  "skill": "skills/code/SKILL.md",
+  "description": "REST/IPC contracts, 3NF databases, DBA, application security.",
+  "layers": [
+    {
+      "id": "api-contracts",
+      "responsibility": "REST APIs, IPC/RPC contracts, client-server boundary synchronization",
+      "owns": ["**/routes/**", "**/controllers/**", "**/api/**", "**/endpoints/**"]
+    },
+    {
+      "id": "database-dba",
+      "responsibility": "3NF normalization, composite indexing, dual-step migrations, cursor pagination",
+      "owns": ["**/*.sql", "**/migrations/**", "**/repositories/**"]
+    },
+    {
+      "id": "security-hardening",
+      "responsibility": "Secrets remediation, weak crypto, security headers",
+      "owns": ["**/.env*", "**/config/**", "**/auth/**", "**/middleware/**"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "backend-developer",
+      "agent": "backend-developer",
+      "responsibility": "API/IPC contracts, service layer, 3NF schemas, indexes, two-step migrations, query tuning.",
+      "how": [
+        "Read code/backend/backend-api-expert.md and rules/backend.md only",
+        "node tools/audit.js <yol> --only=sql",
+        "node tools/scan.js <yol>",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol> --only=spectral",
+        "EXPLAIN <sorgu> (before running)",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "security-expert",
+      "agent": "security-expert",
+      "responsibility": "OWASP Top 10 audit and fixes: SQLi, XSS, CSRF, IDOR, secrets, weak crypto, security headers.",
+      "how": ["node tools/security.js <yol> [--url=<https://...>]", "node tools/scan.js <yol>", "Report the literal output"]
+    }
+  ],
+  "verification": [
+    "Standart JSON zarfı ve doğru durum kodları",
+    "OpenAPI/AsyncAPI sözleşmesi Spectral ile temiz veya açıkça SKIPPED",
+    "Migration Up/Down ve EXPLAIN kanıtı",
+    "scan.js ve security.js temiz",
+    "N+1 sorgu yok"
+  ]
+}

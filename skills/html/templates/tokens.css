@@ -1,0 +1,18 @@
+:root {
+  --renk-yuzey: #ffffff;
+  --renk-metin: #1a1a1a;
+  --renk-soluk: #5a5a5a;
+  --renk-vurgu: #0b5cad;
+  --renk-vurgu-metin: #ffffff;
+  --renk-cizgi: #d9d9d9;
+  --font-govde: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-baslik: var(--font-govde);
+  --bosluk-1: 0.5rem;
+  --bosluk-2: 1rem;
+  --bosluk-3: 2rem;
+  --bosluk-4: 4rem;
+  --olcu-metin: 65ch;
+  --olcu-kap: 72rem;
+  --yaricap: 0.5rem;
+  --sure-hizli: 150ms;
+}

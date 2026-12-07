@@ -1,0 +1,14 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "ai-reliability",
+  "skill": "skills/ai-reliability/SKILL.md",
+  "description": "Evidence-first reasoning, uncertainty calibration, least privilege and prompt-injection resistance.",
+  "layers": [
+    { "id": "evidence", "responsibility": "Facts, assumptions, claims and verification scope", "owns": ["rules/**", "agents/**", "skills/**", "schema/**"] },
+    { "id": "control", "responsibility": "Authorization, reversibility, redaction and untrusted-input boundaries", "owns": ["tools/**", "hooks/**", ".mcp.json"] }
+  ],
+  "roles": [
+    { "id": "reliability-reviewer", "agent": "reliability-reviewer", "responsibility": "Audits reasoning and plugin structure for false-green paths", "how": ["node tools/reliability.js <path>", "Check literal evidence and skipped scope", "Report unknowns without inflating confidence"] }
+  ],
+  "verification": ["All references resolve", "No obvious instruction-bypass language", "Unsupported certainty and false-green paths are reported", "External actions remain explicitly authorized"]
+}

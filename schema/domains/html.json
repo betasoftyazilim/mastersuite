@@ -1,0 +1,102 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "html",
+  "skill": "skills/html/SKILL.md",
+  "description": "HTML, Bootstrap 5.3, Alpine.js, WCAG 2.2 AA, SEO Engine V3.0, Schema.org.",
+  "layers": [
+    {
+      "id": "markup",
+      "responsibility": "W3C valid HTML5 semantics, landmarks, DOM integrity",
+      "owns": [
+        "**/*.html",
+        "**/*.htm",
+        "**/*.twig",
+        "**/*.blade.php"
+      ]
+    },
+    {
+      "id": "frameworks",
+      "responsibility": "Bootstrap 5.3 responsive grids, Alpine.js reactivity",
+      "owns": [
+        "**/*.css",
+        "**/*.scss",
+        "tailwind.config.*"
+      ]
+    },
+    {
+      "id": "seo-engine-v3",
+      "responsibility": "18-engine audit, 14KB AST budget, Core Web Vitals",
+      "owns": [
+        "robots.txt",
+        "sitemap*.xml",
+        "guncelleme/**"
+      ]
+    },
+    {
+      "id": "structured-data",
+      "responsibility": "Schema.org JSON-LD generation and Rich Results validation",
+      "owns": [
+        "**/*schema*.json",
+        "**/*jsonld*"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "responsibility": "WCAG 2.2 AA contrast, keyboard traversal, ARIA",
+      "owns": [
+        "**/*.html",
+        "**/*.css"
+      ]
+    },
+    {
+      "id": "content-writing",
+      "responsibility": "Natural editorial copy, OpenAPI specs, documentation",
+      "owns": [
+        "README*",
+        "docs/**",
+        "**/*.md"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "frontend-developer",
+      "agent": "frontend-developer",
+      "responsibility": "Semantic HTML5, Bootstrap 5.3 + Alpine.js, responsive UI, WCAG 2.2 AA, clean W3C export.",
+      "how": [
+        "Read skills/html/design/workflow.md; use node tools/design.js brief/search for relevant local design decisions",
+        "Read the routed HTML module and rules/html.md; web page/component creation and redesign automatically load html/premium-web-art-director/SKILL.md without a command",
+        "node tools/ui.js <yol>",
+        "node tools/uiux.js <yol>",
+        "node tools/seo.js <dosya> --only headings,dom",
+        "node tools/verify.js <yol>",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "seo-expert",
+      "agent": "seo-expert",
+      "responsibility": "Engine V3.0 SEO/GEO/AEO audits, JSON-LD, heading/landmark structure, Core Web Vitals, drop-in fixes.",
+      "how": [
+        "node tools/seo.js <url> [--live]",
+        "node tools/seo.js <url> --only schema,headings",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "writer",
+      "agent": "writer",
+      "responsibility": "Natural editorial/marketing copy and technical documentation (README, OpenAPI, runbooks, CHANGELOG).",
+      "how": [
+        "node tools/ui.js --only content <yol>",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": [
+    "Tek H1 ve atlamasız başlık hiyerarşisi (seo.js --only headings)",
+    "JSON-LD geçerli (seo.js --only schema)",
+    "Her img alt+width+height, inline style yok (ui.js)",
+    "İlk 14KB içinde title, meta, canonical, JSON-LD ve h1"
+  ]
+}

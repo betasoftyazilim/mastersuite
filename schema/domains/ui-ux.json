@@ -1,0 +1,30 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "ui-ux",
+  "skill": "skills/ui-ux/SKILL.md",
+  "description": "Cross-platform design-system, usability and accessibility quality for Web, XAML/WPF and mobile interfaces.",
+  "layers": [
+    { "id": "design-system", "responsibility": "Tokens, typography, color roles, spacing and component states", "owns": ["**/*tokens*", "**/*theme*", "**/*.css", "**/*.scss", "**/*.xaml"] },
+    { "id": "interaction", "responsibility": "Semantics, keyboard, screen-reader names, gestures and error states", "owns": ["**/*.html", "**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.xaml", "**/*.kt", "**/*.swift"] },
+    { "id": "platform", "responsibility": "Web, WPF/XAML, Android/Compose and iOS/SwiftUI conventions", "owns": ["**/*.html", "**/*.xaml", "**/*.kt", "**/*.swift"] }
+  ],
+  "roles": [
+    {
+      "id": "ui-ux-reviewer",
+      "agent": "ui-ux-reviewer",
+      "responsibility": "Finds concrete visual, usability, accessibility and platform-consistency defects.",
+      "how": [
+        "Read rules/ui-ux.md and the matching skills/ui-ux module",
+        "node tools/uiux.js <path>",
+        "Run ui.js, audit.js, seo.js, dotnet or mobile checks when applicable",
+        "Report automated evidence separately from manual visual/device checks"
+      ]
+    }
+  ],
+  "verification": [
+    "No blocking accessible-name or semantic-control failure",
+    "Keyboard/focus and target-size checks are evidenced for the target platform",
+    "Responsive, reduced-motion, loading, empty and error states are covered",
+    "Contrast and screen-reader/device checks are not falsely claimed when SKIPPED or MANUAL"
+  ]
+}

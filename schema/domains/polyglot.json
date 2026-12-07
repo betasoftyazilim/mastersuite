@@ -1,0 +1,56 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "polyglot",
+  "skill": "skills/code/SKILL.md",
+  "description": "C++, Go, Java, Rust correctness, memory safety and concurrency.",
+  "layers": [
+    {
+      "id": "cpp",
+      "responsibility": "RAII, sanitizers, undefined behaviour",
+      "owns": ["**/*.cpp", "**/*.h", "**/CMakeLists.txt"]
+    },
+    {
+      "id": "go",
+      "responsibility": "goroutine leaks, race detector, error handling",
+      "owns": ["**/*.go", "go.mod"]
+    },
+    {
+      "id": "java",
+      "responsibility": "null safety, try-with-resources, concurrency",
+      "owns": ["**/*.java", "pom.xml", "build.gradle"]
+    },
+    {
+      "id": "rust",
+      "responsibility": "ownership, unwrap/panic discipline, clippy",
+      "owns": ["**/*.rs", "Cargo.toml"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "developer",
+      "agent": "developer",
+      "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
+      "how": [
+        "Read code/polyglot/<cpp|go|java|rust>.md matching the file extension, then rules/polyglot.md",
+        "node tools/verify.js <yol>",
+        "node tools/test.js <dil> <yol> --mode=normal|full",
+        "node tools/scan.js <yol>",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    },
+    {
+      "id": "zero-error-verifier",
+      "agent": "zero-error-verifier",
+      "responsibility": "Independent verifier: runs the matching compiler/linter/test tools and reports literal output.",
+      "how": [
+        "node tools/verify.js <yol>",
+        "node tools/scan.js <yol>",
+        "node tools/audit.js <yol>",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": ["Dilin kendi derleyici/linter komutu temiz (verify.js otomatik seçer)", "Sanitizer/race/clippy bulgusu yok"]
+}

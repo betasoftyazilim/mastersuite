@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://master-suite.local/schema/domain-detail.schema.json",
+  "title": "master-suite domain-detail schema",
+  "description": "One shared shape for the deep breakdown of a domain (schema/domains/<id>.json): internal layers (WHERE, with file globs), roles (WHO/HOW, tied to real agents) and domain-specific verification. Referenced from orchestration.json domains[].detail; agents live in orchestration.json agents[] (single source).",
+  "type": "object",
+  "required": ["domain", "skill", "layers", "roles", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "domain": { "type": "string", "description": "Matches the domain id in schema/orchestration.json's domains[]." },
+    "skill": { "type": "string", "description": "Matches the owning skill folder under skills/." },
+    "description": { "type": "string", "description": "One paragraph: what this domain covers and why it's broken into these specific layers." },
+
+    "layers": {
+      "type": "array",
+      "description": "The internal structural breakdown of this domain — WHERE each kind of work lives.",
+      "items": {
+        "type": "object",
+        "required": ["id", "responsibility", "owns"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Short layer id, e.g. \"api-routes\", \"android\", \"components-state\"." },
+          "responsibility": { "type": "string", "description": "WHAT this layer is responsible for, one sentence." },
+          "owns": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "File glob patterns / path fragments that belong to this layer — WHERE it physically lives in a repo."
+          },
+          "reference": { "type": "string", "description": "Optional path to a deeper reference doc for this layer, e.g. a skill's references/*.md file." }
+        }
+      }
+    },
+
+    "roles": {
+      "type": "array",
+      "description": "WHO works in this domain and HOW — concrete responsibilities and the exact commands/checks each one runs, not job titles.",
+      "items": {
+        "type": "object",
+        "required": ["id", "responsibility", "how"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Short role id, e.g. \"frontend-verifier\", \"contract-reviewer\"." },
+          "responsibility": { "type": "string" },
+          "agent": {
+            "type": "string",
+            "description": "Which REAL, dispatchable agent (an id from schema/orchestration.json's agents[]) performs this role. Omit (or use \"main-coding-agent\") when this role is just \"whichever agent is actively writing the code\", not a separate dispatch."
+          },
+          "how": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Concrete commands/tools/checks this role actually runs, in order."
+          }
+        }
+      }
+    },
+
+    "verification": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The domain-specific verification steps that must pass before a change in this domain is considered done — beyond the generic tools/verify.js pass."
+    }
+  }
+}

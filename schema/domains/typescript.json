@@ -1,0 +1,38 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "typescript",
+  "skill": "skills/code/SKILL.md",
+  "description": "TypeScript/Node.js: strict mode, zero any, Vitest/Jest.",
+  "layers": [
+    {
+      "id": "types",
+      "responsibility": "strict null checks, explicit return types, narrowing",
+      "owns": ["**/*.ts", "**/*.tsx", "tsconfig*.json"]
+    },
+    {
+      "id": "runtime",
+      "responsibility": "event loop protection, promise rejection handling",
+      "owns": ["**/*.js", "**/*.mjs", "package.json"]
+    },
+    {
+      "id": "testing",
+      "responsibility": "Vitest/Jest suites with coverage",
+      "owns": ["**/*.test.ts", "**/*.spec.ts", "vitest.config.*", "jest.config.*"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "developer",
+      "agent": "developer",
+      "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
+      "how": [
+        "Read code/typescript/gotchas.md and rules/typescript.md only",
+        "npx tsc --noEmit",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol> --only=eslint,biome",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": ["tsc --noEmit hatasız", "ESLint/Biome temiz veya açıkça SKIPPED", "any yok (unknown + daraltma)", "Test paketi geçti"]
+}

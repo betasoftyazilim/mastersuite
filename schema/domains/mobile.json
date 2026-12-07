@@ -1,0 +1,39 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "mobile",
+  "skill": "skills/mobile/SKILL.md",
+  "description": "Android APK/AAB (Kotlin, Compose), iOS SwiftUI, mobile Core Web Vitals.",
+  "layers": [
+    {
+      "id": "native-android",
+      "responsibility": "Kotlin, Compose, Room, Retrofit, Gradle build",
+      "owns": ["**/*.kt", "**/*.kts", "**/AndroidManifest.xml", "**/build.gradle*"]
+    },
+    {
+      "id": "native-ios",
+      "responsibility": "Swift, SwiftUI, release signing",
+      "owns": ["**/*.swift", "**/*.xcodeproj/**", "**/Info.plist"]
+    },
+    {
+      "id": "performance",
+      "responsibility": "Mobile CWV (LCP/INP/CLS), 48x48px touch targets",
+      "owns": ["**/*.html", "**/*.css", "**/*.js"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "mobile-engineer",
+      "agent": "mobile-engineer",
+      "responsibility": "Native Android (Kotlin/Compose) and iOS (SwiftUI) engineering plus mobile Core Web Vitals.",
+      "how": [
+        "Read mobile/android-apk.md and rules/mobile.md only",
+        "node tools/audit.js <yol> --only=mobile",
+        "node tools/uiux.js <yol>",
+        "node tools/verify.js <yol>",
+        "node tools/lint.js <yol>",
+        "Report the literal output"
+      ]
+    }
+  ],
+  "verification": ["Derleme hatasız", "Dokunma hedefleri ≥48x48", "LCP<2.5s, INP<200ms, CLS<0.1 (seo.js --only vitals)"]
+}

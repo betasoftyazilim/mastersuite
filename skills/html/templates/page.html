@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa Başlığı | Site Adı</title>
+  <meta name="description" content="Sayfaya özgü, 140-160 karakterlik açıklama.">
+  <link rel="canonical" href="https://example.com/sayfa/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Sayfa Başlığı">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://example.com/img/og.jpg">
+  <meta property="og:url" content="https://example.com/sayfa/">
+  <meta property="og:description" content="Sayfaya özgü açıklama.">
+  <meta property="og:site_name" content="Site Adı">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "@id": "https://example.com/#website", "url": "https://example.com/", "name": "Site Adı", "inLanguage": "tr-TR"},
+      {"@type": "WebPage", "@id": "https://example.com/sayfa/#webpage", "url": "https://example.com/sayfa/", "name": "Sayfa Başlığı", "isPartOf": {"@id": "https://example.com/#website"}},
+      {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://example.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Sayfa Başlığı"}
+      ]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+  <header class="site-header">
+    <a class="brand" href="/">Site Adı</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="/" aria-current="page">Ana Sayfa</a></li>
+        <li><a href="/kategori/">Kategori</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="icerik">
+    <section class="hero" aria-labelledby="baslik">
+      <h1 id="baslik">Ana varlığı söyleyen tek başlık</h1>
+      <p>Tek cümlelik net açıklama.</p>
+      <a class="btn btn-primary" href="/eylem/">Birincil eylem</a>
+    </section>
+    <section aria-labelledby="bolum-1">
+      <h2 id="bolum-1">Bölüm başlığı</h2>
+      <p>40-80 kelimelik doğrudan cevapla başlayan paragraf.</p>
+      <figure>
+        <picture>
+          <source srcset="/img/ornek.avif" type="image/avif">
+          <img src="/img/ornek.jpg" alt="Konuyu anlatan açıklama" width="800" height="500" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Görsel açıklaması</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="sss">
+      <h2 id="sss">Sık sorulan sorular</h2>
+      <details>
+        <summary>Soru?</summary>
+        <p>Kısa, doğrudan cevap.</p>
+      </details>
+    </section>
+    <section aria-labelledby="iletisim">
+      <h2 id="iletisim">İletişim</h2>
+      <form method="post" action="/iletisim/gonder" novalidate>
+        <label for="ad">Adınız</label>
+        <input id="ad" name="ad" type="text" autocomplete="name" required>
+        <label for="eposta">E-posta</label>
+        <input id="eposta" name="eposta" type="email" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Gönder</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><small>&copy; Site Adı</small></p>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

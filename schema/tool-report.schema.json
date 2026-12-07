@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://master-suite.local/schema/tool-report.schema.json",
+  "title": "master-suite tool --json output contract",
+  "description": "Every checker/audit tool in this plugin's tools/ folder that accepts --json (verify.js, scan.js, security.js, audit.js, lint.js, ui.js, uiux.js, seo.js, bom.js, test.js) MUST print exactly this shape to stdout. Built from tools/lib/report.js; an orchestrator can rely on summary and rows without parsing text.",
+  "type": "object",
+  "required": [
+    "summary",
+    "rows",
+    "text"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "pass",
+        "fail",
+        "warn",
+        "total"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A check that didn't run because a required tool/toolchain wasn't installed — distinct from FAIL (ran and found a problem) and WARN (ran, found something advisory)."
+        },
+        "manual": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A domain/check that needs a human/agent judgment call this tool deliberately doesn't automate (documented as a known limitation in the tool's own header comment)."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total row count — must equal rows.length."
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "The actual per-finding detail, structured — not just embedded in the text blob. An orchestrator combining multiple tools' output should re-emit these, not a generic placeholder.",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "id",
+          "msg"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "WARN",
+              "SKIPPED",
+              "MANUAL",
+              "INFO"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "A short check identifier, e.g. \"H1\", \"CONTRAST\", \"SECRET-AWS-ACCESS-KEY\" — not a full sentence."
+          },
+          "msg": {
+            "type": "string",
+            "description": "The human-readable finding, including file:line where applicable."
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "string",
+      "description": "The same report rendered as the plain-text/markdown-ish report a human sees when --json is NOT passed — kept for callers that print the tool output verbatim (MCP tools, tools/suite.js)."
+    }
+  }
+}
