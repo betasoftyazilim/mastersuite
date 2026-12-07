@@ -1,7 +1,7 @@
 {
   "name": "master-suite",
   "version": "3.2.19",
-  "description": "Master Suite: minimum-token engineering plugin - 6 skill hubs, 12 agents, one-file-per-domain rules, a task router (route_task) with plan templates, consolidated CLI tools and a local MCP server.",
+  "description": "Master Suite: minimum-token engineering plugin - 59 skills, 23 agents, 63 MCP tools, per-domain rules, route_task router, OWASP 2025, SEO/PageSpeed & self-learning memory.",
   "author": {
     "name": "WebTasarimOfisim"
   },

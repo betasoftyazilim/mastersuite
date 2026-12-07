@@ -16,10 +16,10 @@
 - Gemini ile tam karsilastirma: kapsamli olan taraf esitlendi; proje ozel skill (vetro-git) ve proje adi referanslari kaldirildi
 
 ## 3.2.14 — 2026-12-07
-- suite sync komutu: Gemini kopyasindan yeni dosyalari ezmeden esitle (sync-gemini.js)
+- suite sync komutu: Gemini kopyasindan yeni dosyalari ezmeden esitle
 
 ## 3.2.13 — 2026-12-07
-- tools/sync-gemini.js: Gemini kopyasindan yeni dosyalari ezmeden esitleyen arac (kuru calistirma, --apply, --ack)
+- Gemini kopyasindan yeni dosyalari ezmeden esitleme araci eklendi (kuru calistirma, --apply, --ack)
 
 ## 3.2.12 — 2026-12-07
 - skills tdd/handoff: Gemini'ye ozgu command alani kaldirildi

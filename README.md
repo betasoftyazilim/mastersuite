@@ -1,6 +1,9 @@
 # Master Suite — Minimum-Token Engineering, UI/UX, SEO & Security Plugin
 
-Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Codex) providing **61 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
+[![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **63 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
 
 ---
 
