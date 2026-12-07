@@ -47,30 +47,54 @@ master-suite/
 
 ## Installation
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/betasoftyazilim/mastersuite.git ~/.gemini/config/plugins/master-suite
-```
+### 1. Clone for Your AI Coding Assistant
+Pick the command matching your environment:
 
-### 2. Enable in Antigravity (`~/.gemini/config/mcp_config.json`)
+- **Claude Code:**
+  ```bash
+  git clone https://github.com/betasoftyazilim/mastersuite.git ~/.claude/plugins/master-suite
+  ```
+- **Antigravity / Gemini:**
+  ```bash
+  git clone https://github.com/betasoftyazilim/mastersuite.git ~/.gemini/config/plugins/master-suite
+  ```
+- **Cursor:**
+  ```bash
+  git clone https://github.com/betasoftyazilim/mastersuite.git ~/.cursor/plugins/master-suite
+  ```
+- **Windsurf:**
+  ```bash
+  git clone https://github.com/betasoftyazilim/mastersuite.git ~/.codeium/windsurf/plugins/master-suite
+  ```
+- **Codex CLI / Generic:**
+  ```bash
+  git clone https://github.com/betasoftyazilim/mastersuite.git ~/.codex/plugins/master-suite
+  ```
+
+### 2. Enable MCP Server (`mcp_config.json` / `.mcp.json`)
+Add to your client's MCP configuration (replace `<PLUGIN_DIR>` with the cloned path):
 ```json
 {
   "mcpServers": {
     "master-suite": {
       "command": "node",
-      "args": ["C:/Users/<USER>/.gemini/config/plugins/master-suite/tools/mcp_server.js"],
+      "args": ["<PLUGIN_DIR>/tools/mcp_server.js"],
       "env": {
         "MASTER_SUITE_MAX_CHARS": "4000"
       }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"]
     }
   }
 }
 ```
 *(Optional: add `"MASTER_SUITE_LITE": "1"` for minimal 10-tool startup with `tool_search` + `tool_exec`.)*
 
-### 3. Install in Claude Code (Local Marketplace / Plugin)
+### 3. Claude Code Local Marketplace (Alternative)
 ```bash
-claude plugin marketplace add ~/.gemini/config/plugins
+claude plugin marketplace add ~/.claude/plugins
 claude plugin install master-suite@local-marketplace
 ```
 
