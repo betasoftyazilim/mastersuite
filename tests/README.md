@@ -6,15 +6,17 @@ This directory documents the automated verification suite and latest measured te
 
 | Suite / Check | Command | Passed | Failed | Skipped | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
-| **MCP Server & Hooks** | `node tools/tests/mcp.test.js` | **141** | 0 | 1 | `1` skip: Windows `junction` requires privilege |
+| **MCP Server & Hooks** | `node tools/tests/mcp.test.js` | **147** | 0 | 0 | Includes all `6` NTFS `junction` escape tests (`0` skipped) |
 | **Audits & External Linters** | `node tools/tests/audits.test.js` | **104** | 0 | 0 | C#/XAML, Android/iOS, SQL, PHP, `lint.js` shims |
 | **Unit & Hygiene Suite** | `node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js` | **19** | 0 | 0 | Hygiene scanned **676+ files**; Design `10/10`, Routing `1/1`, UI/UX `1/1`, Overhead & Adversarial `6/6` |
 | **Skill Routing Regression** | `node tools/tests/skill-routing-regression.js` | **7** | 0 | 0 | Language aliases, platform isolation, scope preservation |
 | **Orchestration Schema** | `node tools/validate.js orchestration` | **5** | 0 | 0 | `WARN=20` (unreferenced hub/rule notices) |
 | **UTF-8 / BOM Check** | `node tools/bom.js tools rules agents README.md package.json` | **1** | 0 | 0 | `0` warnings |
-| **Total Assertions** | — | **277** | **0** | **1** | **100% pass rate on all executed assertions** |
+| **Total Assertions** | — | **283** | **0** | **0** | **100% pass rate, 0 skipped** |
 
-> **Pilot A/B Benchmark (Claude Code):** Real-world task comparison (plugin-free vs `master-suite`, token overhead vs completion reliability) is published transparently in [`tests/claudetest.md`](./claudetest.md).
+> **Benchmark & Platform Reports:**
+> - **Gemini / Antigravity Full Run (`283 PASS, 0 SKIP`):** [`tests/geminitest.md`](./geminitest.md)
+> - **Claude Code Pilot A/B & Idle Overhead:** [`tests/claudetest.md`](./claudetest.md)
 
 ---
 
