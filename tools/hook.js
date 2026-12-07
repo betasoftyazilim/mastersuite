@@ -24,7 +24,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const MAX_TOTAL = 9000;
@@ -254,6 +254,24 @@ function sessionStart(input) {
   const cwd = path.resolve(input.cwd || process.cwd());
   const docs = path.join(cwd, 'docs');
   const notes = [];
+  const updStateFile = path.join(os.homedir(), '.master-suite', 'update_state.json');
+  try {
+    if (fs.existsSync(updStateFile)) {
+      const ust = JSON.parse(fs.readFileSync(updStateFile, 'utf8'));
+      if (ust.justUpdated) {
+        notes.push(`[master-suite auto-updated from GitHub main -> ${ust.commit || 'latest'}]`);
+        ust.justUpdated = false;
+        fs.writeFileSync(updStateFile, JSON.stringify(ust, null, 2), 'utf8');
+      }
+    }
+  } catch { /* ignore */ }
+  const updater = path.join(__dirname, 'auto_update.js');
+  if (process.env.MASTER_SUITE_AUTO_UPDATE !== '0' && fs.existsSync(updater)) {
+    try {
+      const p = spawn(process.execPath, [updater], { detached: true, stdio: 'ignore', windowsHide: true });
+      p.unref();
+    } catch { /* ignore */ }
+  }
   if (fs.existsSync(path.join(docs, 'plan.md')) || fs.existsSync(path.join(docs, 'devir.md')) || fs.existsSync(path.join(docs, 'proje_profili.json'))) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);

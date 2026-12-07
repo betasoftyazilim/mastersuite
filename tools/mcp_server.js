@@ -27,6 +27,13 @@ if (fs.existsSync(COMP_BIN)) {
   const pathKey = Object.keys(process.env).find((k) => k.toLowerCase() === 'path') || 'PATH';
   process.env[pathKey] = COMP_BIN + path.delimiter + (process.env[pathKey] || '');
 }
+const AUTO_UPDATER = path.join(TOOLS_DIR, 'auto_update.js');
+if (process.env.MASTER_SUITE_AUTO_UPDATE !== '0' && fs.existsSync(AUTO_UPDATER)) {
+  try {
+    const { spawn } = require('child_process');
+    spawn(process.execPath, [AUTO_UPDATER], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  } catch { /* non-blocking */ }
+}
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_CHARS = Number(process.env.MASTER_SUITE_MAX_CHARS) || 8000;
 const SPILL_DIR = path.join(os.tmpdir(), 'master-suite');
