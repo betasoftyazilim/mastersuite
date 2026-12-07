@@ -44,28 +44,41 @@ master-suite/
 
 ---
 
-## Quick Setup
+## Installation
 
-1. Register the MCP server in your client (`mcp_config.json` or `.mcp.json`):
-   ```json
-   {
-     "mcpServers": {
-       "master-suite": {
-         "command": "node",
-         "args": ["./tools/mcp_server.js"],
-         "env": {
-           "MASTER_SUITE_MAX_CHARS": "4000"
-         }
-       }
-     }
-   }
-   ```
-   *(Add `"MASTER_SUITE_LITE": "1"` for minimal 10-tool startup with `tool_search` + `tool_exec`.)*
+### 1. Clone the Repository
+```bash
+git clone https://github.com/betasoftyazilim/mastersuite.git ~/.gemini/config/plugins/master-suite
+```
 
-2. Optional global CLI dependencies for full linter/browser power:
-   ```bash
-   npm install -g agent-browser repomix @ast-grep/cli @biomejs/biome htmlhint skills
-   ```
+### 2. Enable in Antigravity (`~/.gemini/config/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "master-suite": {
+      "command": "node",
+      "args": ["C:/Users/<USER>/.gemini/config/plugins/master-suite/tools/mcp_server.js"],
+      "env": {
+        "MASTER_SUITE_MAX_CHARS": "4000"
+      }
+    }
+  }
+}
+```
+*(Optional: add `"MASTER_SUITE_LITE": "1"` for minimal 10-tool startup with `tool_search` + `tool_exec`.)*
+
+### 3. Install in Claude Code (Local Marketplace / Plugin)
+```bash
+claude plugin marketplace add ~/.gemini/config/plugins
+claude plugin install master-suite@local-marketplace
+```
+
+### 4. Install Optional CLI Power Tools
+```bash
+npm install -g agent-browser repomix @ast-grep/cli @biomejs/biome htmlhint skills
+pip install ruff sqlfluff
+```
+*(Optional on Windows via `winget`: `Gitleaks.Gitleaks`, `AquaSecurity.Trivy`, `BurntSushi.ripgrep.MSVC`, `Gyan.FFmpeg.Essentials`.)*
 
 ---
 
