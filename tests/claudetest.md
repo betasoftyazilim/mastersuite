@@ -27,7 +27,22 @@ Bu doküman, **Master Suite** eklentisinin gerçek bir Claude Code görevinde (*
 
 ---
 
-## 3. Ölçüm Koşulları ve Sınırlar
+## 3. Ham Koşu Verileri (`model: sonnet`, `task: cart`)
+
+Ham veri dosyası: [`tests/bench-cart-2026-12-07.json`](./bench-cart-2026-12-07.json) (`at: 2026-12-07T22:34:50.361Z`)
+
+| Kol | Tekrar | Test Geçti | Bitti Dedi | Faturalı Token | Önbellek Yazma | Önbellek Okuma | Tur | Araç Çağrısı | Süre (ms) | Maliyet ($) |
+| :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A** | 1 | ✅ `true` | ✅ | 8.974 | 7.177 | 369.622 | 14 | 13 | 23.503 | \$0,0835 |
+| **A** | 2 | ❌ `false` | ✅ | 6.565 | 5.266 | 288.576 | 8 | 7 | 20.249 | \$0,0628 |
+| **A** | 3 | ❌ `false` | ✅ | 8.091 | 6.292 | 330.180 | 11 | 10 | 26.060 | \$0,0760 |
+| **B** | 1 | ✅ `true` | ✅ | 17.026 | 15.233 | 524.157 | 14 | 13 | 26.794 | \$0,1311 |
+| **B** | 2 | ✅ `true` | ✅ | 16.855 | 15.146 | 573.533 | 15 | 14 | 28.849 | \$0,1348 |
+| **B** | 3 | ✅ `true` | ✅ | 14.883 | 13.709 | 321.283 | 9 | 8 | 18.278 | \$0,0986 |
+
+---
+
+## 4. Ölçüm Koşulları ve Sınırlar
 
 - İlk pilot çalışmada Kol B'de hesaba bağlı üç harici bağlayıcı (**Claude Docs**, **OpenSEO**, **Workfront**) da otomatik yüklendiği için rakamlar yapay olarak şişmişti.
 - Ölçüm `ENABLE_CLAUDEAI_MCP_SERVERS=false` ayarı ile harici bağlayıcılar kapatılarak temiz ortamda yeniden koşturuldu ve eski kirli veri silindi.
@@ -35,7 +50,7 @@ Bu doküman, **Master Suite** eklentisinin gerçek bir Claude Code görevinde (*
 
 ---
 
-## 4. Sonraki Ölçüm Planı
+## 5. Sonraki Ölçüm Planı
 
 Küçük görevlerde sabit maliyet dezavantaj oluştururken, çok dosyalı ve büyük görevlerde yönlendirme kartı (`route_task`) ve ucuz statik doğrulama araçlarının (`audit_code`, `verify_code`, `bom_fix`) dengeyi tersine çevirip çevirmediğini görmek için planlanan sonraki adım:
 1. Tüm koşu kayıtlarının (transcript/log) saklanması,
