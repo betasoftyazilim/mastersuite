@@ -14,6 +14,8 @@ This directory documents the automated verification suite and latest measured te
 | **UTF-8 / BOM Check** | `node tools/bom.js tools rules agents README.md package.json` | **1** | 0 | 0 | `0` warnings |
 | **Total Assertions** | — | **271** | **0** | **1** | **100% pass rate on all executed assertions** |
 
+> **Pilot A/B Benchmark (Claude Code):** Real-world task comparison (plugin-free vs `master-suite`, token overhead vs completion reliability) is published transparently in [`tests/claudetest.md`](./claudetest.md).
+
 ---
 
 ## Detailed Coverage
