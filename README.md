@@ -71,7 +71,14 @@ Pick the command matching your environment:
   git clone https://github.com/betasoftyazilim/mastersuite.git ~/.codex/plugins/master-suite
   ```
 
-### 2. Enable MCP Server (`mcp_config.json` / `.mcp.json`)
+### 2. Auto-Configure MCP (`install.js`)
+Run `node install.js` inside the cloned folder to automatically register `master-suite` in Antigravity (`~/.gemini/config/mcp_config.json`), or print the JSON snippet for Cursor / Windsurf / Codex:
+```bash
+node install.js          # Auto-registers Antigravity
+node install.js --print  # Prints JSON config for any MCP client
+```
+
+### 3. Manual MCP Config (`mcp_config.json` / `.mcp.json`)
 Add to your client's MCP configuration (replace `<PLUGIN_DIR>` with the cloned path):
 ```json
 {

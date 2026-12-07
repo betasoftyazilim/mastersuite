@@ -1,0 +1,11 @@
+---
+description: Master Suite universal engineering, UI/UX, SEO, OWASP 2025 security, and verification rules.
+alwaysApply: true
+---
+
+# Master Suite Rules (Cursor)
+
+- Read before write; never guess schemas, symbols, or APIs.
+- Enforce Semantic HTML5, zero inline CSS/JS, Meta/OG/Twitter/Schema JSON-LD (`rules/html.md`), Core Web Vitals, and OWASP Top 10:2025 (`rules/security.md`).
+- Run `node tools/verify.js`, `node tools/bom.js --fix`, and relevant tests before claiming completion.
+- Use `master-suite` MCP (`tools/mcp_server.js`) for `recall_lessons`, `ast_grep_search`, `context7_docs`, `agent_browser_smoke`, and `record_lesson`.

@@ -1,0 +1,5 @@
+# Master Suite Rules (Windsurf)
+- Read real files/schemas before coding; never assume.
+- Enforce Semantic HTML5, zero inline CSS/JS, Meta/OG/Twitter/Schema JSON-LD (rules/html.md), Core Web Vitals, and OWASP Top 10:2025 (rules/security.md).
+- Verify all edits with `master-suite` MCP (`tools/mcp_server.js`) or `node tools/verify.js` + `node tools/bom.js --fix`.
+- Call `recall_lessons` before debugging and `record_lesson` after fixing verified bugs.
