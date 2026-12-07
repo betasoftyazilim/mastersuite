@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.2.16 — 2026-12-07
+- Gemini'den hook ders enjeksiyonu ve promoted_rules.md alindi
+
+## 3.2.15 — 2026-12-07
+- Gemini ile tam karsilastirma: kapsamli olan taraf esitlendi; proje ozel skill (vetro-git) ve proje adi referanslari kaldirildi
+
+## 3.2.14 — 2026-12-07
+- suite sync komutu: Gemini kopyasindan yeni dosyalari ezmeden esitle (sync-gemini.js)
+
+## 3.2.13 — 2026-12-07
+- tools/sync-gemini.js: Gemini kopyasindan yeni dosyalari ezmeden esitleyen arac (kuru calistirma, --apply, --ack)
+
+## 3.2.12 — 2026-12-07
+- skills tdd/handoff: Gemini'ye ozgu command alani kaldirildi
+
+## 3.2.11 — 2026-12-07
+- skills: tdd ve handoff (Gemini kopyasindan, yalniz kullanici cagirir)
+
+## 3.2.10 — 2026-12-07
+- core.md: hata arama oncesi recall_lessons, dogrulanmis cozum sonrasi record_lesson kurali
+
 ## 3.2.9 — 2026-12-07
 - hook.js: Edit/Write sonrasi sozdizimi denetimi (json, js, php, py); tsconfig/.vscode JSON atlanir, PHP Prolocal yolu
 

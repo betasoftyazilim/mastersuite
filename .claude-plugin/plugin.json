@@ -1,0 +1,38 @@
+{
+  "name": "master-suite",
+  "version": "3.2.16",
+  "description": "Master Suite: minimum-token engineering plugin - 6 skill hubs, 12 agents, one-file-per-domain rules, a task router (route_task) with plan templates, consolidated CLI tools and a local MCP server.",
+  "author": {
+    "name": "WebTasarimOfisim"
+  },
+  "license": "MIT",
+  "keywords": [
+    "zero-error",
+    "master-suite",
+    "php",
+    "dotnet",
+    "net",
+    "csharp",
+    "wpf",
+    "html",
+    "bootstrap",
+    "ui-ux",
+    "apk",
+    "android",
+    "mobile",
+    "seo",
+    "database",
+    "sql",
+    "python",
+    "typescript",
+    "devops",
+    "content",
+    "testing",
+    "qa",
+    "skills",
+    "agents",
+    "rules",
+    "schema",
+    "mcp"
+  ]
+}
