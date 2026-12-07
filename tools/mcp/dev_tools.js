@@ -12,7 +12,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { promisify } = require('util');
-const { execFile } = require('child_process');
+const { execFile, execFileSync } = require('child_process');
 const { text, fail, truncate, resolvePath } = require('./common');
 
 const execFileAsync = promisify(execFile);
@@ -206,6 +206,77 @@ const tools = [
         return text(truncate(JSON.stringify(dna, null, 2)));
       } catch (err) {
         return fail(`Design DNA çıkarılamadı: ${err.message}`);
+      }
+    },
+  },
+  {
+    name: 'git_review',
+    description: 'Compact read-only git status, diff --stat, and recent commits.',
+    annotations: { readOnlyHint: true },
+    inputSchema: S({ path: str('Repo directory (default ".")'), staged: bool('Inspect --staged diff stat') }),
+    handler: async (a) => {
+      const dir = resolvePath(a.path || '.');
+      try {
+        const st = execFileSync('git', ['status', '-sb'], { cwd: dir, encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+        const diffArgs = a.staged ? ['diff', '--staged', '--stat'] : ['diff', '--stat'];
+        const df = execFileSync('git', diffArgs, { cwd: dir, encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+        const lg = execFileSync('git', ['log', '-n', '5', '--oneline'], { cwd: dir, encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+        return text(truncate(`STATUS:\n${st}\n\nDIFF STAT:\n${df || '(yok)'}\n\nRECENT COMMITS:\n${lg}`));
+      } catch (err) {
+        return fail(`Git özeti alınamadı: ${(err.stderr || err.message || '').toString().trim()}`);
+      }
+    },
+  },
+  {
+    name: 'db_schema',
+    description: 'Read-only SQLite/MySQL table & column inspector (uses .env or sqlite file).',
+    annotations: { readOnlyHint: true },
+    inputSchema: S({ target: str('Project dir with .env or .sqlite/.db file path'), table: str('Optional table name for column details') }),
+    handler: async (a) => {
+      const target = resolvePath(a.target || '.');
+      const isFile = fs.existsSync(target) && fs.statSync(target).isFile();
+      if (isFile) {
+        try {
+          const py = `import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); cur=c.cursor(); t=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] else ''; print('\\n'.join(r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")) if not t else '\\n'.join(f"{r[1]} {r[2]}" for r in cur.execute(f"PRAGMA table_info(\\"{t.replace('\\"','')}\\")")))`;
+          const out = execFileSync('python', ['-c', py, target, a.table || ''], { encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+          return text(truncate(out || '(tablo yok)'));
+        } catch (err) {
+          return fail(`SQLite şeması okunamadı: ${(err.stderr || err.message || '').toString().trim()}`);
+        }
+      }
+      const envFile = path.join(target, '.env');
+      if (!fs.existsSync(envFile)) return fail(`.env bulunamadı: ${target}`);
+      try {
+        const phpCode = `
+          $lines = file($argv[1], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+          $e = [];
+          foreach ($lines as $l) {
+            $l = trim($l);
+            if ($l === '' || $l[0] === '#' || strpos($l, '=') === false) continue;
+            [$k, $v] = explode('=', $l, 2);
+            $e[trim($k)] = trim($v, " \\t\\n\\r\\0\\x0B\\\"'");
+          }
+          $host = $e['DB_HOST'] ?? '127.0.0.1';
+          $port = $e['DB_PORT'] ?? '3306';
+          $db   = $e['DB_DATABASE'] ?? $e['DB_NAME'] ?? '';
+          $user = $e['DB_USERNAME'] ?? $e['DB_USER'] ?? '';
+          $pass = $e['DB_PASSWORD'] ?? $e['DB_PASS'] ?? '';
+          if ($db === '') { fwrite(STDERR, 'DB_DATABASE/.env eksik'); exit(1); }
+          $pdo = new PDO("mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4", $user, $pass, [PDO::ATTR_TIMEOUT => 3, PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+          $tbl = $argv[2] ?? '';
+          if ($tbl === '') {
+            echo implode("\\n", $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN));
+          } else {
+            $safe = preg_replace('/[^a-zA-Z0-9_]/', '', $tbl);
+            foreach ($pdo->query("DESCRIBE \`{$safe}\`")->fetchAll(PDO::FETCH_ASSOC) as $r) {
+              echo "{$r['Field']} {$r['Type']} " . ($r['Null'] === 'NO' ? 'NOT NULL' : 'NULL') . "\\n";
+            }
+          }
+        `;
+        const out = execFileSync('php', ['-r', phpCode, envFile, a.table || ''], { encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+        return text(truncate(out || '(tablo yok)'));
+      } catch (err) {
+        return fail(`DB şeması okunamadı: ${(err.stderr || err.message || '').toString().trim()}`);
       }
     },
   },

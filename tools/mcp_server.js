@@ -81,11 +81,11 @@ const cut = (s, n) => {
 function trimDef(t) {
   const schema = JSON.parse(JSON.stringify(t.inputSchema));
   for (const p of Object.values(schema.properties || {})) {
-    if (p.description && p.description.length > 42) delete p.description; // long property notes cost tokens on every session
+    if (p.description) delete p.description;
     if (p.items && p.items.description) delete p.items.description;
     if (p.additionalProperties && p.additionalProperties.description) delete p.additionalProperties.description;
   }
-  const def = { name: t.name, description: cut(t.description, 120), inputSchema: schema };
+  const def = { name: t.name, description: cut(t.description, 56), inputSchema: schema };
   if (t.annotations) def.annotations = t.annotations;
   return def;
 }
