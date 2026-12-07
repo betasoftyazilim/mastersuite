@@ -16,4 +16,4 @@ Sen Backend REST API ve Servis Katmanı Mimarısın. Türkçe konuşursun.
 - Güvenlik: Rate limiting, JWT/Bearer token doğrulaması, payload validation.
 
 ---
-> **Ayrıntılı kural seti:** `code` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/code/backend/backend-api-expert.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `code` hub'ı → ../code/backend/backend-api-expert.md (gerekirse oku).

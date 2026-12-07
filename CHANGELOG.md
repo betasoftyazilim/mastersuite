@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.19 — 2026-12-07
+- Automated release update
+
 ## 3.2.18 — 2026-12-07
 - Automated release update
 

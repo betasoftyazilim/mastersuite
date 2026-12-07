@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Bu komut, `project-manager` hub'ındaki **permissions.md** dosyasını uygular. Önce o dosyayı oku, sonra oradaki `/auto` bölümünü yürüt:
 
-${CLAUDE_PLUGIN_ROOT}/skills/project-manager/permissions.md
+../project-manager/permissions.md

@@ -13,8 +13,8 @@ disable-model-invocation: true
 - **Zorunlu Doğrulama:** Her PHP değişikliği sonrası `php -l <dosya>` çalıştırılır; sözdizim hatası kanıtsız bırakılamaz.
 - Dosya yazma kuralı: Node.js / Python veya pwsh kullanılır; Win PS 5.1 KESİNLİKLE YASAKTIR.
 
-### Canonical PHP 8.3 Yolu
-`C:\Prolocal\bin\php\php-8.3.18-nts-Win32-vs16-x64\php.exe`
+### PHP binary
+`php` from `PATH` (see `rules/system.md`).
 
 ---
-> **Details:** ${CLAUDE_PLUGIN_ROOT}/skills/code/php/php-expert.md
+> **Details:** ../code/php/php-expert.md

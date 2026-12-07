@@ -9,4 +9,4 @@ disable-model-invocation: true
 Read the module for the language (cpp.md, go.md, java.md, rust.md in `skills/code/polyglot/`), then `verify.js <path>`.
 
 ---
-> **Details:** ${CLAUDE_PLUGIN_ROOT}/skills/code/polyglot/rust.md
+> **Details:** ../code/polyglot/rust.md

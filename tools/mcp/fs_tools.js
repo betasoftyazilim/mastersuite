@@ -19,11 +19,7 @@ const WELL_KNOWN_DOT = /^\.(htaccess|htpasswd|env(\..+)?|gitignore|gitattributes
 const MAX_READ_CHARS = 30000; // fs_read body cap (Claude Code itself spills results above 50k characters)
 const MAX_READ_LINES = 2000;
 const MAX_GLOB = 500;
-const PHP_CANDIDATES = [
-  'C:\\Prolocal\\bin\\php\\php-8.3.18-nts-Win32-vs16-x64\\php.exe',
-  'C:\\Prolocal\\bin\\php\\php-8.4.5-nts-Win32-vs17-x64\\php.exe',
-  'php'
-];
+const PHP_CANDIDATES = [...require('../lib/user_paths').userPaths('php'), 'php'];
 
 function isBinary(buf) {
   const n = Math.min(buf.length, 8000);

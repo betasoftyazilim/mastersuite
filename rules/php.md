@@ -50,7 +50,7 @@
 ### 1. TWO-STAGE VERIFICATION HOOK
 1. **Stage 1 (Automated BOM Sanitization):** After modifying or writing any PHP file, execute the BOM audit tool:
    `node tools/bom.js --fix <filePath>`
-2. **Stage 2 (CLI Syntax Check):** Verify AST validity with `php -l <filePath>` (PHP 8.3 is on PATH; if not, call the canonical binary `C:/Prolocal/bin/php/php-8.3.18-nts-Win32-vs16-x64/php.exe -l <filePath>` — the `& '...'` call operator is PowerShell-only and fails in Bash):
+2. **Stage 2 (CLI Syntax Check):** Verify AST validity with `php -l <filePath>` (`php` must be on PATH; the `& '...'` call operator is PowerShell-only and fails in Bash):
    Verification fails if the output does not contain `No syntax errors detected`.
 
 ### 2. PERFORMANCE INVARIANT: ZERO N+1 QUERIES

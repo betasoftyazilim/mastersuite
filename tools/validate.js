@@ -19,7 +19,7 @@ const { validate } = require('./lib/jsonschema');
 
 const ROOT = path.resolve(__dirname, '..');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
-const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/^﻿/, ''));
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/^\uFEFF/, ''));
 
 function frontmatterName(file) {
   const m = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/);

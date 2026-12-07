@@ -1,11 +1,7 @@
 # SYSTEM RULES (paths, plans, isolation, directive logging)
 
-## Canonical binaries (Windows)
-- PHP 8.3 `C:\Prolocal\bin\php\php-8.3.18-nts-Win32-vs16-x64\php.exe`; PHP 8.4 `...\php-8.4.5-nts-Win32-vs17-x64\php.exe`
-- Composer `C:\Prolocal\bin\composer\composer.bat`; Node `C:\Program Files\nodejs\node.exe`; PowerShell 7 `pwsh`
-- Python 3.14 `C:\Users\webtasarimofisim\AppData\Local\Programs\Python\Python314\python.exe`; Prolocal Python `C:\Prolocal\bin\python\python-3.13\python.exe`
-- MySQL `C:\Prolocal\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe`; PostgreSQL `C:\Prolocal\bin\postgresql\pgsql\bin\psql.exe`; Redis `C:\Prolocal\bin\redis\Redis-8.10.1-Windows-x64-msys2\redis-cli.exe`
-- Apache `C:\Prolocal\bin\apache\apache\bin\httpd.exe`; Nginx `C:\Prolocal\bin\nginx\nginx-1.27.4\nginx.exe`; DocumentRoot `C:\Prolocal\www`
+## Binaries
+Resolve `php`, `python`, `node`, `composer`, `git` and database clients from `PATH`. Machine-specific install paths (portable stacks, per-user installs) belong in the owner's own global instructions or `~/.master-suite/`, never in this repository.
 - BOM tool: `node tools/bom.js --fix <file>` (plugin root, see tools/README.md)
 
 ## Plans and output

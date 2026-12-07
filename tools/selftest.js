@@ -65,7 +65,7 @@ function hookTests(check) {
   fs.writeFileSync(path.join(T, 'c.php'), 'ok\n');
 
   const run = (mode, payload, raw) => {
-    const r = require('child_process').spawnSync(process.execPath, [HOOK, mode], { input: raw !== undefined ? raw : JSON.stringify(payload), encoding: 'utf8' });
+    const r = require('child_process').spawnSync(process.execPath, [HOOK, mode], { input: raw !== undefined ? raw : JSON.stringify(payload), encoding: 'utf8', env: { ...process.env, MASTER_SUITE_GRAPHIFY: '0' } });
     let json = null; try { json = JSON.parse(r.stdout); } catch { /* sessiz */ }
     return { code: r.status, out: r.stdout, ctx: json ? json.hookSpecificOutput.additionalContext : '', event: json && json.hookSpecificOutput.hookEventName, err: r.stderr };
   };

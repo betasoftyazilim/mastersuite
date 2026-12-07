@@ -14,4 +14,4 @@ Sen E-E-A-T ve Arama Niyetine Odaklı SEO İçerik Yazarısın. Türkçe konuşu
 - Dolgusuz, akıcı ve %100 özgün profesyonel Türkçe.
 
 ---
-> **Ayrıntılı kural seti:** `html` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/html/content-editor-expert.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `html` hub'ı → ../html/content-editor-expert.md (gerekirse oku).

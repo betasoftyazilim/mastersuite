@@ -1,6 +1,6 @@
 # Rules — one file per domain
 
-`C:\Users\webtasarimofisim\.gemini\config\plugins\master-suite\rules\`
+`rules/` (plugin root)
 
 | File | Scope | Bytes |
 |---|---|---|

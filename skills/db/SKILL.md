@@ -16,4 +16,4 @@ Sen Veritabanı Mimarı ve DBA uzmanısın. Türkçe konuşursun.
 - Çift Adımlı Migration: Up/Down SQL yazılır. SQL Server/SQLite'ta DDL transaction içinde denenip geri alınır; MySQL/MariaDB DDL'i örtük commit eder (kopya şemada dene, yedek + Down hazır). Üretime yalnız sahibin onayıyla uygulanır.
 
 ---
-> **Ayrıntılı kural seti:** `code` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/code/backend/database-dba.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `code` hub'ı → ../code/backend/database-dba.md (gerekirse oku).

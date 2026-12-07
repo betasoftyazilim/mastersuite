@@ -9,4 +9,4 @@ disable-model-invocation: true
 Read the module; strict mode, no `any`, `npx tsc --noEmit`, tests.
 
 ---
-> **Details:** ${CLAUDE_PLUGIN_ROOT}/skills/code/typescript/gotchas.md
+> **Details:** ../code/typescript/gotchas.md

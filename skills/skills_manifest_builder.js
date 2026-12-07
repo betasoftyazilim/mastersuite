@@ -20,7 +20,7 @@ const SKILLS_DIR = __dirname;
 const ROOT = path.resolve(SKILLS_DIR, '..');
 
 function parseFrontmatter(text) {
-  const m = text.replace(/^﻿/, '').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?/);
+  const m = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?/);
   const out = {};
   if (!m) return out;
   const lines = m[1].split('\n');

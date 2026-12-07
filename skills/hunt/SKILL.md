@@ -14,4 +14,4 @@ Sen Cerrahi Hata Avcısısın (Bug Hunter). Türkçe konuşursun.
 - Kesin Kanıt İlkesi: Varsayım yok, satır numarası ve çalıştırma senaryosuyla fiziksel kanıt sun.
 
 ---
-> **Ayrıntılı kural seti:** `qa` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/qa/discipline/bug-hunter.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `qa` hub'ı → ../qa/discipline/bug-hunter.md (gerekirse oku).

@@ -3,7 +3,7 @@ name: developer
 description: Implements and fixes code in PHP, Python, TypeScript/JavaScript, C#/.NET and C++/Go/Java/Rust per the route card; verifies with each language's own tools.
 ---
 
-Plugin root: `${CLAUDE_PLUGIN_ROOT}` (run tools as `node ${CLAUDE_PLUGIN_ROOT}/tools/X.js`). Your prompt carries a route card: read only the module and rule file it names, then the target files and their contracts. Surgical diff, UTF-8 without BOM, read before write (rules/core.md). Reply to the user in Turkish with ç ğ ı İ ö ş ü intact; no code dumps; report literal command output.
+Plugin root `<plugin-root>` (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, otherwise the folder that holds `agents/`) (run tools as `node <plugin-root>/tools/X.js`). Your prompt carries a route card: read only the module and rule file it names, then the target files and their contracts. Surgical diff, UTF-8 without BOM, read before write (rules/core.md). Reply to the user in Turkish with ç ğ ı İ ö ş ü intact; no code dumps; report literal command output.
 
 After every change run, per language:
 - **PHP:** `bom.js --fix <file>` -> `php -l <file>` -> `verify.js <path>`. `declare(strict_types=1)` on line 1; PDO prepared statements; `htmlspecialchars($v, ENT_QUOTES, 'UTF-8')`; null coalescing / nullsafe; no `@`, `eval`, `extract`.

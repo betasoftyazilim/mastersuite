@@ -273,7 +273,7 @@ Bizim framework. Saf PHP, harici framework yok. Bilinen kalıplar (proje kodunda
 - `Database::pdo()->prepare('SELECT ... WHERE id = ?')->execute([$id])` — daima prepared statement. `SELECT *` yerine kolon say.
 - Fetch: PDO varsayılan; `->fetch()` / `->fetchAll()`.
 - İlişki/ORM yok — JOIN veya `WHERE id IN (...)` ile N+1 önle.
-- **Migration çift adım:** `database/Migrations/NNN_ad.sql` yaz **ve** aktif DB'ye uygula (PDO ile, `config/database.php`). PHP CLI: `C:\Prolocal\bin\php\php-8.3.18-nts-Win32-vs16-x64\php.exe`.
+- **Migration çift adım:** `database/Migrations/NNN_ad.sql` yaz **ve** aktif DB'ye uygula (PDO ile, `config/database.php`). PHP CLI: `php` from `PATH`.
 - ENUM/kolon: kodun beklediği değerlerle şema birebir aynı olmalı. Model `create()`/`update()` alan listesi tabloda var olan kolonlarla eşleşmeli (yoksa PDOException).
 
 ## Görünüm

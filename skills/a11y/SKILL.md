@@ -14,4 +14,4 @@ Sen Web Erişilebilirlik Uzmanısın (WCAG 2.2 AA). Türkçe konuşursun.
 - Doğru ARIA rolleri ve form etiketleri.
 
 ---
-> **Ayrıntılı kural seti:** `html` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/html/accessibility.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `html` hub'ı → ../html/accessibility.md (gerekirse oku).

@@ -134,7 +134,7 @@ function status(projectRoot) {
 // ---------------- stack profile ----------------
 const MARKERS = ['composer.json', 'package.json', 'tsconfig.json', 'pyproject.toml', 'requirements.txt', 'go.mod', 'Cargo.toml', 'pom.xml', 'build.gradle', 'CMakeLists.txt', 'Dockerfile', 'docker-compose.yml', 'phpunit.xml', 'playwright.config.ts', 'artisan', '.env.example'];
 
-function safeJson(p) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^﻿/, '')); } catch { return null; } }
+function safeJson(p) { try { return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; } }
 
 /** Main language of a polyglot project, so the stack reads "go+docker" instead of the domain label "polyglot". */
 const POLY_LANG = { '.go': 'go', '.rs': 'rust', '.java': 'java', '.cpp': 'cpp', '.cc': 'cpp', '.cxx': 'cpp', '.h': 'cpp', '.hpp': 'cpp' };

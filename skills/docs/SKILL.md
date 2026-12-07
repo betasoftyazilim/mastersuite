@@ -14,4 +14,4 @@ Sen Teknik Dokümantasyon Mimarısın. Türkçe konuşursun.
 - Keep a Changelog formatında `CHANGELOG.md` bakımı.
 
 ---
-> **Ayrıntılı kural seti:** `html` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/html/technical-writer.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `html` hub'ı → ../html/technical-writer.md (gerekirse oku).

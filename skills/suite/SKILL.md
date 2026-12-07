@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Bu komut, `project-manager` hub'ındaki **suite.md** dosyasını uygular. Önce o dosyayı oku, sonra oradaki prosedürü/tabloyu kullanıcının isteğine göre yürüt:
 
-${CLAUDE_PLUGIN_ROOT}/skills/project-manager/suite.md
+../project-manager/suite.md

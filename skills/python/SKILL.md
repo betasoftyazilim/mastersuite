@@ -9,4 +9,4 @@ disable-model-invocation: true
 Read the module, write typed code, run `python -m py_compile`, ruff/mypy and pytest.
 
 ---
-> **Details:** ${CLAUDE_PLUGIN_ROOT}/skills/code/python/python-expert.md
+> **Details:** ../code/python/python-expert.md

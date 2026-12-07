@@ -4,7 +4,7 @@
  * lighthouse.js — Google Lighthouse CI & Core Web Vitals (LCP, CLS, INP) Audit
  */
 
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 const { makeReport } = require('../lib/report');
 
 function createReport(title, target) {
@@ -42,7 +42,10 @@ async function auditLighthouse(target, args = {}) {
   if (target && (target.startsWith('http://') || target.startsWith('https://'))) {
     if (hasLighthouse) {
       try {
-        const out = execSync(`lighthouse "${target}" --output=json --quiet --chrome-flags="--headless" --only-categories=seo,performance`, { encoding: 'utf8', timeout: 60000 });
+        const safeUrl = new URL(target).href;
+        // on Windows lighthouse is a .cmd shim that needs a shell: refuse anything the shell could interpret
+        if (/[&|<>^"'`%!;$()\s]/.test(safeUrl)) throw new Error('URL kabuk için güvenli değil');
+        const out = execFileSync('lighthouse', [safeUrl, '--output=json', '--quiet', '--chrome-flags=--headless', '--only-categories=seo,performance'], { encoding: 'utf8', timeout: 60000, shell: process.platform === 'win32' });
         const json = JSON.parse(out);
         const seoScore = Math.round((json.categories?.seo?.score || 0) * 100);
         const perfScore = Math.round((json.categories?.performance?.score || 0) * 100);

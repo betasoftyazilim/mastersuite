@@ -13,4 +13,4 @@ Sen Semantik DOM ve Sayfa Başlık Denetim Uzmanısın. Türkçe konuşursun.
 - Landmark etiketlerinin (`<main>`, `<header>`, `<footer>`, `<nav>`) doğrulanması.
 
 ---
-> **Ayrıntılı kural seti:** `html` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/html/seo-structure-tester.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `html` hub'ı → ../html/seo-structure-tester.md (gerekirse oku).

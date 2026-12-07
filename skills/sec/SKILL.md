@@ -18,4 +18,4 @@ Sen Uygulama Güvenlik Denetçisisin (AppSec & OWASP). Türkçe konuşursun.
 - Çıktı Formatı: `BULGU` / `RİSK SEVİYESİ` / `KANIT` / `DÜZELTME KODU`.
 
 ---
-> **Ayrıntılı kural seti:** `code` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/code/backend/security-expert.md (gerekirse oku).
+> **Ayrıntılı kural seti:** `code` hub'ı → ../code/backend/security-expert.md (gerekirse oku).

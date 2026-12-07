@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Bu komut, `html` hub'ındaki **bootstrap.md** dosyasını uygular. Önce o dosyayı oku, sonra oradaki prosedürü/tabloyu kullanıcının isteğine göre yürüt:
 
-${CLAUDE_PLUGIN_ROOT}/skills/html/bootstrap.md
+../html/bootstrap.md

@@ -24,7 +24,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn, spawnSync } = require('child_process');
+const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const MAX_TOTAL = 9000;
@@ -121,13 +121,9 @@ function stripBom(file) {
 
 const isInside = (file, dir) => path.resolve(file).toLowerCase().startsWith(path.resolve(dir).toLowerCase() + path.sep);
 
-// PHP is often not on PATH on the owner's Windows machine; fall back to the canonical Prolocal install.
+// PHP may not be on PATH (Windows portable stacks): fall back to ~/.master-suite/paths.json {"php":[...]}.
 function phpBin() {
-  if (process.platform !== 'win32') return 'php';
-  for (const dir of ['php-8.3.18-nts-Win32-vs16-x64', 'php-8.4.5-nts-Win32-vs17-x64']) {
-    const exe = path.join('C:\\Prolocal\\bin\\php', dir, 'php.exe');
-    if (fs.existsSync(exe)) return exe;
-  }
+  for (const exe of userPaths('php')) if (fs.existsSync(exe)) return exe;
   return 'php';
 }
 
@@ -254,24 +250,6 @@ function sessionStart(input) {
   const cwd = path.resolve(input.cwd || process.cwd());
   const docs = path.join(cwd, 'docs');
   const notes = [];
-  const updStateFile = path.join(os.homedir(), '.master-suite', 'update_state.json');
-  try {
-    if (fs.existsSync(updStateFile)) {
-      const ust = JSON.parse(fs.readFileSync(updStateFile, 'utf8'));
-      if (ust.justUpdated) {
-        notes.push(`[master-suite auto-updated from GitHub main -> ${ust.commit || 'latest'}]`);
-        ust.justUpdated = false;
-        fs.writeFileSync(updStateFile, JSON.stringify(ust, null, 2), 'utf8');
-      }
-    }
-  } catch { /* ignore */ }
-  const updater = path.join(__dirname, 'auto_update.js');
-  if (process.env.MASTER_SUITE_AUTO_UPDATE !== '0' && fs.existsSync(updater)) {
-    try {
-      const p = spawn(process.execPath, [updater], { detached: true, stdio: 'ignore', windowsHide: true });
-      p.unref();
-    } catch { /* ignore */ }
-  }
   if (fs.existsSync(path.join(docs, 'plan.md')) || fs.existsSync(path.join(docs, 'devir.md')) || fs.existsSync(path.join(docs, 'proje_profili.json'))) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);

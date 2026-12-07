@@ -5,7 +5,7 @@ description: /suite command engine - plan, status, start/stop, quality gates, fi
 
 # /suite — command engine (`tools/suite.js`)
 
-Run from the plugin root or with the absolute path `C:\Users\webtasarimofisim\.gemini\config\plugins\master-suite\tools\suite.js`. Output is compact; results are literal.
+Run from the plugin root or as `node <plugin-root>/tools/suite.js`. Output is compact; results are literal.
 
 | Command | Does | Tool behind it |
 |---|---|---|

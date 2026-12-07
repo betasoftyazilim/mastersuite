@@ -22,6 +22,7 @@ const path = require('path');
 const { spawn, spawnSync } = require('child_process');
 const { IGNORE_DIRS: BASE_IGNORE } = require('./common');
 const { GENERATED_DIRS, WALK_IGNORE } = require('./filters');
+const { userPaths } = require('./user_paths');
 
 const WIN = process.platform === 'win32';
 
@@ -257,18 +258,10 @@ function syntaxCommand(languageName) {
 
 /* ------------------------------------------------------------------ toolchain resolution */
 
-// Canonical install locations (user rules, section 7) tried when the tool is not on PATH.
+// Fallback install locations tried when the tool is not on PATH; machine-specific ones come from ~/.master-suite/paths.json (lib/user_paths.js).
 const FALLBACKS = {
-  php: [
-    'C:\\Prolocal\\bin\\php\\php-8.3.18-nts-Win32-vs16-x64\\php.exe',
-    'C:\\Prolocal\\bin\\php\\php-8.4.5-nts-Win32-vs17-x64\\php.exe',
-    '/opt/homebrew/bin/php'
-  ],
-  python: [
-    path.join(os.homedir(), 'AppData', 'Local', 'Programs', 'Python', 'Python314', 'python.exe'),
-    'C:\\Prolocal\\bin\\python\\python-3.14.7\\python.exe',
-    '/opt/homebrew/bin/python3', '/usr/bin/python3'
-  ]
+  php: [...userPaths('php'), '/opt/homebrew/bin/php'],
+  python: [...userPaths('python'), '/opt/homebrew/bin/python3', '/usr/bin/python3']
 };
 const NAME_CANDIDATES = { python: WIN ? ['python', 'python3', 'py'] : ['python3', 'python'] };
 const PROBE_ARGS = { php: ['-v'], go: ['version'] };

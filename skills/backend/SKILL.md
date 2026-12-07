@@ -9,4 +9,4 @@ disable-model-invocation: true
 Read the module; JSON envelope, thin controllers, zero N+1, two-step migrations.
 
 ---
-> **Details:** ${CLAUDE_PLUGIN_ROOT}/skills/code/backend/backend-api-expert.md
+> **Details:** ../code/backend/backend-api-expert.md

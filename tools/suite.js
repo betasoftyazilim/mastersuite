@@ -73,7 +73,7 @@ function scaffoldLanguage(raw) {
   const files = [
     [path.join(ROOT, 'rules', `${slug}.md`), `# ${name.toUpperCase()} RULES\n\n## Typing and errors\n- Explicit types/contracts; no silent failure; every blocking call has a timeout.\n\n## Verification\n- Run the language's compiler/linter/test command (see tools/verify.js) after every change and report the literal output.\n\n## Security\n- Validate input only at trust boundaries; parameterized queries; no secrets in code.\n`],
     [path.join(ROOT, 'skills', 'code', slug, `${slug}-expert.md`), `---\nname: ${slug}-expert\ndescription: ${name} correctness, typing, concurrency and verification gotchas.\n---\n\n# ${name} expert\n\nList the concrete gotchas of ${name} here (memory/ownership, concurrency, error handling, packaging), each with a counter-example and the exact check that catches it.\n`],
-    [path.join(ROOT, 'skills', slug, 'SKILL.md'), `---\nname: ${slug}\ndescription: "${name} coding rules."\ndisable-model-invocation: true\n---\n\n# /${slug}\n\nRead the module, apply rules/${slug}.md, verify with tools/verify.js.\n\n---\n> **Details:** \${CLAUDE_PLUGIN_ROOT}/skills/code/${slug}/${slug}-expert.md\n`]
+    [path.join(ROOT, 'skills', slug, 'SKILL.md'), `---\nname: ${slug}\ndescription: "${name} coding rules."\ndisable-model-invocation: true\n---\n\n# /${slug}\n\nRead the module, apply rules/${slug}.md, verify with tools/verify.js.\n\n---\n> **Details:** ../code/${slug}/${slug}-expert.md\n`]
   ];
   for (const [f, text] of files) {
     if (fs.existsSync(f)) { console.log('var, atlandı: ' + path.relative(ROOT, f)); continue; }

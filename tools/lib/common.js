@@ -49,7 +49,7 @@ function findProjectRoot(startDir) {
 function ensureDir(d) { fs.mkdirSync(d, { recursive: true }); }
 
 /** UTF-8 text without a leading BOM. */
-function readText(file) { return fs.readFileSync(file, 'utf8').replace(/^﻿/, ''); }
+function readText(file) { return fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''); }
 
 function isBinary(buf) {
   const n = Math.min(buf.length, 8000);
