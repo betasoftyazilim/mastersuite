@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.17 — 2026-12-07
+- Automated release update
+
 ## 3.2.16 — 2026-12-07
 - Gemini'den hook ders enjeksiyonu ve promoted_rules.md alindi
 
