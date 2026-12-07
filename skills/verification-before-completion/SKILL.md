@@ -3,13 +3,13 @@ name: verification-before-completion
 description: Enforce fresh runtime/command verification evidence before claiming any task, bugfix, or build is complete. Use at the end of every coding or debugging task.
 ---
 
-# Kanıt Olmadan Tamamlama Yok (Iron Law)
+# No Completion Claims Without Fresh Evidence (Iron Law)
 
-Doğrulanmamış hiçbir değişiklik "bitti", "düzeltildi" veya "çalışıyor" olarak raporlanamaz.
+Never declare a change "done", "fixed", or "working" without fresh verification output.
 
-## 5 Adımlı Kanıt Kapısı
-1. **BELİRLE:** Bu iddiayı hangi komut, test veya canlı kontrol kanıtlar? (`verify_code`, `run_tests`, `php -l`, `agent_browser_open`, `curl` vb.)
-2. **ÇALIŞTIR:** İlgili kontrolü **son düzenlemeden sonra** taze olarak çalıştır.
-3. **OKU:** Çıktının tamamını ve çıkış kodunu (`exit code`) oku; kısmi başarıyı tam başarı sayma.
-4. **DOĞRULA:** Çıktı tüm isterleri karşılıyor mu? Karşılamıyorsa açık kalan/hata veren noktayı net yaz.
-5. **RAPORLA:** Yalnızca gözlenen komut ve çıktıyı tek satırda belirterek sonucu paylaş.
+## 5-Step Verification Gate
+1. **IDENTIFY:** Which command, test, or live check proves the claim? (`verify_code`, `run_tests`, `php -l`, `agent_browser_smoke`, `curl`, etc.)
+2. **RUN:** Execute the check **fresh after the final edit**.
+3. **READ:** Inspect the full output and exit code; partial checks are not full passes.
+4. **VERIFY:** Confirm all requirements are satisfied; report any unverified/incomplete part explicitly.
+5. **REPORT:** Cite the exact command and literal result in one line.

@@ -1,12 +1,18 @@
 ---
 name: mcp
-description: "MCP sunucusu geliştirme rehberi (Node/TypeScript ve Python)."
-disable-model-invocation: true
+description: "Model Context Protocol (MCP) server development standards (Node.js/TypeScript and Python)."
+command: "/mcp"
+rules:
+  - "rules/typescript.md"
+  - "rules/python.md"
+  - "rules/polyglot.md"
 ---
 
-# /mcp
+# /mcp — Model Context Protocol (MCP) Engineering
 
-MCP sunucusu yazılırken `meta/mcp-builder.md` rehberini ve `meta/reference/` altındaki en iyi uygulamaları izle.
+Follow JSON-RPC 2.0 specification, strict schema typing, and clean stdio/SSE transport when building MCP servers.
 
----
-> **Ayrıntılı kural seti:** `qa` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/qa/meta/mcp-builder.md
+## Core Rules
+1. **Type Safety:** Enforce explicit input/output schemas (Zod for TypeScript, Pydantic for Python, or strict JSON Schema).
+2. **Error Handling:** Return unexpected errors cleanly inside JSON-RPC error objects (`INTERNAL_ERROR`, `INVALID_PARAMS`); never crash the server process.
+3. **Stdio Integrity:** Never print logs to `stdout` (breaks JSON-RPC framing); write diagnostics to `stderr` only.

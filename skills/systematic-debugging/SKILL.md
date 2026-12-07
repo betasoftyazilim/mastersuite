@@ -3,11 +3,11 @@ name: systematic-debugging
 description: Root-cause-first debugging workflow that prevents trial-and-error token waste. Use whenever investigating bugs, runtime errors, or unexpected behavior.
 ---
 
-# Sistematik Kök Neden Hata Ayıklama
+# Systematic Root-Cause Debugging
 
-Rastgele kod değiştirip denemek yerine 4 adımlı disiplinle tek seferde doğru çözümü uygula:
+Follow this 4-step discipline instead of random trial-and-error patches:
 
-1. **YENİDEN ÜRET & İZLE:** Hatayı gerçek girdi/log/ekran çıktısıyla gözlemle (`agent_browser_*`, `shell_run`, `fs_read`).
-2. **KÖK NEDENİ KANITLA:** Belirtiyi değil, hatayı üreten gerçek satırı, sorguyu, başlığı veya yapılandırmayı tespit et.
-3. **MİNİMAL DÜZELTME & KARDEŞ TARAMA:** Yalnızca ilgili kodu düzelt ve aynı hatalı kalıbın başka dosyalarda da olup olmadığını `ast_grep_search` veya `fs_grep` ile tara.
-4. **UÇTAN UCA DOĞRULA:** `verification-before-completion` kapısından geçirerek çalıştığını kanıtla.
+1. **REPRODUCE & OBSERVE:** Observe the failure with real input, logs, or browser output (`agent_browser_*`, `shell_run`, `fs_read`).
+2. **PROVE ROOT CAUSE:** Pinpoint the exact line, query, header, or configuration causing the failure—not just the symptom.
+3. **MINIMAL FIX & SIBLING SCAN:** Patch only what is needed, then scan sibling files with `ast_grep_search` or `fs_grep` for the same bug pattern.
+4. **VERIFY END-TO-END:** Run `verification-before-completion` checks to prove the fix works.

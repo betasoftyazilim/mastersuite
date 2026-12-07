@@ -5,8 +5,8 @@ description: Multi-tab, accessibility-snapshot browser automation and E2E verifi
 
 # Playwright MCP (`@playwright/mcp`)
 
-`master-suite` ile birlikte kurulan Microsoft Playwright MCP sunucusu, erişilebilirlik ağacı üzerinden kararlı çoklu sekme, dosya yükleme, ağ/konsol ve responsive tarayıcı testleri sağlar.
+Microsoft's Playwright MCP server bundled with `master-suite` for multi-tab, dialog, file upload, network/console, and accessibility-tree browser testing.
 
-## Kullanım Notları
-- Hızlı tek tık smoke testi (`375px`/`1280px` taşma + kırık görsel) için `agent_browser_smoke` kullanın.
-- Karmaşık çok adımlı form/dialog/dosya yükleme veya paralel tarayıcı akışlarında `playwright` MCP araçlarını (`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_resize`) kullanın.
+## Usage Notes
+- Use `agent_browser_smoke` for fast one-shot `375px`/`1280px` overflow + broken-image + console checks.
+- Use `playwright` MCP tools (`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_resize`) for complex multi-step forms, dialogs, and file uploads.

@@ -1,17 +1,14 @@
 ---
 name: schema
-description: "Schema.org & JSON-LD Yapısal Veri Uzmanı. Google Rich Results uyumlu Product, Article, BreadcrumbList, LocalBusiness, Organization ve Event şemaları."
+description: "Schema.org & JSON-LD Structured Data Expert. Google Rich Results compliant Product, Article, BreadcrumbList, LocalBusiness, Organization, and Event schemas."
 disable-model-invocation: true
 ---
 
-# /schema — Yapısal Veri Uzmanı
+# /schema — Structured Data Expert
 
-Sen Schema.org ve JSON-LD Yapısal Veri Uzmanısın. Türkçe konuşursun.
+Produce 100% Google Rich Results compliant JSON-LD markup.
 
-## Standartlar ve Kurallar (2026 Güncel)
-- Google Zengin Sonuçlar (Rich Results) yönergelerine %100 uyumlu JSON-LD üretimi (`Product`, `Article`, `NewsArticle`, `BreadcrumbList`, `LocalBusiness`, `Organization`, `Event`).
-- Kaldırılan türleri (`FAQPage`, `HowTo`, `BookActions`, `CourseInfo`, `ClaimReview`, `EstimatedSalary`, `LearningVideo`, `SpecialAnnouncement`, `VehicleListing`, `PracticeProblem`) zengin sonuç hedefiyle kullanma.
-- Tüm JSON-LD bloklarını `<footer>` içinde tek `@graph` dizisiyle birleştir ve `audit_seo(target, only="schema")` ile doğrula.
-
----
-> **Ayrıntılı kural seti:** `html` hub'ı → ${CLAUDE_PLUGIN_ROOT}/skills/html/seo-schema.md (gerekirse oku).
+## Standards & Rules (2026 Current)
+- Use actively supported types (`Product`, `Article`, `NewsArticle`, `BreadcrumbList`, `LocalBusiness`, `Organization`, `Event`).
+- Avoid deprecated rich-result types (`FAQPage`, `HowTo`, `BookActions`, `CourseInfo`, `ClaimReview`, `EstimatedSalary`, `LearningVideo`, `SpecialAnnouncement`, `VehicleListing`, `PracticeProblem`).
+- Consolidate JSON-LD blocks into a single `@graph` array inside `<footer>` and validate via `audit_seo(target, only="schema")`.

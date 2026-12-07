@@ -7,10 +7,10 @@ rules:
   - "rules/core.md"
 ---
 
-# /security-audit — Uçtan Uca Güvenlik Denetimi
+# /security-audit — End-to-End Security Audit
 
-## İş Akışı
-1. **Statik Kod & Gizli Anahtar Taraması:** `audit_security(path=".")` ve `scan_code(path=".")` ile SQLi, XSS, deserialization, zayıf kripto ve hardcoded secret kontrolü yap.
-2. **Dış SAST & Bağımlılık Denetimi:** `run_linters(target=".", only="semgrep,gitleaks,trivy,composer-audit")` ile kurulu tarayıcıları çalıştır.
-3. **Canlı HTTP / Çerez / TLS Denetimi:** Canlı URL varsa `audit_security(url="https://...")` ile HSTS, CSP, `HttpOnly`/`SameSite` çerezleri ve TLS sertifikasını doğrula.
-4. **Düzelt & Kanıtla:** Bulunan her `FAIL` maddesini düzelt, kardeş dosyalarda `ast_grep_search` ile tara ve yeniden çalıştırıp `0 FAIL` ile kapat.
+## Workflow
+1. **Static Code & Secret Scan:** Run `audit_security(path=".")` and `scan_code(path=".")` to detect SQLi, XSS, insecure deserialization, weak crypto, and hardcoded secrets.
+2. **External SAST & Supply Chain Audit:** Run `run_linters(target=".", only="semgrep,gitleaks,trivy,composer-audit")`.
+3. **Live HTTP / Cookie / TLS Check:** If a live URL exists, run `audit_security(url="https://...")` to verify HSTS, CSP, `HttpOnly`/`SameSite` flags, and TLS certificates.
+4. **Fix & Verify:** Patch every `FAIL`, scan sibling files with `ast_grep_search`, and re-run until `0 FAIL`.

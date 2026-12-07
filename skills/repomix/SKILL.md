@@ -3,11 +3,11 @@ name: repomix
 description: Pack local codebases or remote GitHub repos into token-optimized Markdown/XML snapshots via repomix_pack.
 ---
 
-# Repomix — Repo Paketleme ve Mimari Özetleme
+# Repomix — Repository Packing & Architecture Summary
 
-Büyük projeleri veya uzak GitHub repolarını AI bağlamına uygun tek bir dosyada toplar (`repomix_pack`).
+Pack large projects or remote GitHub repositories into a single AI-friendly snapshot (`repomix_pack`).
 
-## Kullanım
-- Token tasarrufu için `compress: true` ile yalnızca yapısal imzaları çıkarın.
-- Belirli klasörleri hedeflemek için `include: "app/**/*.php"` kullanın.
-- Çıktı dosyasını parça parça okumak için `fs_read` kullanın.
+## Usage
+- Use `compress: true` to extract structural signatures only and save tokens.
+- Target specific paths with `include: "app/**/*.php"`.
+- Read sections of the output file incrementally via `fs_read`.

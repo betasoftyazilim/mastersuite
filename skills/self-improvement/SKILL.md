@@ -3,11 +3,11 @@ name: self-improvement
 description: Record verified bug root causes and fixes into global master-suite memory and recall past lessons before debugging.
 ---
 
-# Kendi Kendini Geliştiren Hata Hafızası
+# Self-Improving Error Memory
 
-Çözülen her kalıcı veya tekrarlayabilecek hata global hafızaya (`~/.master-suite/lessons.json`) kaydedilir ve yeni hatalarda ilk olarak geçmiş dersler sorgulanır.
+Every verified root cause and fix is stored globally (`~/.master-suite/lessons.json`) and automatically injected on the first touch of matching domain files.
 
-## İş Akışı
-1. **Hata İncelerken:** Önce `recall_lessons(query)` ile daha önce aynı/benzer hatanın çözülüp çözülmediğini kontrol et.
-2. **Hata Çözüldüğünde:** Yalnızca doğrulama (`verification-before-completion`) geçtikten sonra `record_lesson(category, symptom, root_cause, fix)` ile kök nedeni ve kesin çözümü tek kayıt olarak ekle.
-3. **Token Tasarrufu:** Yalnızca kısa kök neden ve kesin çözümü yaz; uzun log/kod yapıştırma.
+## Workflow
+1. **Before Debugging:** Call `recall_lessons(query)` to check if a similar issue was already solved.
+2. **After Fixing:** Only after passing verification (`verification-before-completion`), call `record_lesson(category, symptom, root_cause, fix)`.
+3. **Token Economy:** Store concise root causes and exact fixes only; avoid pasting raw logs or large code blocks.

@@ -5,13 +5,13 @@ description: Token-efficient browser automation using vercel-labs/agent-browser 
 
 # Agent Browser (vercel-labs/agent-browser)
 
-`master-suite` MCP sunucusu artık `agent_browser_*` araçlarını sağlar.
+The `master-suite` MCP server provides `agent_browser_*` tools for fast, token-efficient browser automation.
 
-## Temel İş Akışı
+## Core Workflow
 
-1. `agent_browser_open` ile hedef URL'yi açın (`url`, isteğe bağlı `session`).
-2. `agent_browser_snapshot` (`interactive: true`) ile sayfadaki etkileşimli öğeleri `@e1`, `@e2` referanslarıyla okuyun.
-3. `agent_browser_click`, `agent_browser_fill`, `agent_browser_press` ile `@e1` referansları üzerinden işlem yapın.
-4. `agent_browser_get`, `agent_browser_eval` veya `agent_browser_screenshot` ile sonucu doğrulayın.
-5. `agent_browser_run` ile `cookies`, `storage`, `network`, `tab`, `scroll`, `select` gibi tüm alt komutları çalıştırabilirsiniz.
-6. İş bitince `agent_browser_close` ile oturumu kapatın.
+1. Open the target URL with `agent_browser_open` (`url`, optional `session`).
+2. Read interactive elements as `@e1`, `@e2` refs via `agent_browser_snapshot` (`interactive: true`).
+3. Interact using `agent_browser_click`, `agent_browser_fill`, and `agent_browser_press`.
+4. Verify state via `agent_browser_get`, `agent_browser_eval`, or `agent_browser_screenshot`.
+5. Run one-shot viewport/image/console verification via `agent_browser_smoke(url)`.
+6. Close the session with `agent_browser_close` when finished.

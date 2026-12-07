@@ -3,11 +3,11 @@ name: ast-grep
 description: AST-based structural code search and safe syntax-aware refactoring via ast_grep_search in master-suite.
 ---
 
-# ast-grep — Yapısal Kod Arama ve Dönüştürme
+# ast-grep — Structural Code Search & Refactoring
 
-Regex yerine dilin AST sözdizimini anlayarak arama ve güvenli refactoring yapar (`ast_grep_search`).
+Search and refactor code by AST syntax instead of brittle regex (`ast_grep_search`).
 
-## Kullanım
-- Arama: `ast_grep_search(pattern="console.log($$$ARGS)", path="src", lang="js")`
-- Önizlemeli Değiştirme (`apply: false`): `ast_grep_search(pattern="var $A = $B", rewrite="const $A = $B", lang="js")`
-- Toplu Uygulama: Yalnızca önizleme doğrulandıktan sonra `apply: true` ile çalıştırın.
+## Usage
+- Search: `ast_grep_search(pattern="console.log($$$ARGS)", path="src", lang="js")`
+- Dry-run rewrite (`apply: false`): `ast_grep_search(pattern="var $A = $B", rewrite="const $A = $B", lang="js")`
+- Apply in-place: Run `apply: true` only after verifying the dry-run preview.
