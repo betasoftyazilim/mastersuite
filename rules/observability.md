@@ -14,4 +14,4 @@
 
 ## VERIFICATION
 
-Run `node tools/observability.js <path>`. Missing telemetry configuration is SKIPPED, not silently treated as complete; static findings are reported with file and line evidence.
+Run `node tools/observability.js <path>`. Missing telemetry configuration: SKIPPED (core §3); static findings are reported with file and line evidence.

@@ -1459,7 +1459,9 @@
         "template": "audit"
       },
       "tokenMode": "standard",
-      "ruleHints": []
+      "ruleHints": [
+        "security"
+      ]
     },
     {
       "id": "seo-audit",

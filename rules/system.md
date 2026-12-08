@@ -5,7 +5,7 @@ Resolve `php`, `python`, `node`, `composer`, `git` and database clients from `PA
 - BOM tool: `node tools/bom.js --fix <file>` (plugin root, see tools/README.md)
 
 ## Plans and output
-Keep only finished milestones and the next atomic step in context; no preambles; emit only the tokens the instruction needs. Plan/devir files only when the card says `Plan: PM` (core.md §2, §8).
+Keep only finished milestones and the next atomic step in context; no preambles; emit only the tokens the instruction needs.
 
 ## Runtime isolation
 Plugin state stays inside the plugin and project state stays inside the selected project; no provider-specific tool tree is loaded.

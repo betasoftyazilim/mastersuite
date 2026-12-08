@@ -13,7 +13,7 @@
 - YAML style is checked with `yamllint`; GitHub Actions with `actionlint`; Dockerfiles with `hadolint`.
 - Kubernetes manifests must pass `node tools/lint.js <yol> --only=kubeconform` with a pinned Kubernetes schema/version where the project requires it.
 - Terraform modules must pass `node tools/lint.js <yol> --only=tflint` before plan/apply. Review `terraform plan`; never let lint replace plan review.
-- Missing external validators are explicit `SKIPPED` results, not a green deployment gate.
+- Missing external validators: `SKIPPED`, not a green gate (core §3).
 
 ## DEVOPS INCIDENT RESPONSE & TROUBLESHOOTING PLAYBOOKS
 ### 1. SECRET LEAK RESPONSE PROTOCOL

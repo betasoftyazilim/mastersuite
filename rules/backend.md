@@ -25,4 +25,4 @@
 
 - OpenAPI, Swagger or AsyncAPI files are linted with `node tools/lint.js <yol> --only=spectral` when Spectral is installed.
 - Client/server changes must preserve field names, types, requiredness, status codes and error envelopes. A green source-code check alone is not proof of a contract-compatible API.
-- Missing Spectral is reported as `SKIPPED` with its install command; it is never silently treated as a PASS.
+- Missing Spectral: `SKIPPED` with its install command (core §3).

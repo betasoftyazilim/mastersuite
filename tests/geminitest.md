@@ -12,7 +12,7 @@ This report documents the end-to-end verification run executed from **Gemini / A
 | **Static Audits & External Linters** | `node tools/tests/audits.test.js` | **104** | 0 | 0 | PHP, C#/XAML, Android/Kotlin, Swift, SQL, `lint.js` PATH/shim adapters, timeout tree kill |
 | **Overhead, Claims & Adversarial Suite** | `node --test tools/tests/benchmark-overhead.test.js` | **6** | 0 | 0 | `MASTER_SUITE_LITE=1` (`-80.1%`), `tool_search`/`tool_exec`, `record_lesson`/`recall_lessons`, `session-start`, adversarial escapes |
 | **Design Dataset & Guidance** | `node --test tools/tests/design.test.js` | **10** | 0 | 0 | CSV parsing, licensed datasets, Turkish search relevance, surface briefs, MCP parity |
-| **Plugin Hygiene** | `node --test tools/tests/hygiene.test.js` | **1** | 0 | 0 | **676 files** scanned; manifests, internal references, stray file checks |
+| **Plugin Hygiene** | `node --test tools/tests/hygiene.test.js` | **1** | 0 | 0 | **1,095 files** scanned; manifests, internal references, stray file checks |
 | **Premium Routing** | `node --test tools/tests/premium-routing.test.js` | **1** | 0 | 0 | Explicit, automatic web, and unrelated request routing isolation |
 | **UI/UX Static Gate** | `node --test tools/tests/uiux.test.js` | **1** | 0 | 0 | Semantic HTML5 & zero inline CSS/JS fixture gate |
 | **Skill Routing Regression** | `node tools/tests/skill-routing-regression.js` | **7** | 0 | 0 | Language aliases, platform isolation, scope preservation |
@@ -28,7 +28,7 @@ This report documents the end-to-end verification run executed from **Gemini / A
 | --- | ---: | ---: | ---: |
 | **MCP `tools/list` tool count** | 63 tools | 10 core tools (incl. `tool_search`, `tool_exec`) | `-53` tools |
 | **MCP `tools/list` JSON size** | 24,380 chars | 4,842 chars | **-80.1%** |
-| **`hook.js session-start` output** | 189 chars | 189 chars | Within `<= 1,000` budget |
+| **`hook.js session-start` output** | 301 chars | 301 chars | Within `<= 1,000` budget |
 
 ### Verified Functional & Security Claims
 - **Lazy Tool Discovery & Execution:** `tool_search` (`query: "audit_seo"`) returns matching tool schemas while `MASTER_SUITE_LITE=1` is active, and `tool_exec` (`name: "project_status"`) executes non-core tools on demand.

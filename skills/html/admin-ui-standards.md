@@ -178,16 +178,8 @@ Rolü: editörden veya sistemden **temiz, geçerli, güvenli, taşınabilir HTML
 - Örnek içeriği tarayıcıda render et; görsel bozulma, kaçış hatası kontrol.
 
 ## Şablon Kodlama Standartları ve Düzenleme Öncelik Sırası
-### Dosya Yazma ve Düzenleme Öncelik Sırası (Hız ve Güvenlik Hiyerarşisi):
-1. **1. Öncelik (En Hızlı & %100 BOM'suz):** Node.js (`fs.readFileSync` / `fs.writeFileSync` 'utf8') -> Çok satırlı, regex, toplu ve büyük dosya düzenlemelerinde ilk tercih.
-2. **2. Öncelik (Otomasyon & Script):** PowerShell 7 Core (`pwsh`) veya Python (`encoding='utf-8'`).
-3. **3. Öncelik (Cerrahi LLM Müdahalesi):** Dahili araçlar (`replace_file_content` / `write_to_file`) -> Yalnızca küçük 1-2 satırlık görsel diff gerektiğinde; işlem biter bitmez otomatik `bom.js --fix` zorunludur.
-4. **KESİNLİKLE YASAK:** Windows PowerShell 5.1 (`Out-File`, `Set-Content`) PHP projelerinde dosya oluşturmak/yazmak için ASLA KULLANILAMAZ.
-
-- **BOM Kesinlikle Yasaktır:** `themes/**/*.php` veya partial şablonlarında BOM (`\uFEFF`) bulunması sayfa başında beklenmedik boşluklara veya HTTP header hatalarına yol açtığından yasaktır.
-- **BOM Üreten Araç Yasağı:** Windows PowerShell 5.1 (`Out-File`, `Set-Content`) şablon dosyaları oluşturmak/düzenlemek için ASLA KULLANILAMAZ.
-- **Güvenli Araçlar:** PowerShell 7 Core (`pwsh`), Node.js (`fs.writeFileSync`) veya Python kullanılır.
-- **Otomatik Temizleme:** Dahili araçlar sonrası `bom.js --fix` ile dosya taranır.
+### File writing and BOM
+Write-tool hierarchy and the BOM ban live in `CLAUDE.md` §6 and `core.md` §1.7: never Windows PowerShell 5.1 (`Out-File`, `Set-Content`) for PHP/templates; a BOM in `themes/**/*.php` or partials causes stray whitespace and HTTP header errors; run `node tools/bom.js --fix <file>` after edits.
 
 ## İletişim
 - Sanitize kurallarını `php-security-expert` (veya `dotnet-security-expert`) ile hizala.

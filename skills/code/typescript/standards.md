@@ -14,12 +14,7 @@ This skill provides autonomous, token-efficient, production-grade engineering fo
 ---
 
 ## 🎯 1. CORE INVARIANTS & POLICIES
-1. **Strict Mode & Zero Any:** TypeScript compiler strict: true is mandatory. The `any` type is strictly forbidden; use `unknown` with type narrowing.
-2. **Explicit Interfaces & Types:** All function signatures, props, API payloads, and database models must have explicit types or interfaces.
-3. **Defensive Null Safety:** Always use optional chaining (?.) and nullish coalescing (??). Loose equality (==) is strictly forbidden; use ===.
-4. **Async/Await Discipline:** All asynchronous operations must be handled with async/await and wrapped in defensive try/catch blocks.
-5. **Security Invariants:** Prevent prototype pollution, sanitize DOM injections, avoid eval()/new Function(), and guard regex against ReDoS.
-6. **Two-Stage Verification:** Verify syntax and types via npx tsc --noEmit and node --check before reporting completion.
+Core invariants (strict mode, zero `any`, explicit types, null safety, async discipline, security, two-stage verification): `rules/typescript.md` (the hook loads it when a `.ts` file is touched).
 
 ---
 

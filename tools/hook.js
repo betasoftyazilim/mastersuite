@@ -78,6 +78,21 @@ function rulesForFile(file, orch) {
   return rules.length ? { domain: hits.map((d) => d.id).join('+'), rules } : null;
 }
 
+// HTML written or emitted from any other language (PHP templates, JS/TS template strings, JSX/Vue, Python/Go/C# views ...):
+// when the touched file holds real HTML markup, rules/html.md applies there too. Two or more tags avoid generic-type false positives.
+const HTML_TAG = /<\/?(?:html|head|body|div|span|p|a|ul|ol|li|table|thead|tbody|tr|td|th|form|input|label|select|option|textarea|button|h[1-6]|section|article|nav|header|footer|main|img|script|style|link|meta|iframe)(?=[\s>\/])/gi;
+function containsHtml(file) {
+  try {
+    const fd = fs.openSync(file, 'r');
+    const buf = Buffer.alloc(262144);
+    const n = fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    if (buf.subarray(0, Math.min(n, 8000)).includes(0)) return false; // binary
+    const m = buf.toString('utf8', 0, n).match(HTML_TAG);
+    return !!m && m.length >= 2;
+  } catch { return false; }
+}
+
 const safeId = (sid) => String(sid || 'default').replace(/[^\w-]/g, '_').slice(0, 80);
 const flagFile = (sid, rel) => path.join(STATE_DIR, `hook-${safeId(sid)}-${rel.replace(/[^\w.-]+/g, '_')}.flag`);
 
@@ -179,6 +194,7 @@ function post(input) {
   if (!isInside(abs, ROOT)) {
     const hit = rulesForFile(abs, loadOrchestration());
     if (hit) {
+      if (!hit.rules.includes('rules/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/html.md')) && containsHtml(abs)) hit.rules.push('rules/html.md');
       const sid = input.session_id;
       for (const rel of hit.rules) {
         if (fs.existsSync(flagFile(sid, rel))) continue;

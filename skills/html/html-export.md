@@ -42,10 +42,6 @@ After every HTML/Bootstrap export, execute:
 
 ## 🇹🇷 4. TÜRKÇE KARAKTER & JSON VERİ BÜTÜNLÜĞÜ (MANDATORY P0)
 When generating HTML5 and Bootstrap 5 templates:
-1. **Document Header:** Always start with `<html lang="tr">` and `<meta charset="UTF-8">` as the first head tag.
-2. **Native UTF-8 Characters:** All text, buttons, modals, and navigation items must feature 100% accurate Turkish letters (`ç, Ç, ğ, Ğ, ı, I, i, İ, ö, Ö, ş, Ş, ü, Ü`). Never downgrade to ASCII and never use HTML entities like `&ccedil;`.
-3. **Form Submissions & AJAX:** Any JS form handler must send `Content-Type: application/json; charset=utf-8` and `Accept: application/json; charset=utf-8`.
-4. **Form Regex Patterns:** Never use English-only `[a-zA-Z]` regex patterns on Turkish name/address fields. Always include `[a-zA-ZçÇğĞıİöÖşŞüÜ\s]`.
-5. **No Mojibake:** Zero tolerance for legacy encoding artifacts (`Ý, Ð, Þ, ý, ð, þ`).
+Document header, native letters, JSON `charset=utf-8` headers, form patterns and mojibake repair: `rules/html.md` "Turkish in HTML" and `core.md` §6 (P0).
 
 Zorunlu kapı: [design/slop-gates.md](design/slop-gates.md)

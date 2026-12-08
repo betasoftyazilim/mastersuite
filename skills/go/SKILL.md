@@ -3,7 +3,6 @@ name: go
 description: "Go (Golang 1.22+) backend ve concurrency mimarisi: goroutine leak koruması, data race denetimi, explicit error handling."
 command: "/go, /golang"
 rules:
-  - "rules/go.md"
   - "rules/polyglot.md"
   - "rules/core.md"
 ---

@@ -60,7 +60,7 @@ Rolü: mimari, API tasarımı, veri modeli, performans, entegrasyon. `php-develo
   - BÜYÜK HARF: `i` -> `İ`, `ı` -> `I`
   - KÜÇÜK HARF: `İ` -> `i`, `I` -> `ı`
   - Standart ASCII/İngilizce dönüştürme fonksiyonları (`strtoupper`, `toLowerCase`) YASAKTIR. PHP'de `mb_convert_case($str, MB_CASE_UPPER, "UTF-8")` kullanılır.
-- **JSON Serileştirme (RFC 8259):** PHP çıktılarında daima `json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)` kullanılır; aksanlar veya diakritikler asla kırpılamaz.
+- **JSON serialization (RFC 8259):** `json_encode` flags and `charset=utf-8` headers: `core.md` §6.
 - **Bozuk Karakter Onarımı (Mojibake Auto-Repair):** Gelen istekte veya veritabanında Windows-1254/ISO-8859-9 bozulması varsa otomatik onarılır:
   `Ý` -> `İ`, `Ð` -> `Ğ`, `Þ` -> `Ş`, `ý` -> `ı`, `ð` -> `ğ`, `þ` -> `ş`.
 
@@ -85,16 +85,8 @@ Rolü: mimari, API tasarımı, veri modeli, performans, entegrasyon. `php-develo
 - Secret'lar config/env'de, kodda değil. Loga secret yazma.
 
 ### Kodlama Standartları ve Düzenleme Öncelik Sırası
-#### Dosya Yazma ve Düzenleme Öncelik Sırası (Hız ve Güvenlik Hiyerarşisi):
-1. **1. Öncelik (En Hızlı & %100 BOM'suz):** Node.js (`fs.readFileSync` / `fs.writeFileSync` 'utf8') -> Çok satırlı, regex, toplu ve büyük dosya düzenlemelerinde ilk tercih.
-2. **2. Öncelik (Otomasyon & Script):** PowerShell 7 Core (`pwsh`) veya Python (`encoding='utf-8'`).
-3. **3. Öncelik (Cerrahi LLM Müdahalesi):** Dahili araçlar (`replace_file_content` / `write_to_file`) -> Yalnızca küçük 1-2 satırlık görsel diff gerektiğinde; işlem biter bitmez otomatik `bom.js --fix` zorunludur.
-4. **KESİNLİKLE YASAK:** Windows PowerShell 5.1 (`Out-File`, `Set-Content`) PHP projelerinde dosya oluşturmak/yazmak için ASLA KULLANILAMAZ.
-
-- **BOM Kesinlikle Yasaktır:** PHP dosyalarında BOM (`\uFEFF`) bulunması header/session patlamalarına yol açtığından yasaktır.
-- **BOM Üreten Araç Yasağı:** Windows PowerShell 5.1 (`Out-File`, `Set-Content`) PHP kodları oluşturmak/düzenlemek için ASLA KULLANILAMAZ.
-- **Güvenli Araçlar:** Dosya işlemleri için PowerShell 7 Core (`pwsh`), Node.js (`fs.writeFileSync`) veya Python kullanılır.
-- **Otomatik Temizleme:** Dahili araçlarla (`write_to_file`/`replace_file_content`) işlem sonrası `bom.js --fix` ile dosya doğrulanır.
+#### File writing and BOM
+Write-tool hierarchy and the BOM ban live in `CLAUDE.md` §6 and `core.md` §1.7: never Windows PowerShell 5.1 (`Out-File`, `Set-Content`) for PHP/templates; a BOM causes "headers already sent" and broken output; run `node tools/bom.js --fix <file>` after edits.
 
 ### Doğrulama
 - `php -l`, `phpstan analyse`, BOM kontrolü (saf UTF-8) ve ilgili testler. Yük altında kritik endpoint'i ölç (basit `ab`/zaman logu).

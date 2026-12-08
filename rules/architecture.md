@@ -9,7 +9,7 @@
 
 ## REQUIRED CHECKS
 
-- Run `node tools/architecture.js <path>` when an architecture config exists; missing config is reported as SKIPPED, never as a false PASS.
+- Run `node tools/architecture.js <path>` when an architecture config exists (missing config: SKIPPED, core §3).
 - For JavaScript/TypeScript use dependency-cruiser rules when the project has them.
 - For .NET use architecture tests (for example ArchUnitNET) for layer and namespace boundaries.
 - Record intentional exceptions with owner, reason, expiry/review date and the exact path or rule affected.

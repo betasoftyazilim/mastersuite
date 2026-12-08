@@ -15,7 +15,7 @@
 | **devops** | `/devops` | `devops-engineer` | `devops.md` | `schema/orchestration.json` | standards.md |
 | **docker-k8s** | `` | - | - | - |  |
 | **git-guardrails** | `/git-guardrails` | - | - | - |  |
-| **go** | `/go, /golang` | - | `go.md`, `polyglot.md`, `core.md` | - |  |
+| **go** | `/go, /golang` | - | `polyglot.md`, `core.md` | - |  |
 | **hallmark** | `` | - | - | - | 100 modules (see folders) |
 | **handoff** | `/handoff` | - | - | - |  |
 | **html** | `/html, /a11y, /bootstrap, /content, /docs, /dom, /schema, /seo, /ui, /profesyonel` | `frontend-developer`, `seo-expert`, `writer` | `html.md`, `seo.md` | `schema/orchestration.json` | 36 modules (see folders) |
