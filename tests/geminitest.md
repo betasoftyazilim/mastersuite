@@ -41,10 +41,11 @@ This report documents the end-to-end verification run executed from **Gemini / A
 ## 3. Reproducing
 
 ```bash
-node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js
+node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js
 node tools/tests/skill-routing-regression.js
 node tools/tests/audits.test.js
 node tools/tests/mcp.test.js
+node tools/bump_version.js --check
 node tools/validate.js orchestration
 node tools/bom.js tools rules agents tests README.md package.json
 ```

@@ -123,6 +123,53 @@ test('Adversarial Path Sandbox: blocks traversal, mixed-slash, and null-byte esc
   }
 });
 
+test('Auto-Update Rollback: reverts to previous commit when post-pull verification fails', () => {
+  const { runUpdate } = require(path.join(ROOT, 'tools', 'auto_update.js'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-autoupdate-rb-'));
+  const remoteDir = path.join(tmp, 'remote.git');
+  const workDir = path.join(tmp, 'work');
+  const cloneDir = path.join(tmp, 'clone');
+  const stateFile = path.join(tmp, 'state.json');
+  const prevEnv = process.env.MASTER_SUITE_AUTO_UPDATE;
+  delete process.env.MASTER_SUITE_AUTO_UPDATE;
+  try {
+    const gitExec = (args, cwd) => {
+      const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+      assert.equal(r.status, 0, `git ${args.join(' ')} failed: ${r.stderr}`);
+      return (r.stdout || '').trim();
+    };
+    gitExec(['init', '--bare', '--initial-branch=main', remoteDir], tmp);
+    gitExec(['clone', remoteDir, workDir], tmp);
+    gitExec(['config', 'user.name', 'Test'], workDir);
+    gitExec(['config', 'user.email', 'test@example.com'], workDir);
+    fs.mkdirSync(path.join(workDir, '.claude-plugin'), { recursive: true });
+    fs.mkdirSync(path.join(workDir, 'tools'), { recursive: true });
+    fs.writeFileSync(path.join(workDir, '.claude-plugin', 'plugin.json'), '{"version":"1.0.0"}\n');
+    fs.writeFileSync(path.join(workDir, 'package.json'), '{"version":"1.0.0"}\n');
+    fs.copyFileSync(BUMP_SCRIPT, path.join(workDir, 'tools', 'bump_version.js'));
+    fs.writeFileSync(path.join(workDir, 'tools', 'validate.js'), 'process.exit(0);\n');
+    gitExec(['add', '-A'], workDir);
+    gitExec(['commit', '-m', 'good'], workDir);
+    gitExec(['push', 'origin', 'main'], workDir);
+    const goodSha = gitExec(['rev-parse', 'HEAD'], workDir).slice(0, 7);
+
+    gitExec(['clone', remoteDir, cloneDir], tmp);
+    // Push broken version mismatch commit to remote
+    fs.writeFileSync(path.join(workDir, '.claude-plugin', 'plugin.json'), '{"version":"2.0.0"}\n');
+    gitExec(['add', '-A'], workDir);
+    gitExec(['commit', '-m', 'broken-mismatch'], workDir);
+    gitExec(['push', 'origin', 'main'], workDir);
+
+    const res = runUpdate(cloneDir, stateFile, true);
+    assert.equal(res.status, 'rolled-back', `Expected rolled-back, got ${JSON.stringify(res)}`);
+    assert.equal(res.commit, goodSha);
+    assert.equal(gitExec(['rev-parse', 'HEAD'], cloneDir).slice(0, 7), goodSha);
+  } finally {
+    if (prevEnv !== undefined) process.env.MASTER_SUITE_AUTO_UPDATE = prevEnv;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('Shell Sandbox: blocks parent traversal and out-of-root paths when MASTER_SUITE_ALLOWED_ROOTS is set', () => {
   const { sandboxReason } = require(path.join(ROOT, 'tools', 'mcp', 'shell_tools.js'));
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-shell-sb-'));
@@ -138,5 +185,52 @@ test('Shell Sandbox: blocks parent traversal and out-of-root paths when MASTER_S
     if (prev === undefined) delete process.env.MASTER_SUITE_ALLOWED_ROOTS;
     else process.env.MASTER_SUITE_ALLOWED_ROOTS = prev;
     fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('Auto-Update Rollback: reverts to previous commit when post-pull verification fails', () => {
+  const { runUpdate } = require(path.join(ROOT, 'tools', 'auto_update.js'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-autoupdate-rb-'));
+  const remoteDir = path.join(tmp, 'remote.git');
+  const workDir = path.join(tmp, 'work');
+  const cloneDir = path.join(tmp, 'clone');
+  const stateFile = path.join(tmp, 'state.json');
+  const prevEnv = process.env.MASTER_SUITE_AUTO_UPDATE;
+  delete process.env.MASTER_SUITE_AUTO_UPDATE;
+  try {
+    const gitExec = (args, cwd) => {
+      const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+      assert.equal(r.status, 0, `git ${args.join(' ')} failed: ${r.stderr}`);
+      return (r.stdout || '').trim();
+    };
+    gitExec(['init', '--bare', '--initial-branch=main', remoteDir], tmp);
+    gitExec(['clone', remoteDir, workDir], tmp);
+    gitExec(['config', 'user.name', 'Test'], workDir);
+    gitExec(['config', 'user.email', 'test@example.com'], workDir);
+    fs.mkdirSync(path.join(workDir, '.claude-plugin'), { recursive: true });
+    fs.mkdirSync(path.join(workDir, 'tools'), { recursive: true });
+    fs.writeFileSync(path.join(workDir, '.claude-plugin', 'plugin.json'), '{"version":"1.0.0"}\n');
+    fs.writeFileSync(path.join(workDir, 'package.json'), '{"version":"1.0.0"}\n');
+    fs.copyFileSync(BUMP_SCRIPT, path.join(workDir, 'tools', 'bump_version.js'));
+    fs.writeFileSync(path.join(workDir, 'tools', 'validate.js'), 'process.exit(0);\n');
+    gitExec(['add', '-A'], workDir);
+    gitExec(['commit', '-m', 'good'], workDir);
+    gitExec(['push', 'origin', 'main'], workDir);
+    const goodSha = gitExec(['rev-parse', 'HEAD'], workDir).slice(0, 7);
+
+    gitExec(['clone', remoteDir, cloneDir], tmp);
+    // Push broken version mismatch commit to remote
+    fs.writeFileSync(path.join(workDir, '.claude-plugin', 'plugin.json'), '{"version":"2.0.0"}\n');
+    gitExec(['add', '-A'], workDir);
+    gitExec(['commit', '-m', 'broken-mismatch'], workDir);
+    gitExec(['push', 'origin', 'main'], workDir);
+
+    const res = runUpdate(cloneDir, stateFile, true);
+    assert.equal(res.status, 'rolled-back', `Expected rolled-back, got ${JSON.stringify(res)}`);
+    assert.equal(res.commit, goodSha);
+    assert.equal(gitExec(['rev-parse', 'HEAD'], cloneDir).slice(0, 7), goodSha);
+  } finally {
+    if (prevEnv !== undefined) process.env.MASTER_SUITE_AUTO_UPDATE = prevEnv;
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

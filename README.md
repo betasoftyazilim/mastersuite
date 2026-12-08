@@ -3,7 +3,7 @@
 [![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**Verified:** 289 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
+**Verified:** 290 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md) & [Claude](tests/claudetest.md)
 
@@ -148,7 +148,7 @@ pip install ruff sqlfluff
 
 ## Verification, Benchmarks & Adversarial Security
 
-All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**289 assertions, 0 failed, 0 skipped**):
+All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**290 assertions, 0 failed, 0 skipped**):
 
 - **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
   - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** (**-80.1%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
@@ -162,7 +162,7 @@ All claims are continuously verified on **Ubuntu & Windows** via [`.github/workf
   - [`tests/claudetest.md`](./tests/claudetest.md) — Transparent Claude Code A/B benchmarks (`t1–t10`, including raw JSON data and unvarnished fixed-overhead findings)
 
 ```bash
-node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js
+node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js
 node tools/tests/skill-routing-regression.js
 node tools/tests/audits.test.js
 node tools/tests/mcp.test.js
