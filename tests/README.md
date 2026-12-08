@@ -15,8 +15,9 @@ This directory documents the automated verification suite and latest measured te
 | **Total Assertions** | — | **290** | **0** | **0** | **100% pass rate, 0 skipped** |
 
 > **Benchmark & Platform Reports:**
-> - **Gemini / Antigravity Full Run (`283 PASS, 0 SKIP`):** [`tests/geminitest.md`](./geminitest.md)
+> - **Gemini / Antigravity Full Run (`290 PASS, 0 SKIP`):** [`tests/geminitest.md`](./geminitest.md)
 > - **Claude Code Pilot A/B & Idle Overhead:** [`tests/claudetest.md`](./claudetest.md)
+> - **AI Code Review Progression (`96–98 / 100`):** [`tests/evaluations.md`](./evaluations.md)
 
 ---
 
