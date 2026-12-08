@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.58 — 2026-12-08
+- Updated agents/project-manager/skill-manager.md, rules/core.md, tools/validate.js
+
 ## 3.2.57 — 2026-12-08
 - Updated tools/mcp/dev_tools.js, tools/mcp/integrations_tools.js
 

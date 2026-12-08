@@ -157,6 +157,23 @@ function validateOrchestration() {
     if (!brokenMcpRefs) r.pass('orch.mcp.sync', `${mcpMdFiles.length} mcp/ docs aligned with ${exportedTools.size} MCP module tools`);
   }
 
+  // 9) Plugin folder-tree lock: skills/, rules/, agents/ must keep the 6-domain symmetric layout
+  const ALLOWED_DOMAINS = new Set(['code', 'content', 'design', 'devops', 'project-manager', 'qa']);
+  const ALLOWED_RULE_ROOT_FILES = new Set(['core.md', 'AGENTS.md', 'README.md']);
+  let treeBad = 0;
+  for (const e of fs.readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true })) {
+    if (e.isDirectory() && !ALLOWED_DOMAINS.has(e.name)) { r.fail('orch.tree.skills', `Unexpected root folder skills/${e.name}/ — place under one of: ${[...ALLOWED_DOMAINS].join(', ')}`); treeBad++; }
+  }
+  for (const e of fs.readdirSync(path.join(ROOT, 'rules'), { withFileTypes: true })) {
+    if (e.isDirectory() && !ALLOWED_DOMAINS.has(e.name)) { r.fail('orch.tree.rules', `Unexpected root folder rules/${e.name}/`); treeBad++; }
+    if (e.isFile() && e.name.endsWith('.md') && !ALLOWED_RULE_ROOT_FILES.has(e.name)) { r.fail('orch.tree.rules', `Loose root rule rules/${e.name} — place inside rules/<domain>/`); treeBad++; }
+  }
+  for (const e of fs.readdirSync(path.join(ROOT, 'agents'), { withFileTypes: true })) {
+    if (e.isDirectory() && !ALLOWED_DOMAINS.has(e.name)) { r.fail('orch.tree.agents', `Unexpected root folder agents/${e.name}/`); treeBad++; }
+    if (e.isFile() && e.name.endsWith('.md')) { r.fail('orch.tree.agents', `Loose root agent agents/${e.name} — place inside agents/<domain>/`); treeBad++; }
+  }
+  if (!treeBad) r.pass('orch.tree.lock', 'skills/, rules/, and agents/ obey the 6-domain symmetric folder tree');
+
   if (!r.rows().some((x) => x.id.startsWith('orch.') && x.status === 'FAIL')) r.pass('orch.all', 'orchestration is complete and internally consistent');
   return r;
 }

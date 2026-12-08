@@ -67,6 +67,12 @@ Missing verifier/parser/sanitizer: build it in `tools/` (Node built-ins or Pytho
 `docs/proje_profili.json` (stack, commands) is scanned once (`project_profile`). For work the card marks `Plan: PM`: `docs/plan.md` from a plan template (`plan_task`), one `log_devir` row per finished step (time, action, files, status, next). New user directives go to `docs/kullanici_talimatlari.md`. Small fixes skip all of this. Context handoff instead of compaction: at a task boundary, when context passes ~60% (or the owner says save / new tab), overwrite the project state note in place (max ~1,500 tokens) and continue in a new session that reads only that note; never mid-task. Content list, steps and per-client adapters (Claude, Gemini, Codex, Cursor, Windsurf): rules/project-manager/context-handoff.md.
 
 ## Skill routing and evidence
+- **Plugin folder-tree lock:** When adding any new skill, rule, agent, MCP integration, or test to `master-suite`, ALWAYS preserve the 6-domain symmetric tree (never create loose root folders or flat root files):
+  - Skills → `skills/{code,content,design,devops,project-manager,qa}/<subfolder>/`
+  - Rules → `rules/{code,design,devops,project-manager,qa}/<name>.md` (only `core.md`, `AGENTS.md`, `README.md` live at `rules/` root)
+  - Agents → `agents/{code,content,design,devops,project-manager,qa}/<name>.md`
+  - MCP docs & tools → `mcp/<name>/<name>.md` + `tools/mcp/*.js`
+  - Tests & evals → `tools/tests/` (`llm-evals/`, `e2e/`, `*.test.js`)
 - Keep one canonical workflow per capability. Short commands are compatibility aliases with `metadata.canonical_skill` and a relative link; do not copy the workflow into aliases. Read the canonical entrypoint once.
 - Web creation/redesign starts at `html`; `ui-ux` handles explicit reviews and native UI. Python uses `python`, TypeScript uses `typescript`, planning uses `project-manager`. Load additional modules only for a distinct task need.
 - A quality claim names the checked target, the executed command or observed interaction, the actual result and the coverage limits. Skill labels and specification engine counts prove no quality, completeness, accessibility compliance or search ranking. Do not assign a global quality score without a defined rubric and measured evidence.
