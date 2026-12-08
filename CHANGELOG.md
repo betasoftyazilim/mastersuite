@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.55 — 2026-12-08
+- Updated README.md
+
 ## 3.2.54 — 2026-12-08
 - Updated tools/tests/hygiene.test.js
 

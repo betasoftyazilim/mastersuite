@@ -2,6 +2,10 @@
 
 [![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/network/members)
+[![GitHub last commit](https://img.shields.io/github/last-commit/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/commits/main)
+[![GitHub release](https://img.shields.io/github/v/release/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/releases)
 
 **Verified:** 290 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
@@ -46,14 +50,14 @@ node tools/tests/benchmark-overhead.test.js
   - Instant `PostToolUse` hook (`hook.js`) for BOM removal, syntax checking, secret leak detection, and prompt-injection scanning.
 - **Developer Power Tools, Ecosystem MCP & Self-Improving Memory:**
   - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`), `rea_run` (`morluto/rea` reverse engineering CLI).
-  - Built-in ecosystem MCP tools (`tools/mcp/integrations_tools.js`): `db_query` (read-only SQLite/MySQL/PostgreSQL/Supabase/MongoDB), `web_search` (Brave Search/Tavily/DuckDuckGo), `github_ops` (GitHub REST v3), `workspace_ops` (Slack & Notion), `cloud_ops` (Cloudflare v4 & AWS CLI), `openrouter_route` (OpenRouter multi-LLM).
+  - Built-in ecosystem MCP tools ([`tools/mcp/integrations_tools.js`](./tools/mcp/integrations_tools.js)): `db_query` (read-only SQLite/MySQL/PostgreSQL/Supabase/MongoDB), `web_search` (Brave Search/Tavily/DuckDuckGo), `github_ops` (GitHub REST v3), `workspace_ops` (Slack & Notion), `cloud_ops` (Cloudflare v4 & AWS CLI), `openrouter_route` (OpenRouter multi-LLM).
   - Hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) + **Project lessons** (`.master-suite/lessons.json`) with **project-first recall priority**, plus continuous QA feedback (`skills/qa/bug-reports/feedback-queue.md` → `skill-manager`).
 
 ---
 
 ## Symmetric 6-Domain Architecture (`skills/`, `rules/`, `agents/`) + `mcp/`
 
-All capabilities are organized into 6 symmetric domain hubs loaded progressively via `route_task` and `skills/skills_manifest.md` (full auto-generated rules, agents & least-privilege MCP matrix: [`CATALOG.md`](./CATALOG.md)):
+All capabilities are organized into 6 symmetric domain hubs loaded progressively via `route_task` ([`schema/orchestration.json`](./schema/orchestration.json)) and [`skills/skills_manifest.md`](./skills/skills_manifest.md) (full auto-generated rules, agents & least-privilege MCP matrix: [`CATALOG.md`](./CATALOG.md)):
 
 - **`code/`** — Languages (`php`, `python`, `typescript`, `net`, `rust`, `go`, `polyglot`), `html/` (Semantic HTML5, Bootstrap 5.3, `seo/` 5 folders, `premium-web-art-director`), `mobile/`, `frontend/` (React/Next/Vue/Angular), `frameworks/` (Laravel/Django/Rails), `backend/`, `api/` (REST/GraphQL), `debugging/`, `security/`, `testing/`, `quality/` (Clean Code & SOLID).
 - **`content/`** — `copywriting/`, `technical-docs/`, `anti-ai-slop/`.
@@ -189,3 +193,17 @@ node tools/bump_version.js --check
 node tools/validate.js orchestration
 node tools/bom.js tools rules agents README.md package.json
 ```
+
+---
+
+## Recent Releases
+
+Full history: [`CHANGELOG.md`](./CHANGELOG.md).
+
+- **2026-12 — Architecture & Ecosystem Maturity:** Symmetric 6-domain `skills/` + `rules/` + `agents/` layout, standalone `mcp/` hub (12 folders), 7 new MCP tools (`rea_run`, `db_query`, `web_search`, `github_ops`, `workspace_ops`, `cloud_ops`, `openrouter_route` → **70 MCP tools**, **-82.4%** LITE mode), 21 new framework/DevOps/QA/SOLID rules, 36 specialized agents (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), `tools/tests/llm-evals/` + `tools/tests/e2e/`, auto-generated [`CATALOG.md`](./CATALOG.md), MCP doc-tool cross-validation (`orch.mcp.sync`), rate-limit/retry/audit/prompt-injection guards, and real transcript-based [`tools/token_telemetry.js`](./tools/token_telemetry.js).
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see [`LICENSE`](./LICENSE) for full terms. Commercial, enterprise, and personal use are permitted with attribution.
