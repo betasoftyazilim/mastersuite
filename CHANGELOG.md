@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.57 — 2026-12-08
+- Updated tools/mcp/dev_tools.js, tools/mcp/integrations_tools.js
+
 ## 3.2.56 — 2026-12-08
 - Updated README.md, tests/chatgpttest.md, tests/evaluations.md
 

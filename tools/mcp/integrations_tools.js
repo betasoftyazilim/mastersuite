@@ -162,7 +162,7 @@ const tools = [
         if (!isFile) return fail(`SQLite dosyası bulunamadı: ${target}`);
         try {
           const py = 'import sqlite3,json,sys; c=sqlite3.connect(sys.argv[1]); c.row_factory=sqlite3.Row; cur=c.execute(sys.argv[2]); rows=[dict(r) for r in cur.fetchmany(int(sys.argv[3]))]; print(json.dumps(rows, ensure_ascii=False, default=str))';
-          const out = execFileSync('python', ['-c', py, target, a.query, String(limit)], { encoding: 'utf8', timeout: 12000, windowsHide: true }).trim();
+          const out = execFileSync('python', ['-c', py, target, a.query, String(limit)], { encoding: 'utf8', timeout: 12000, windowsHide: true, env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' } }).trim();
           return text(truncate(out || '[]'));
         } catch (err) {
           return fail(`SQLite sorgusu başarısız: ${(err.stderr || err.message || '').toString().trim()}`);

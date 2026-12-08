@@ -300,7 +300,7 @@ const tools = [
       if (isFile) {
         try {
           const py = `import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); cur=c.cursor(); t=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] else ''; print('\\n'.join(r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")) if not t else '\\n'.join(f"{r[1]} {r[2]}" for r in cur.execute(f"PRAGMA table_info(\\"{t.replace('\\"','')}\\")")))`;
-          const out = execFileSync('python', ['-c', py, target, a.table || ''], { encoding: 'utf8', timeout: 8000, windowsHide: true }).trim();
+          const out = execFileSync('python', ['-c', py, target, a.table || ''], { encoding: 'utf8', timeout: 8000, windowsHide: true, env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' } }).trim();
           return text(truncate(out || '(tablo yok)'));
         } catch (err) {
           return fail(`SQLite şeması okunamadı: ${(err.stderr || err.message || '').toString().trim()}`);
