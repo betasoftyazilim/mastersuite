@@ -44,6 +44,18 @@ node tools/tests/benchmark-overhead.test.js
 
 ---
 
+## Modular Skills (59) & Specialized Agents (23)
+
+Skills are loaded progressively via `route_task` and `skills/skills_manifest.md` so unused domains never bloat your context window:
+
+- **Engineering & Reliability Workflows:** `tdd`, `systematic-debugging`, `verification-before-completion`, `handoff`, `self-improvement`, `git-guardrails`, `project-manager`, `release`, `architecture`, `qa`, `ai-reliability`, `observability`, `performance`, `hunt`, `verify`, `test`, `safe`, `auto`, `suite`, `profesyonel`
+- **Languages, Backends & Infrastructure:** `php`, `python` (`py`), `typescript` (`ts`), `net`, `go`, `rust`, `mobile`, `react-nextjs`, `backend`, `api`, `db`, `docker-k8s`, `devops`, `polyglot`
+- **Frontend, UI/UX, Accessibility & SEO:** `html`, `ui`, `ui-ux`, `bootstrap`, `design`, `a11y`, `dom`, `seo`, `seotools`, `schema`, `content`, `docs`
+- **Security & MCP Power Integrations:** `security-audit` (`sec`), `agent-browser`, `playwright-mcp`, `ast-grep`, `repomix`, `context7`, `mcp`, `hallmark`, `code`
+- **23 Specialized Agents (`agents/`):** `developer`, `backend-developer`, `frontend-developer`, `dotnet-architect`, `mobile-engineer`, `devops-engineer`, `architecture-reviewer`, `polyglot-code-reviewer`, `security-expert`, `seo-expert`, `ui-ux-reviewer`, `qa-engineer`, `performance-engineer`, `observability-engineer`, `reliability-reviewer`, `release-engineer`, `project-manager`, `writer`, `zero-error-verifier`, and `rust-{engineer,researcher,reviewer,build-resolver}`.
+
+---
+
 ## Directory Structure
 
 ```text
