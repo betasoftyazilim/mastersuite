@@ -10,7 +10,7 @@ This log summarizes third-party AI repository reviews conducted on public GitHub
 
 | Reviewer | Initial Score | Final Score | Key Drivers Noted |
 | --- | :---: | :---: | --- |
-| **DeepSeek** | 45–50 / 100 | **96 / 100** | Multi-OS CI (`ubuntu-latest` & `windows-latest`), 290 assertions (`0 FAIL, 0 SKIP`), top-of-README proof links (`geminitest.md`, `claudetest.md`), `1-Minute Quick Start`, and `-80.4%` schema overhead benchmark |
+| **DeepSeek** | 45–50 / 100 | **97 / 100** | Multi-OS CI (`ubuntu-latest` & `windows-latest`), 290 assertions (`0 FAIL, 0 SKIP`), top-of-README proof links (`geminitest.md`, `claudetest.md`, `evaluations.md`), `1-Minute Quick Start`, and `-80.4%` schema overhead benchmark |
 | **ChatGPT** | 84 / 100 | **98 / 100** | Hybrid project/global memory, single-source `bump_version.js --check` version sync + Release workflow, `security-adversarial.test.js`, `shell_run` `resolvePath` default `cwd` enforcement, descriptive `CHANGELOG.md` generation, and metric unification (`24,700` chars / `-80.4%`, `26 + 7` suite counts) |
 
 ---

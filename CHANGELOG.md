@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.45 — 2026-12-08
+- Updated README.md, tests/evaluations.md
+
 ## 3.2.44 — 2026-12-08
 - Updated README.md
 
