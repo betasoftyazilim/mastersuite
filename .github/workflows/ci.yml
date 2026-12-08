@@ -17,12 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Validate Orchestration Schema
-        run: node tools/validate.js orchestration
+      - name: Verify Version Sync & Orchestration Schema
+        run: |
+          node tools/bump_version.js --check
+          node tools/validate.js orchestration
       - name: Check UTF-8 BOM & Encoding
         run: node tools/bom.js tools rules agents README.md package.json
       - name: Run Unit & Hygiene Tests
-        run: node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js
+        run: node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js
       - name: Run Audits Tests
         run: node tools/tests/audits.test.js
       - name: Run MCP Server & Hook Tests
