@@ -117,17 +117,28 @@ pip install ruff sqlfluff
 
 ---
 
-## Verification & Test Report
+## Verification, Benchmarks & Adversarial Security
 
-See the full, reproducible test report in [`tests/README.md`](./tests/README.md) (**271 PASS, 0 FAIL, 1 SKIP** across MCP protocol/security, static audits, routing, and hygiene):
+All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**283+ assertions, 0 failed, 0 skipped** in local full runs):
+
+- **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
+  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** (**-80.1%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
+  - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection (**301 chars**) are verified in isolated sessions.
+- **Adversarial & Sandbox Tests (`tools/tests/benchmark-overhead.test.js` & `tools/tests/mcp.test.js` — Scenario C):**
+  - **Shell Guard:** Blocks **42/42** destructive commands plus **10/10** chained/encoded obfuscation bypasses (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`).
+  - **Path & Sandbox Isolation:** Blocks `..` traversal, mixed-slash escapes, null-byte (`\0`) injections, **6/6** NTFS `junction` escapes across `fs_*`/`shell_run`/`project_status`, and cloud metadata SSRF (`169.254.169.254`, IPv6 link-local).
+- **Transparent A/B & Platform Reports:**
+  - [`tests/README.md`](./tests/README.md) — Full test matrix & reproduction commands
+  - [`tests/geminitest.md`](./tests/geminitest.md) — Gemini / Antigravity full verification (**283 PASS, 0 FAIL, 0 SKIP**)
+  - [`tests/claudetest.md`](./tests/claudetest.md) — Transparent Claude Code A/B benchmarks (`t1–t10`, including raw JSON data and unvarnished fixed-overhead findings)
 
 ```bash
-node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js
+node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js
 node tools/tests/skill-routing-regression.js
 node tools/tests/audits.test.js
 node tools/tests/mcp.test.js
+node tools/healthcheck.js
+node tools/reliability.js
+node tools/skill-quality.js
 node tools/validate.js orchestration
-node tools/verify.js tools/mcp_server.js
-node tools/lint.js --list
-node skills/skills_manifest_builder.js --write
 ```

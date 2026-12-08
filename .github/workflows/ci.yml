@@ -29,5 +29,10 @@ jobs:
         run: node tools/tests/mcp.test.js
       - name: Run Skill Routing Regression
         run: node tools/tests/skill-routing-regression.js
+      - name: Run Plugin Health, Reliability & Skill Quality
+        run: |
+          node tools/healthcheck.js
+          node tools/reliability.js
+          node tools/skill-quality.js
       - name: Verify MCP Server Boot & Tool Count
         run: node -e "const {spawnSync}=require('child_process'); const r=spawnSync(process.execPath,['tools/mcp_server.js'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'}); const t=JSON.parse(r.stdout.trim()).result.tools; if(t.length<50) process.exit(1); console.log('MCP_TOOLS_OK:', t.length);"
