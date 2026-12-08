@@ -9,7 +9,7 @@
 
 **Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 63 tools (24,700 chars) → 10 tools (4,842 chars) = **-80.4% schema overhead**
 
-**Latest Release:** [`v3.2.42`](./CHANGELOG.md) — `MASTER_SUITE_LITE=1` (`-80.4%`), hybrid project/global memory, `shell_run` path guard & `auto_update` rollback, and **290** CI-verified assertions.
+**Latest Release:** [`CHANGELOG.md`](./CHANGELOG.md) (automated releases via [`release.yml`](./.github/workflows/release.yml)) — `MASTER_SUITE_LITE=1` (`-80.4%`), hybrid project/global memory, `shell_run` path guard & `auto_update` rollback, and **290** CI-verified assertions.
 
 Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **63 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
 
