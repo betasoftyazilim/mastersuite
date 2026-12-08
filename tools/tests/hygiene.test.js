@@ -12,7 +12,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'backups']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'backups', '.agentskills-venv']);
 const CTRL = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
 const REPLACEMENT = String.fromCharCode(0xfffd);
 const PLACEHOLDERS = new Set(['X.js', 'x.js', 'name.js', 'tool.js']);
