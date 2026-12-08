@@ -133,7 +133,31 @@ function validateOrchestration() {
   const walkRules = (rel) => fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walkRules(rel + '/' + e.name) : [rel + '/' + e.name]);
   for (const f of walkRules('rules')) if (f.endsWith('.md') && !known.has(f)) r.warn('orch.rules.unreferenced', `${f} is not referenced by any domain`);
 
-  if (!r.rows().some((x) => x.status === 'FAIL')) r.pass('orch.all', 'orchestration is complete and internally consistent');
+  // 8) mcp/ docs <-> tools/mcp/*.js cross-check
+  const mcpDir = path.join(ROOT, 'mcp');
+  const mcpToolsDir = path.join(ROOT, 'tools', 'mcp');
+  if (fs.existsSync(mcpDir) && fs.existsSync(mcpToolsDir)) {
+    const exportedTools = new Set();
+    for (const f of fs.readdirSync(mcpToolsDir).filter((x) => x.endsWith('.js'))) {
+      const src = fs.readFileSync(path.join(mcpToolsDir, f), 'utf8');
+      for (const m of src.matchAll(/\bname:\s*['"]([a-z0-9_]+)['"]/g)) exportedTools.add(m[1]);
+    }
+    const mcpMdFiles = listMd(mcpDir);
+    let brokenMcpRefs = 0;
+    for (const f of mcpMdFiles) {
+      const txt = fs.readFileSync(f, 'utf8');
+      for (const m of txt.matchAll(/`([a-z][a-z0-9]+_[a-z0-9_]+)`/g)) {
+        const name = m[1];
+        if (/^(?:db|web|github|workspace|cloud|openrouter|rea|ast_grep|repomix|context7|skills|agent_browser)_/.test(name) && !name.endsWith('_') && !exportedTools.has(name)) {
+          r.fail('orch.mcp.tool', `${path.relative(ROOT, f).replace(/\\/g, '/')}: documents unknown MCP tool "${name}"`);
+          brokenMcpRefs++;
+        }
+      }
+    }
+    if (!brokenMcpRefs) r.pass('orch.mcp.sync', `${mcpMdFiles.length} mcp/ docs aligned with ${exportedTools.size} MCP module tools`);
+  }
+
+  if (!r.rows().some((x) => x.id.startsWith('orch.') && x.status === 'FAIL')) r.pass('orch.all', 'orchestration is complete and internally consistent');
   return r;
 }
 

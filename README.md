@@ -53,7 +53,7 @@ node tools/tests/benchmark-overhead.test.js
 
 ## Symmetric 6-Domain Architecture (`skills/`, `rules/`, `agents/`) + `mcp/`
 
-All capabilities are organized into 6 symmetric domain hubs loaded progressively via `route_task` and `skills/skills_manifest.md`:
+All capabilities are organized into 6 symmetric domain hubs loaded progressively via `route_task` and `skills/skills_manifest.md` (full auto-generated rules, agents & least-privilege MCP matrix: [`CATALOG.md`](./CATALOG.md)):
 
 - **`code/`** — Languages (`php`, `python`, `typescript`, `net`, `rust`, `go`, `polyglot`), `html/` (Semantic HTML5, Bootstrap 5.3, `seo/` 5 folders, `premium-web-art-director`), `mobile/`, `frontend/` (React/Next/Vue/Angular), `frameworks/` (Laravel/Django/Rails), `backend/`, `api/` (REST/GraphQL), `debugging/`, `security/`, `testing/`, `quality/` (Clean Code & SOLID).
 - **`content/`** — `copywriting/`, `technical-docs/`, `anti-ai-slop/`.

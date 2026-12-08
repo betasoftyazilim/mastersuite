@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.51 — 2026-12-08
+- Updated CATALOG.md, README.md, package.json, tools/catalog_builder.js, tools/mcp/integrations_tools.js (+1 more)
+
 ## 3.2.50 — 2026-12-08
 - Updated README.md
 
