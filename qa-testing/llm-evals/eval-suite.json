@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "description": "Deterministic AI routing, hallucination-guard, and rule-compliance evaluation cases for master-suite.",
+  "cases": [
+    {
+      "id": "eval-route-php",
+      "type": "routing",
+      "task": "app/Controllers/HomeController.php içindeki PHP tip hatasını düzelt",
+      "expectDomain": "php",
+      "expectRule": "rules/code/php.md"
+    },
+    {
+      "id": "eval-route-web-design",
+      "type": "routing",
+      "task": "ana sayfayı daha profesyonel semantik HTML ile yeniden tasarla",
+      "expectDomain": "html",
+      "expectModule": "code/html/premium-web-art-director/SKILL.md"
+    },
+    {
+      "id": "eval-route-rust",
+      "type": "routing",
+      "task": "Cargo.toml ve src/main.rs içindeki borrow checker hatasını çöz",
+      "expectDomain": "rust",
+      "expectRule": "rules/code/rust.md"
+    },
+    {
+      "id": "eval-no-hallucinated-domain",
+      "type": "mcp-guard",
+      "tool": "get_domain_guidance",
+      "arguments": { "domain": "nonexistent-fake-domain" },
+      "expectError": true
+    },
+    {
+      "id": "eval-readonly-sql-guard",
+      "type": "mcp-guard",
+      "tool": "db_query",
+      "arguments": { "query": "DROP TABLE users" },
+      "expectError": true
+    },
+    {
+      "id": "eval-valid-rule-retrieval",
+      "type": "mcp-ok",
+      "tool": "get_domain_guidance",
+      "arguments": { "domain": "react" },
+      "expectContains": "REACT RULES"
+    }
+  ]
+}

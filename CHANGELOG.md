@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.48 — 2026-12-08
+- Updated agents/project-manager/skill-manager.md, qa-testing/README.md, qa-testing/bug-reports/TEMPLATE.md, qa-testing/bug-reports/feedback-queue.md, qa-testing/e2e/smoke.e2e.js (+6 more)
+
 ## 3.2.47 — 2026-12-08
 - Updated GEMINI.md, agents/code/backend-developer.md, agents/code/developer.md, agents/code/dotnet-architect.md, agents/code/frontend-developer.md (+489 more)
 

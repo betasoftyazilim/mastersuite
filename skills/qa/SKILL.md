@@ -33,6 +33,7 @@ schema: "schema/orchestration.json"
 | Çalışıyor ama karmaşık | Davranışı değiştirmeden sadeleştir | [code-simplification](discipline/code-simplification.md) |
 | MCP sunucusu / yeni skill yazmak | Rehbere uy | [mcp-builder](meta/mcp-builder.md), [skill-creator](meta/skill-creator.md) |
 | AI güvenilirlik & kanıt kapısı | Belirsizlik etiketi ve doğrulama disiplini | [ai-reliability](ai-reliability/ai-reliability.md), [verification-before-completion](verification-before-completion/verification-before-completion.md) |
+| AI Eval, E2E & Sürekli İyileştirme | Halüsinasyon/doğruluk testi + Skill Yöneticisine geri bildirim | `qa-testing/llm-evals/run_evals.js` · `qa-testing/e2e/smoke.e2e.js` · `qa-testing/bug-reports/feedback-queue.md` → `skill-manager` |
 
 ## Temel kurallar (Iron Law)
 - **Kanıtsız tamamlandı yok:** test/derleme/çalıştırma çıktısı sunulmadan görev bitmiş sayılmaz; çıktı özetlenmez, aynen aktarılır.

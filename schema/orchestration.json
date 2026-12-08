@@ -751,6 +751,28 @@
       ]
     },
     {
+      "id": "skill-manager",
+      "path": "agents/project-manager/skill-manager.md",
+      "domains": [
+        "project-manager",
+        "qa"
+      ],
+      "tier": "standard",
+      "role": "Skill Manager: consumes qa-testing/bug-reports/feedback-queue.md to continuously evolve skills/, rules/, and tools/ with regression evals.",
+      "when": [
+        "QA reports a hallucination, routing miss, bug report or prompt/rule improvement note"
+      ],
+      "runs": [
+        "node qa-testing/llm-evals/run_evals.js",
+        "node qa-testing/e2e/smoke.e2e.js",
+        "node tools/validate.js orchestration"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md",
+        "skills/qa/SKILL.md"
+      ]
+    },
+    {
       "id": "rust-engineer",
       "path": "agents/code/rust-engineer.md",
       "domains": [

@@ -7,6 +7,7 @@ agents:
   - "agents/project-manager/technical-project-manager.md"
   - "agents/project-manager/software-project-manager.md"
   - "agents/project-manager/web-project-manager.md"
+  - "agents/project-manager/skill-manager.md"
 rules:
   - "rules/project-manager/system.md"
 schema: "schema/orchestration.json"
