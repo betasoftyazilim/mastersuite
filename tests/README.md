@@ -1,6 +1,6 @@
 # Master Suite — Automated Test & Verification Report
 
-This directory documents the automated verification suite and latest measured test results for **Master Suite** (`v3.2.35+`), covering MCP server protocol compliance, security/shell/sandbox guards, BOM/encoding enforcement, static code/UI/UX/SEO audits, skill routing, and repository hygiene.
+This directory documents the automated verification suite and latest measured test results for **Master Suite** (`v3.2.41+`), covering MCP server protocol compliance, security/shell/sandbox guards, BOM/encoding enforcement, static code/UI/UX/SEO audits, skill routing, and repository hygiene.
 
 ## Summary (Latest Verified Run)
 
@@ -8,7 +8,7 @@ This directory documents the automated verification suite and latest measured te
 | --- | --- | ---: | ---: | ---: | --- |
 | **MCP Server & Hooks** | `node tools/tests/mcp.test.js` | **147** | 0 | 0 | Includes all `6` NTFS `junction` escape tests (`0` skipped) |
 | **Audits & External Linters** | `node tools/tests/audits.test.js` | **104** | 0 | 0 | C#/XAML, Android/iOS, SQL, PHP, `lint.js` shims |
-| **Unit, Overhead & Security Suite** | `node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js` | **26** | 0 | 0 | Hygiene (**1,139+ files**), Design (`10/10`), Routing (`1/1`), UI/UX (`1/1`), Overhead (`6/6`), Adversarial Security & Rollback (`7/7`) |
+| **Unit, Overhead & Security Suite** | `node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js` | **26** | 0 | 0 | Hygiene (**1,145+ files**), Design (`10/10`), Routing (`1/1`), UI/UX (`1/1`), Overhead (`6/6`), Adversarial Security & Rollback (`7/7`) |
 | **Skill Routing Regression** | `node tools/tests/skill-routing-regression.js` | **7** | 0 | 0 | Language aliases, platform isolation, scope preservation |
 | **Orchestration Schema** | `node tools/validate.js orchestration` | **5** | 0 | 0 | `WARN=21` (unreferenced hub/rule notices) |
 | **UTF-8 / BOM Check** | `node tools/bom.js tools rules agents README.md package.json` | **1** | 0 | 0 | `0` warnings |

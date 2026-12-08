@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const MANIFEST = path.join(ROOT, '.claude-plugin', 'plugin.json');
@@ -48,8 +49,13 @@ function main() {
 
   if (fs.existsSync(CHANGELOG)) {
     const today = new Date().toISOString().slice(0, 10);
+    let summary = 'Release update';
+    try {
+      const staged = execFileSync('git', ['diff', '--cached', '--name-only'], { cwd: ROOT, encoding: 'utf8', timeout: 5000 }).trim().split(/\r?\n/).filter(Boolean);
+      if (staged.length) summary = `Updated ${staged.slice(0, 5).join(', ')}${staged.length > 5 ? ` (+${staged.length - 5} more)` : ''}`;
+    } catch { /* ignore */ }
     let cl = fs.readFileSync(CHANGELOG, 'utf8').replace(/^\uFEFF/, '');
-    const entry = `## ${nextVer} — ${today}\n- Automated release update\n\n`;
+    const entry = `## ${nextVer} — ${today}\n- ${summary}\n\n`;
     if (cl.startsWith('# Changelog')) {
       const nl = cl.indexOf('\n');
       cl = cl.slice(0, nl + 1) + '\n' + entry + cl.slice(nl + 1).replace(/^\s+/, '');

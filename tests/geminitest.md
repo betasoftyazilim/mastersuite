@@ -1,6 +1,6 @@
 # Master Suite — Gemini / Antigravity Verification & Overhead Test Report (`geminitest.md`)
 
-This report documents the end-to-end verification run executed from **Gemini / Antigravity** on Windows (`Node.js v26.7.0`, plugin `v3.2.38+`) with full filesystem/junction privileges enabled (**290 PASS, 0 FAIL, 0 SKIP**).
+This report documents the end-to-end verification run executed from **Gemini / Antigravity** on Windows (`Node.js v26.7.0`, plugin `v3.2.41+`) with full filesystem/junction privileges enabled (**290 PASS, 0 FAIL, 0 SKIP**).
 
 ---
 
@@ -13,7 +13,7 @@ This report documents the end-to-end verification run executed from **Gemini / A
 | **Overhead, Claims & Adversarial Suite** | `node --test tools/tests/benchmark-overhead.test.js` | **6** | 0 | 0 | `MASTER_SUITE_LITE=1` (`-80.4%`), `tool_search`/`tool_exec`, `record_lesson`/`recall_lessons`, `session-start`, adversarial escapes |
 | **Security, Rollback & Hybrid Memory** | `node --test tools/tests/security-adversarial.test.js` | **7** | 0 | 0 | Version sync, hybrid project/global memory, shell/SSRF/path evasions, `MASTER_SUITE_ALLOWED_ROOTS` shell sandbox, `auto_update` rollback |
 | **Design Dataset & Guidance** | `node --test tools/tests/design.test.js` | **10** | 0 | 0 | CSV parsing, licensed datasets, Turkish search relevance, surface briefs, MCP parity |
-| **Plugin Hygiene** | `node --test tools/tests/hygiene.test.js` | **1** | 0 | 0 | **1,139+ files** scanned; manifests, internal references, stray file checks |
+| **Plugin Hygiene** | `node --test tools/tests/hygiene.test.js` | **1** | 0 | 0 | **1,145+ files** scanned; manifests, internal references, stray file checks |
 | **Premium Routing** | `node --test tools/tests/premium-routing.test.js` | **1** | 0 | 0 | Explicit, automatic web, and unrelated request routing isolation |
 | **UI/UX Static Gate** | `node --test tools/tests/uiux.test.js` | **1** | 0 | 0 | Semantic HTML5 & zero inline CSS/JS fixture gate |
 | **Skill Routing Regression** | `node tools/tests/skill-routing-regression.js` | **7** | 0 | 0 | Language aliases, platform isolation, scope preservation |

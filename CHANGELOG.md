@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.41 — 2026-12-08
+- Updated tests/README.md, tests/geminitest.md, tools/bump_version.js
+
 ## 3.2.40 — 2026-12-08
 - Automated release update
 
