@@ -68,6 +68,19 @@ function main() {
 
     git(['pull', '--ff-only', 'origin', 'main', '--quiet']);
     const updated = git(['rev-parse', 'HEAD']).slice(0, 7);
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, 'tools', 'bump_version.js'), '--check'], { cwd: ROOT, timeout: 10000, windowsHide: true });
+      execFileSync(process.execPath, [path.join(ROOT, 'tools', 'validate.js'), 'orchestration'], { cwd: ROOT, timeout: 15000, windowsHide: true });
+    } catch (verifyErr) {
+      git(['reset', '--hard', local]);
+      st.status = 'rolled-back';
+      st.failedCommit = updated;
+      st.commit = local.slice(0, 7);
+      st.error = String(verifyErr.message || '').split(/\r?\n/)[0].slice(0, 120);
+      writeState(st);
+      if (force) console.log(`ROLLED_BACK: ${updated} -> ${st.commit}`);
+      return;
+    }
     const builder = path.join(ROOT, 'skills', 'skills_manifest_builder.js');
     if (fs.existsSync(builder)) {
       try { execFileSync(process.execPath, [builder, '--write'], { cwd: ROOT, timeout: 10000, windowsHide: true }); } catch { /* ignore */ }

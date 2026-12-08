@@ -122,3 +122,21 @@ test('Adversarial Path Sandbox: blocks traversal, mixed-slash, and null-byte esc
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('Shell Sandbox: blocks parent traversal and out-of-root paths when MASTER_SUITE_ALLOWED_ROOTS is set', () => {
+  const { sandboxReason } = require(path.join(ROOT, 'tools', 'mcp', 'shell_tools.js'));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-shell-sb-'));
+  const prev = process.env.MASTER_SUITE_ALLOWED_ROOTS;
+  process.env.MASTER_SUITE_ALLOWED_ROOTS = tmpRoot;
+  try {
+    assert.ok(sandboxReason('cat ../secret.txt'));
+    assert.ok(sandboxReason('type C:\\Windows\\System32\\drivers\\etc\\hosts'));
+    assert.ok(sandboxReason('cat /etc/passwd'));
+    assert.equal(sandboxReason(`type "${path.join(tmpRoot, 'ok.txt')}"`), null);
+    assert.equal(sandboxReason('node --version'), null);
+  } finally {
+    if (prev === undefined) delete process.env.MASTER_SUITE_ALLOWED_ROOTS;
+    else process.env.MASTER_SUITE_ALLOWED_ROOTS = prev;
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

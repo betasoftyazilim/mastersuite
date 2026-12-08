@@ -1,7 +1,7 @@
 /**
  * Shell tools: shell_run (foreground or background), shell_jobs, shell_output, shell_stop.
  * Windows default shell is PowerShell 7 (pwsh) with UTF-8 output; cmd and bash (Git Bash) are selectable.
- * Background jobs are killed when the MCP server exits. shell_run is NOT confined by MASTER_SUITE_ALLOWED_ROOTS (only its cwd is):
+ * Background jobs are killed when the MCP server exits. When MASTER_SUITE_ALLOWED_ROOTS is set, both cwd and command paths are sandbox-checked.
  * the danger guard below is a heuristic, the real protection is the client's permission prompt.
  */
 
@@ -10,7 +10,7 @@
 const fs = require('fs');
 const { spawn, spawnSync } = require('child_process');
 const { StringDecoder } = require('string_decoder');
-const { text, fail, truncate, resolvePath, killTree, runProcess } = require('./common');
+const { text, fail, truncate, resolvePath, allowedRoots, killTree, runProcess } = require('./common');
 
 const IS_WIN = process.platform === 'win32';
 const MAX_FOREGROUND = 4 * 1024 * 1024;
@@ -168,6 +168,20 @@ function describeJob(j) {
   return `${j.id}  pid ${j.pid}  ${state}  ${age}s  [${j.shell}] ${j.command.slice(0, 100)}`;
 }
 
+/** When MASTER_SUITE_ALLOWED_ROOTS is active, reject parent traversal or absolute paths outside allowed roots. */
+function sandboxReason(command) {
+  if (!allowedRoots().length) return null;
+  const cmd = String(command || '');
+  if (/(?:^|[\s"'=(;])\.\.(?:[\\/]|$|[\s"';&|)])/.test(cmd)) return 'üst dizin kaçışı (..)';
+  const winPaths = cmd.match(/[A-Za-z]:[\\/][^\s"';|&>)]+/g) || [];
+  const posixPaths = cmd.match(/(?:^|[\s"'=])(\/(?:etc|root|home|var|usr|opt|mnt|Volumes|Users)\b[^\s"';|&>)]*)/g) || [];
+  const candidates = [...winPaths, ...posixPaths.map((s) => s.trim().replace(/^["'=]/, ''))];
+  for (const p of candidates) {
+    try { resolvePath(p); } catch { return `izinli kökler dışında yol: ${p}`; }
+  }
+  return null;
+}
+
 const tools = [
   {
     name: 'shell_run',
@@ -191,6 +205,8 @@ const tools = [
         const why = dangerReason(command);
         if (why) return fail(`Engellendi: komut yıkıcı bir kalıba benziyor (${why}; sürücü kökü/ev dizini silme, format, mkfs, dd, -EncodedCommand...). Gerçekten gerekiyorsa kullanıcı MASTER_SUITE_ALLOW_DANGEROUS=1 ile izin vermelidir.`);
       }
+      const sb = sandboxReason(command);
+      if (sb) return fail(`Engellendi (MASTER_SUITE_ALLOWED_ROOTS): ${sb}`);
       const workDir = cwd ? resolvePath(cwd) : process.cwd();
       if (!fs.existsSync(workDir)) return fail(`cwd bulunamadı: ${workDir}`);
       const built = buildCommand(shell, command);
@@ -283,4 +299,4 @@ function cleanup() {
 }
 process.on('exit', cleanup);
 
-module.exports = { tools, cleanup, dangerReason };
+module.exports = { tools, cleanup, dangerReason, sandboxReason };
