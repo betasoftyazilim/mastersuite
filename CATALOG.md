@@ -11,7 +11,7 @@
 | **net** | `dotnet-architect` | `/net` | `rules/code/net.md` |
 | **html** | `frontend-developer` | `/html`, `/a11y`, `/bootstrap`, `/content`, `/docs`, `/dom`, `/schema`, `/seo`, `/ui`, `/profesyonel`, `/seotools` | `rules/code/html.md`, `rules/code/seo.md`, `rules/design/design.md`, `rules/code/html-templates.md` |
 | **mobile** | `mobile-engineer` | `/mobile` | `rules/code/mobile.md` |
-| **backend** | `backend-developer` | `/backend`, `/api`, `/db`, `/sec` | `rules/code/backend.md`, `rules/code/rest.md`, `rules/code/graphql.md` |
+| **backend** | `backend-developer` | `/backend`, `/api`, `/db`, `/sec` | `rules/code/backend.md`, `rules/code/rest.md`, `rules/code/graphql.md`, `rules/code/supply-chain.md` |
 | **python** | `developer` | `/python` | `rules/code/python.md`, `rules/code/django.md` |
 | **typescript** | `developer` | `/typescript`, `/ts` | `rules/code/typescript.md`, `rules/code/react.md`, `rules/code/nextjs.md`, `rules/code/vue.md`, `rules/code/angular.md` |
 | **polyglot** | `developer` | `/polyglot` | `rules/code/polyglot.md`, `rules/code/rails.md`, `rules/code/clean-code.md`, `rules/code/solid.md` |

@@ -30,3 +30,4 @@ schema: "schema/orchestration.json"
 - [standards.md](standards.md) — surgical discipline and token conservation standards.
 - [handoff/handoff.md](handoff/handoff.md) — `/handoff` context handoff protocol instead of compaction.
 - [self-improvement/self-improvement.md](self-improvement/self-improvement.md) — `record_lesson` / `recall_lessons` self-learning loop.
+- [rule-harvester/rule-harvester.md](rule-harvester/rule-harvester.md) — turn repeated user corrections into locked-tree rules + `llm-evals` cases.

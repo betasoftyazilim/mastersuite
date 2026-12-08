@@ -1043,7 +1043,8 @@
       "rules": [
         "rules/code/backend.md",
         "rules/code/rest.md",
-        "rules/code/graphql.md"
+        "rules/code/graphql.md",
+        "rules/code/supply-chain.md"
       ],
       "tools": [
         "tools/audit.js",

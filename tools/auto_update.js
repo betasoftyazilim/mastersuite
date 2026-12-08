@@ -37,6 +37,7 @@ function git(args, root = ROOT) {
 
 function main(root = ROOT, stateFile = STATE_FILE, forceArg = process.argv.includes('--force')) {
   if (process.env.MASTER_SUITE_AUTO_UPDATE === '0') return { status: 'disabled' };
+  if (process.env.MASTER_SUITE_PIN_TAG) return { status: 'pinned', tag: process.env.MASTER_SUITE_PIN_TAG };
   if (!fs.existsSync(path.join(root, '.git'))) return { status: 'no-git' };
 
   const force = Boolean(forceArg);

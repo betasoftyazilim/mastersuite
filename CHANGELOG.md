@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.59 — 2026-12-08
+- Updated CATALOG.md, rules/code/supply-chain.md, schema/orchestration.json, skills/project-manager/SKILL.md, skills/project-manager/rule-harvester/rule-harvester.md (+5 more)
+
 ## 3.2.58 — 2026-12-08
 - Updated agents/project-manager/skill-manager.md, rules/core.md, tools/validate.js
 
