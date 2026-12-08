@@ -20,3 +20,8 @@
 ## INDEPENDENT REVIEW
 
 Dispatch `zero-error-verifier` after a code change. Use `polyglot-code-reviewer` for an independent second opinion when the change crosses languages or has concurrency, resource-lifetime or compatibility risk.
+
+## AI EVALS & CONTINUOUS SKILL IMPROVEMENT
+
+- Run `node tools/tests/llm-evals/run_evals.js` (routing & hallucination guards) and `node tools/tests/e2e/smoke.e2e.js` (MCP/pipeline E2E) when skills, rules, or tools change.
+- Log every confirmed bug, hallucination, or prompt/rule improvement note in `skills/qa/bug-reports/feedback-queue.md` and notify `skill-manager` (`agents/project-manager/skill-manager.md`) to upgrade `skills/`, `rules/`, or `tools/`.

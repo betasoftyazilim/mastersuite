@@ -758,13 +758,13 @@
         "qa"
       ],
       "tier": "standard",
-      "role": "Skill Manager: consumes qa-testing/bug-reports/feedback-queue.md to continuously evolve skills/, rules/, and tools/ with regression evals.",
+      "role": "Skill Manager: consumes skills/qa/bug-reports/feedback-queue.md to continuously evolve skills/, rules/, and tools/ with regression evals.",
       "when": [
         "QA reports a hallucination, routing miss, bug report or prompt/rule improvement note"
       ],
       "runs": [
-        "node qa-testing/llm-evals/run_evals.js",
-        "node qa-testing/e2e/smoke.e2e.js",
+        "node tools/tests/llm-evals/run_evals.js",
+        "node tools/tests/e2e/smoke.e2e.js",
         "node tools/validate.js orchestration"
       ],
       "skills": [

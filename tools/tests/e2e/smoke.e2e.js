@@ -3,7 +3,7 @@
 
 /**
  * E2E smoke test for master-suite MCP server, routing, and 4-stage pipeline artifacts.
- * Usage: node qa-testing/e2e/smoke.e2e.js
+ * Usage: node tools/tests/e2e/smoke.e2e.js
  */
 
 const assert = require('node:assert/strict');
@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(__dirname, '..', '..', '..');
 const MCP_SERVER = path.join(ROOT, 'tools', 'mcp_server.js');
 
 const payload = [
@@ -37,8 +37,8 @@ for (const rel of [
   'agents/project-manager/technical-project-manager.md',
   'agents/project-manager/software-project-manager.md',
   'agents/project-manager/web-project-manager.md',
-  'qa-testing/llm-evals/run_evals.js',
-  'qa-testing/bug-reports/feedback-queue.md',
+  'tools/tests/llm-evals/run_evals.js',
+  'skills/qa/bug-reports/feedback-queue.md',
 ]) {
   assert.ok(fs.existsSync(path.join(ROOT, rel)), `missing ${rel}`);
 }

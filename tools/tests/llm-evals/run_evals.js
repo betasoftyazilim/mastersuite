@@ -3,14 +3,14 @@
 
 /**
  * Deterministic LLM Eval & Hallucination-Guard runner for master-suite.
- * Usage: node qa-testing/llm-evals/run_evals.js
+ * Usage: node tools/tests/llm-evals/run_evals.js
  */
 
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(__dirname, '..', '..', '..');
 const O = require(path.join(ROOT, 'tools', 'lib', 'orchestration'));
 const MCP_SERVER = path.join(ROOT, 'tools', 'mcp_server.js');
 const SUITE = JSON.parse(fs.readFileSync(path.join(__dirname, 'eval-suite.json'), 'utf8'));
