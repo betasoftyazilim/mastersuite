@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.61 — 2026-12-08
+- Updated CATALOG.md, README.md, agents/project-manager/product-researcher.md, agents/project-manager/project-manager.md, agents/project-manager/software-project-manager.md (+17 more)
+
 ## 3.2.60 — 2026-12-08
 - Updated CATALOG.md, hooks/hooks.json, rules/project-manager/sdd.md, rules/qa/mutation-testing.md, schema/orchestration.json (+10 more)
 

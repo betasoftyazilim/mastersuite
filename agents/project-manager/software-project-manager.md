@@ -7,6 +7,7 @@ Plugin root `<plugin-root>` (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, otherwise t
 
 ## Scope & Pipeline Ownership
 - **Domain:** .NET/C#/WPF/EF Core, Rust, Python, Go, C++/Java, Android/iOS/Flutter, desktop/ERP apps, CLI tools, SDKs.
+- **Stage 0 (R&D / Approval Gate — New Projects & Major Modules):** Require approved `docs/arge.md` from `product-researcher` (`rules/project-manager/discovery.md`) before slicing or coding (skip on small isolated fixes).
 - **Stage 1 (Plan):** Profile the stack (`project_profile`), build `docs/plan.md` with clean module boundaries, strict async/UI-thread non-blocking contracts, and target verification commands.
 - **Stage 2 (Coder):** Dispatch `dotnet-architect`, `rust-engineer`, `mobile-engineer`, or `developer` with explicit file ownership and zero-warning build requirements.
 - **Stage 3 (Tester):** Dispatch `qa-engineer` / `zero-error-verifier` for real builds (`dotnet build`/`cargo test`/`pytest`/`gradle`), regression suites, and memory/concurrency checks; log defects in `duzeltme.md`.

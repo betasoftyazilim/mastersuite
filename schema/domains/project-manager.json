@@ -5,6 +5,11 @@
   "description": "Planning, task slicing, quality gates, handoff.",
   "layers": [
     {
+      "id": "discovery",
+      "responsibility": "Phase-0 R&D: similar-project research, real-world user practicality, edge-case matrix, and future extensibility",
+      "owns": ["docs/arge.md"]
+    },
+    {
       "id": "planning",
       "responsibility": "plan.md creation from plan templates, atomic tasks",
       "owns": ["docs/plan.md", "PLAN.md"]
@@ -21,6 +26,16 @@
     }
   ],
   "roles": [
+    {
+      "id": "product-researcher",
+      "agent": "product-researcher",
+      "responsibility": "Phase-0 R&D: researches 3-5 similar projects, designs practical UX/workflows, maps all edge-cases, and plans future extensibility in docs/arge.md.",
+      "how": [
+        "Read project-manager/project-discovery/project-discovery.md and rules/project-manager/discovery.md",
+        "Use web_search and web_fetch to benchmark 3-5 comparable products",
+        "Write docs/arge.md before planning or coding starts"
+      ]
+    },
     {
       "id": "project-manager",
       "agent": "project-manager",

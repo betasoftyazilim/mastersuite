@@ -781,6 +781,48 @@ group('selftest', async (t) => {
   t.check('--components-only çıkış 1 (hata var)', r.status === 1, `status=${r.status}`);
 });
 
+group('mssql', async (t) => {
+  const helper = require(path.join(TOOLS, 'mcp', 'mssql_helper.js'));
+  const u = helper.parseMssqlUrl('mssql://sa:P%40ss@127.0.0.1:1433/AppDb?trustServerCertificate=false');
+  t.check('parseMssqlUrl ayrıştırma', u && u.server === '127.0.0.1,1433' && u.database === 'AppDb' && u.user === 'sa' && u.password === 'P@ss' && u.trustCert === false, JSON.stringify(u));
+
+  const ado = helper.parseAdoNetConnString('Server=.\\SQLEXPRESS;Database=Shop;Integrated Security=True;TrustServerCertificate=True;');
+  t.check('parseAdoNetConnString Windows Auth', ado && ado.server === '.\\SQLEXPRESS' && ado.database === 'Shop' && ado.trusted === true && ado.trustCert === true, JSON.stringify(ado));
+
+  const dEnv = sub('mssql-env');
+  fs.writeFileSync(path.join(dEnv, '.env'), 'DB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=TestDb\nDB_USERNAME=sa\nDB_PASSWORD=secret\n');
+  const cEnv = helper.resolveMssqlConfig(dEnv);
+  t.check('resolveMssqlConfig .env sqlsrv algılama', cEnv && cEnv.server === '127.0.0.1' && cEnv.database === 'TestDb' && cEnv.user === 'sa' && cEnv.trusted === false, JSON.stringify(cEnv));
+
+  const dApp = sub('mssql-appsettings');
+  fs.writeFileSync(path.join(dApp, 'appsettings.json'), JSON.stringify({ ConnectionStrings: { DefaultConnection: 'Server=localhost,1433;Database=NetDb;Trusted_Connection=True;' } }));
+  const cApp = helper.resolveMssqlConfig(dApp);
+  t.check('resolveMssqlConfig appsettings.json algılama', cApp && cApp.server === 'localhost,1433' && cApp.database === 'NetDb' && cApp.trusted === true, JSON.stringify(cApp));
+
+  const args = helper.buildSqlcmdArgs(cEnv, 'SELECT 1;');
+  t.check('buildSqlcmdArgs güvenlik bayrakları (-X1, -x, -b)', args.includes('-X1') && args.includes('-x') && args.includes('-b') && args.includes('-C'), args.join(' '));
+
+  const st1 = helper.parseSchemaTable('[dbo].[Users]');
+  const st2 = helper.parseSchemaTable("Users'; DROP TABLE x;--");
+  t.check('parseSchemaTable sanitize', st1.schema === 'dbo' && st1.table === 'Users' && st2.table === 'UsersDROPTABLEx', JSON.stringify([st1, st2]));
+
+  await withServer({}, async (s) => {
+    const list = await s.rpc('tools/list', {});
+    const dbQueryTool = (list.result.tools || []).find((x) => x.name === 'db_query');
+    t.check('tools/list db_query enum içinde mssql var', Boolean(dbQueryTool && dbQueryTool.inputSchema.properties.engine.enum.includes('mssql')));
+
+    const emptyDir = sub('mssql-empty');
+    const rMut = await s.call('db_query', { engine: 'mssql', target: emptyDir, query: 'SELECT * INTO evil FROM users' });
+    t.check('db_query SELECT INTO engellenir', rMut.isError && /salt-okunur/i.test(rMut.txt), rMut.txt);
+
+    const rExec = await s.call('db_query', { engine: 'mssql', target: emptyDir, query: 'EXEC xp_cmdshell "whoami"' });
+    t.check('db_query EXEC engellenir', rExec.isError && /salt-okunur/i.test(rExec.txt), rExec.txt);
+
+    const rNoCfg = await s.call('db_query', { engine: 'mssql', target: emptyDir, query: 'SELECT 1' });
+    t.check('db_query yapılandırmasız MSSQL net hata döner', rNoCfg.isError && /MSSQL\/SQL Server bağlantısı bulunamadı/.test(rNoCfg.txt), rNoCfg.txt);
+  });
+});
+
 if (WITH_BROWSER) {
   group('real browser race', async (t) => {
     const prof = sub('real-browser');
@@ -806,7 +848,7 @@ if (WITH_BROWSER) {
 (async () => {
   if (FAKE_CHILD) { await browserFakeChild(process.argv[3]); return; }
   await Promise.all(groupPromises);
-  const order = ['protocol', 'tools/list', 'validation', 'async', 'shell guard', 'shell_run', 'fs', 'fs-glob-limit', 'fs-verify', 'allowed roots', 'web_fetch', 'hook', 'browser', 'selftest', 'real browser race'];
+  const order = ['protocol', 'tools/list', 'validation', 'async', 'shell guard', 'shell_run', 'fs', 'fs-glob-limit', 'fs-verify', 'allowed roots', 'web_fetch', 'hook', 'browser', 'selftest', 'mssql', 'real browser race'];
   results.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   for (const g of results) { console.log(`== ${g.name} ==`); for (const l of g.lines) console.log(l); }
   console.log(`\nSONUÇ: ${pass} geçti, ${failCount} kaldı`);

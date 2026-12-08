@@ -91,8 +91,8 @@
 | `rea_run` | read-only + network | Reverse engineer binaries, JS/Electron, .NET, APKs & archives via REA CLI. |
 | `design_dna_extract` | read-only + network | Extract Design DNA tokens (palette, fonts, CSS variables, radii) from a reference URL. |
 | `git_review` | read-only | Compact read-only git status, diff --stat, and recent commits. |
-| `db_schema` | read-only | Read-only SQLite/MySQL table & column inspector (uses .env or sqlite file). |
-| `db_query` | read-only | Read-only DB query (SQLite, MySQL, Postgres/Supabase, MongoDB). |
+| `db_schema` | read-only | Read-only SQLite/MySQL/Postgres/MSSQL table & column inspector (.env, appsettings.json, sqlite). |
+| `db_query` | read-only | Read-only DB query (SQLite, MySQL, Postgres/Supabase, MSSQL, MongoDB). |
 | `web_search` | read-only + network | Web search via Brave, Tavily, or keyless DuckDuckGo. |
 | `github_ops` | read-only + network | Read-only GitHub REST API v3 (repo, issues, pulls, workflows, releases). |
 | `workspace_ops` | read-only + network | Read-only Slack (channels, history) & Notion (search, page). |
@@ -101,7 +101,7 @@
 | `record_lesson` | write/exec | Record verified bug root-cause & fix into project or global memory. |
 | `recall_lessons` | read-only | Search top matching lessons across project and global memory (max 5). |
 
-## 3. Specialized Agents (36 Agents)
+## 3. Specialized Agents (37 Agents)
 
 | Agent | Path | Domains | Role |
 |---|---|---|---|
@@ -135,7 +135,8 @@
 | `product-designer` | `agents/design/product-designer.md` | ui-ux, html, project-manager | Product Designer: owns user journeys, feature UX, CTA/conversion clarity, onboarding, and complete empty/loading/error states. |
 | `software-designer` | `agents/design/software-designer.md` | ui-ux, net | Software Designer: designs desktop/ERP software UIs (.NET/WPF/XAML, WinUI, Electron), high-density grids, and keyboard-first workflows. |
 | `application-designer` | `agents/design/application-designer.md` | ui-ux, mobile | Application Designer: designs native and cross-platform mobile/app experiences (Material 3, iOS HIG, Flutter, PWA) with touch-first ergonomics. |
-| `project-manager` | `agents/project-manager/project-manager.md` | project-manager | Master orchestrator for the 4-stage delivery pipeline (PM -> Coder -> Tester -> Security Expert), routing Technical/Software/Web PMs and enforcing duzeltme.md closure. |
+| `project-manager` | `agents/project-manager/project-manager.md` | project-manager | Master orchestrator for the delivery pipeline ([Phase 0: R&D] -> PM -> Coder -> Tester -> Security Expert), routing Product Researcher & Technical/Software/Web PMs and enforcing duzeltme.md closure. |
+| `product-researcher` | `agents/project-manager/product-researcher.md` | project-manager | Phase-0 R&D and Product Discovery specialist: benchmarks 3-5 similar projects via web_search, designs real-world user practicality, maps edge-cases, and plans future extensibility in docs/arge.md. |
 | `technical-project-manager` | `agents/project-manager/technical-project-manager.md` | project-manager, devops, architecture, backend | Technical PM for architecture, API/microservices, DB migrations, DevOps, Docker/K8s, cloud, CI/CD, observability, and performance using PM -> Coder -> Tester -> Security Expert. |
 | `software-project-manager` | `agents/project-manager/software-project-manager.md` | project-manager, net, rust, python, polyglot, mobile | Software PM for desktop/ERP (.NET/C#/WPF), Rust, Python, Go, C++/Java, and mobile apps using PM -> Coder -> Tester -> Security Expert. |
 | `web-project-manager` | `agents/project-manager/web-project-manager.md` | project-manager, html, php, typescript, ui-ux | Web PM for semantic HTML5, Bootstrap 5.3, React/Next.js/Vue/Angular, PHP/Laravel, SEO/Schema/GEO, and UI/UX web projects using PM -> Coder -> Tester -> Security Expert. |

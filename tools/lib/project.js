@@ -33,19 +33,34 @@ function docsDir(projectRoot) {
 
 function initDocs(projectRoot, projectName = 'Proje') {
   const dir = docsDir(projectRoot);
+  const adrDir = path.join(dir, 'adr');
+  const specsActiveDir = path.join(dir, 'specs', 'active');
+  const specsArchivedDir = path.join(dir, 'specs', 'archived');
+  const toolsDir = path.join(dir, 'tools');
+  for (const sub of [adrDir, specsActiveDir, specsArchivedDir, toolsDir]) {
+    fs.mkdirSync(sub, { recursive: true });
+  }
+  const argePath = path.join(dir, 'arge.md');
   const planPath = path.join(dir, 'plan.md');
   const devirPath = path.join(dir, 'devir.md');
   const talimatPath = path.join(dir, 'kullanici_talimatlari.md');
+  if (!fs.existsSync(argePath)) {
+    fs.writeFileSync(
+      argePath,
+      `# Proje Ar-Ge, Ürün Keşfi ve Mimari Taslak (${projectName})\n\n> Faz 0 (product-researcher): Onay Kapısı geçilmeden ürün kodu yazılmaz.\n\n## 1. Amaç, Hedef Kitle ve Kısıtlar\n- Henüz doldurulmadı\n\n## 2. Benzer Projeler, Rakip İncelemesi ve Fikir Zenginleştirme\n| Referans / Rakip | Güçlü Yönler | Zayıf Yönler | Bizim Farkımız |\n|---|---|---|---|\n\n## 3. Kapsam ve Sınırlar (MVP / Faz-2 / Faz-3)\n- MVP: ...\n- Faz-2 / Faz-3: ...\n- Kapsam Dışı: ...\n\n## 4. Varlık Envanteri ve Genişletilebilir Veri Şeması (ERD)\n- Varlıklar, ilişkiler, migration sırası ve gelecek uzantı noktaları.\n\n## 5. İşleyiş Akışları, Durum Geçişleri ve Pratiklik Denetimi\n- Rol bazlı akışlar, state machine ve en az tık / boş-hata durumu kontrolü.\n\n## 6. İhtimal (Edge-Case), Risk ve Varsayım Matrisi\n| Senaryo / Risk / Varsayım | Etki / Olasılık | Önlem / Sistem Davranışı |\n|---|---|---|\n\n## 7. Onay Kapısı Kontrol Listesi\n- [ ] Kapsam ve zenginleştirilmiş fikir önerileri onaylandı\n- [ ] Varlıklar, genişletilebilir ERD ve akışlar/state machine onaylandı\n- [ ] Riskler, varsayımlar, açık sorular ve kabul kriterleri (DoD) kapatıldı\n`,
+      'utf8'
+    );
+  }
   if (!fs.existsSync(planPath)) {
     fs.writeFileSync(planPath, `# 📋 Proje Çalışma Planı (${projectName})\n\n> Koda dokunmadan önce bu plan güncellenir; adımlar atomiktir.\n\n## 🎯 Aktif Hedef\n- [ ] Henüz tanımlanmadı\n`, 'utf8');
   }
   if (!fs.existsSync(devirPath)) {
-    fs.writeFileSync(devirPath, `# 🔄 Devir Kütüğü\n\n> Her işlem tarih/saatle buraya işlenir.\n\n| Tarih / Saat | Yapılan İşlem | Değiştirilen Dosyalar | Durum | Sonraki Adım |\n|---|---|---|---|---|\n| ${now()} | Dokümantasyon yapısı kuruldu | docs/ | ✅ TAMAM | İlk plan |\n`, 'utf8');
+    fs.writeFileSync(devirPath, `# 🔄 Devir Kütüğü\n\n> Her işlem tarih/saatle buraya işlenir.\n\n| Tarih / Saat | Yapılan İşlem | Değiştirilen Dosyalar | Durum | Sonraki Adım |\n|---|---|---|---|---|\n| ${now()} | Dokümantasyon yapısı kuruldu | docs/ (arge.md, plan.md, devir.md, adr/, specs/, tools/) | ✅ TAMAM | Faz 0 Ar-Ge |\n`, 'utf8');
   }
   if (!fs.existsSync(talimatPath)) {
-    fs.writeFileSync(talimatPath, `# 📌 Projeye Özel Kullanıcı Talimatları (${projectName})\n\n> Kalıcı kullanıcı emirleri buraya eklenir ve her oturumda okunur.\n\n- Tasarım değiştirilmeyecek (açıkça istenmedikçe).\n- Parola ve sunucu bilgileri değiştirilmeyecek.\n- Her işlem docs/devir.md'ye yazılacak; işe başlamadan docs/plan.md hazırlanacak.\n`, 'utf8');
+    fs.writeFileSync(talimatPath, `# 📌 Projeye Özel Kullanıcı Talimatları (${projectName})\n\n> Kalıcı kullanıcı emirleri buraya eklenir ve her oturumda okunur.\n\n- Tasarım değiştirilmeyecek (açıkça istenmedikçe).\n- Parola ve sunucu bilgileri değiştirilmeyecek.\n- Her işlem docs/devir.md'ye yazılacak; işe başlamadan docs/arge.md ve docs/plan.md hazırlanacak.\n`, 'utf8');
   }
-  return { docsDir: dir, planPath, devirPath, talimatPath };
+  return { docsDir: dir, argePath, planPath, devirPath, talimatPath, adrDir, specsActiveDir, specsArchivedDir, toolsDir };
 }
 
 function writePlan(projectRoot, title, steps, currentStep = 1) {
@@ -111,6 +126,13 @@ function status(projectRoot) {
   const dir = path.join(path.resolve(projectRoot || process.cwd()), 'docs');
   const L = [];
   const read = (n) => { try { return fs.readFileSync(path.join(dir, n), 'utf8').replace(/\r\n/g, '\n'); } catch { return null; } };
+  const argeMd = read('arge.md');
+  if (argeMd) {
+    const checks = argeMd.split('\n').filter((l) => /^\s*-\s*\[[ xX]\]/.test(l));
+    const checked = checks.filter((l) => /^\s*-\s*\[[xX]\]/.test(l)).length;
+    const state = checks.length && checked === checks.length ? 'onaylandı' : 'onay bekliyor';
+    L.push(`arge.md: ${state} (${checked}/${checks.length} onay maddesi)`);
+  } else L.push('arge.md: yok');
   const planMd = read('plan.md');
   if (planMd) {
     const steps = planMd.split('\n').filter((l) => /^\d+\. \[/.test(l));

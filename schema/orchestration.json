@@ -668,7 +668,7 @@
         "project-manager"
       ],
       "tier": "standard",
-      "role": "Master orchestrator for the 4-stage delivery pipeline (PM -> Coder -> Tester -> Security Expert), routing Technical/Software/Web PMs and enforcing duzeltme.md closure.",
+      "role": "Master orchestrator for the delivery pipeline ([Phase 0: R&D] -> PM -> Coder -> Tester -> Security Expert), routing Product Researcher & Technical/Software/Web PMs and enforcing duzeltme.md closure.",
       "when": [
         "A multi-step or multi-domain task",
         "A new project, roadmap or sprint"
@@ -676,6 +676,26 @@
       "runs": [
         "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
         "node tools/project.js status"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "product-researcher",
+      "path": "agents/project-manager/product-researcher.md",
+      "domains": [
+        "project-manager"
+      ],
+      "tier": "standard",
+      "role": "Phase-0 R&D and Product Discovery specialist: benchmarks 3-5 similar projects via web_search, designs real-world user practicality, maps edge-cases, and plans future extensibility in docs/arge.md.",
+      "when": [
+        "A new project, major module, or product redesign starts (before coding)",
+        "Similar-project research, usability practicality, edge-case matrix, or future extensibility planning is needed"
+      ],
+      "runs": [
+        "web_search (MCP)",
+        "web_fetch (MCP)"
       ],
       "skills": [
         "skills/project-manager/SKILL.md"
@@ -1376,11 +1396,14 @@
         "sprint",
         "roadmap",
         "yol haritasi",
-        "milestone"
+        "milestone",
+        "arge",
+        "discovery"
       ],
       "module": "project-manager/standards.md",
       "rules": [
         "rules/project-manager/system.md",
+        "rules/project-manager/discovery.md",
         "rules/project-manager/context-handoff.md",
         "rules/project-manager/sdd.md"
       ],
@@ -1391,6 +1414,7 @@
         "keywords": [
           "plan.md",
           "devir.md",
+          "arge.md",
           "_oku.txt",
           "roadmap"
         ]
@@ -1690,6 +1714,15 @@
         "sprint",
         "yeni proje",
         "proje baslat",
+        "projesi baslat",
+        "proje olustur",
+        "sifirdan proje",
+        "proje arastirma",
+        "arge",
+        "ar-ge",
+        "rakip analizi",
+        "benzer proje",
+        "urun kesfi",
         "gorev kirilim",
         "kapsam",
         "mimari tasarim",
@@ -1701,11 +1734,15 @@
         "project-manager"
       ],
       "lead": "project-manager",
-      "support": [],
+      "support": [
+        "product-researcher"
+      ],
       "modules": [
+        "project-manager/project-discovery/project-discovery.md",
         "project-manager/standards.md"
       ],
       "tools": [
+        "web_search (MCP)",
         "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write"
       ],
       "plan": {
@@ -1713,7 +1750,9 @@
         "template": "project"
       },
       "tokenMode": "standard",
-      "ruleHints": []
+      "ruleHints": [
+        "rules/project-manager/discovery.md"
+      ]
     },
     {
       "id": "security-audit",
@@ -2548,6 +2587,18 @@
       "id": "project",
       "title": "Yeni proje / büyük iş",
       "phases": [
+        {
+          "id": "discovery",
+          "title": "Ar-Ge, fikir zenginleştirme, ERD/akış ve onay kapısı",
+          "owner": "product-researcher",
+          "steps": [
+            "Yeterlilik kontrolü yap: amaç, hedef kitle veya kısıt belirsizse kod/tasarım başlamadan hedefli sorularla netleştir",
+            "Benzer 3-5 projeyi/rakibi web_search ile araştır; sektör standartlarını, kaçınılacak hataları ve proaktif pratik özellik önerilerini çıkar",
+            "Kapsam (MVP/Faz-2/3), varlık envanteri, genişletilebilir ERD (gelecek uzantı noktaları), rol bazlı akış/state machine + pratiklik denetimi ve ihtimal/risk/varsayım matrisini docs/arge.md dosyasına yaz",
+            "Sert Onay Kapısı: docs/arge.md içeriği (kapsam, fikirler, ERD, akışlar, riskler, DoD) kullanıcı tarafından onaylanmadan tek satır ürün kodu yazma"
+          ],
+          "gate": "docs/arge.md kullanıcı onayından geçti (Onay Kapısı PASS)"
+        },
         {
           "id": "scope",
           "title": "Kapsam ve hedef",

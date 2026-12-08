@@ -15,6 +15,7 @@ const path = require('path');
 const { promisify } = require('util');
 const { execFile, execFileSync } = require('child_process');
 const { text, fail, truncate, resolvePath } = require('./common');
+const { readEnvFile, resolveMssqlConfig, runSqlcmd, parseSchemaTable } = require('./mssql_helper');
 
 const execFileAsync = promisify(execFile);
 
@@ -291,9 +292,9 @@ const tools = [
   },
   {
     name: 'db_schema',
-    description: 'Read-only SQLite/MySQL table & column inspector (uses .env or sqlite file).',
+    description: 'Read-only SQLite/MySQL/Postgres/MSSQL table & column inspector (.env, appsettings.json, sqlite).',
     annotations: { readOnlyHint: true },
-    inputSchema: S({ target: str('Project dir with .env or .sqlite/.db file path'), table: str('Optional table name for column details') }),
+    inputSchema: S({ target: str('Project dir with .env / appsettings.json or .sqlite/.db file path'), table: str('Optional table name (or schema.table) for column details') }),
     handler: async (a) => {
       const target = resolvePath(a.target || '.');
       const isFile = fs.existsSync(target) && fs.statSync(target).isFile();
@@ -304,6 +305,38 @@ const tools = [
           return text(truncate(out || '(tablo yok)'));
         } catch (err) {
           return fail(`SQLite şeması okunamadı: ${(err.stderr || err.message || '').toString().trim()}`);
+        }
+      }
+      const env = readEnvFile(target);
+      const pgUrl = env.DATABASE_URL || env.SUPABASE_DB_URL || process.env.DATABASE_URL || '';
+      const conn = (env.DB_CONNECTION || '').toLowerCase();
+      if (/^postgres(ql)?:\/\//i.test(pgUrl) || conn === 'pgsql' || conn === 'postgres') {
+        const dsn = /^postgres(ql)?:\/\//i.test(pgUrl)
+          ? pgUrl
+          : (env.DB_HOST ? `postgresql://${encodeURIComponent(env.DB_USERNAME || env.PGUSER || 'postgres')}:${encodeURIComponent(env.DB_PASSWORD || env.PGPASSWORD || '')}@${env.DB_HOST}:${env.DB_PORT || '5432'}/${env.DB_DATABASE || env.PGDATABASE || 'postgres'}` : '');
+        if (!dsn) return fail('PostgreSQL/Supabase bağlantısı bulunamadı (DATABASE_URL veya .env DB_*).');
+        try {
+          const { schema, table } = parseSchemaTable(a.table || '');
+          const sql = !table
+            ? "SELECT table_schema || '.' || table_name FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog','information_schema') ORDER BY table_schema, table_name;"
+            : `SELECT column_name || ' ' || data_type || ' ' || CASE WHEN is_nullable = 'NO' THEN 'NOT NULL' ELSE 'NULL' END FROM information_schema.columns WHERE table_name = '${table}'${schema ? ` AND table_schema = '${schema}'` : ''} ORDER BY ordinal_position;`;
+          const out = execFileSync('psql', [dsn, '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-P', 'pager=off', '-c', sql], { encoding: 'utf8', timeout: 10000, windowsHide: true }).trim();
+          return text(truncate(out || '(tablo yok)'));
+        } catch (err) {
+          return fail(`PostgreSQL şeması okunamadı (psql kurulu mu?): ${(err.stderr || err.message || '').toString().trim()}`);
+        }
+      }
+      const mssqlCfg = resolveMssqlConfig(target, env);
+      if (mssqlCfg) {
+        try {
+          const { schema, table } = parseSchemaTable(a.table || '');
+          const sql = !table
+            ? "SET NOCOUNT ON; SELECT TABLE_SCHEMA + '.' + TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE IN ('BASE TABLE', 'VIEW') ORDER BY TABLE_SCHEMA, TABLE_NAME;"
+            : `SET NOCOUNT ON; SELECT COLUMN_NAME + ' ' + DATA_TYPE + CASE WHEN CHARACTER_MAXIMUM_LENGTH IS NOT NULL THEN '(' + CASE WHEN CHARACTER_MAXIMUM_LENGTH = -1 THEN 'MAX' ELSE CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(16)) END + ')' ELSE '' END + ' ' + CASE WHEN IS_NULLABLE = 'NO' THEN 'NOT NULL' ELSE 'NULL' END FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '${table}'${schema ? ` AND TABLE_SCHEMA = '${schema}'` : ''} ORDER BY ORDINAL_POSITION;`;
+          const out = runSqlcmd(mssqlCfg, sql, { noHeaders: true, timeout: 10000 });
+          return text(truncate(out || '(tablo yok)'));
+        } catch (err) {
+          return fail(`MSSQL şeması okunamadı (sqlcmd kurulu mu?): ${(err.stderr || err.message || '').toString().trim()}`);
         }
       }
       const envFile = path.join(target, '.env');

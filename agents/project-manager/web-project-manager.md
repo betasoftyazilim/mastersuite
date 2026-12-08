@@ -7,6 +7,7 @@ Plugin root `<plugin-root>` (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, otherwise t
 
 ## Scope & Pipeline Ownership
 - **Domain:** Public web portals, landing pages, SaaS/admin panels, e-commerce, PHP/Laravel/Node/Next.js/React/Vue/Angular frontends, SEO/Schema/GEO, visual design & accessibility.
+- **Stage 0 (R&D / Approval Gate — New Projects & Major Modules):** Require approved `docs/arge.md` from `product-researcher` (`rules/project-manager/discovery.md`) before slicing or coding (skip on small isolated fixes).
 - **Stage 1 (Plan):** Lock existing design/header/footer contracts (`core.md`), enforce semantic HTML5 + Bootstrap 5.3 + zero inline CSS/JS + 60px section rhythm, slice page/component tasks in `docs/plan.md`.
 - **Stage 2 (Coder):** Dispatch `frontend-developer`, `developer`, `seo-expert`, `writer`, or `ui-ux-reviewer`.
 - **Stage 3 (Tester):** Dispatch `qa-engineer` / `zero-error-verifier` + `audit_ui` + `audit_seo` + `agent_browser_smoke` (`375px`/`768px`/`1280px` zero overflow, zero console errors, zero broken images); log defects in `duzeltme.md`.

@@ -1,6 +1,6 @@
 /**
  * Ecosystem integration MCP tools for master-suite (zero mandatory npm deps):
- *  - db_query: Read-only SQL/NoSQL query runner (SQLite, MySQL, PostgreSQL/Supabase, MongoDB)
+ *  - db_query: Read-only SQL/NoSQL query runner (SQLite, MySQL, PostgreSQL/Supabase, MSSQL, MongoDB)
  *  - web_search: Web search via Brave Search API, Tavily API, or keyless DuckDuckGo fallback
  *  - github_ops: GitHub REST API v3 inspector (repo, issues, pulls, workflows, releases, search_code)
  *  - workspace_ops: Read-only Slack & Notion workspace inspector
@@ -15,6 +15,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { text, fail, truncate, resolvePath } = require('./common');
+const { resolveMssqlConfig, isMssqlConfigured, runSqlcmd } = require('./mssql_helper');
 
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX_CALLS = 30;
@@ -90,7 +91,7 @@ function getSecret(name, cwd) {
 }
 
 const READONLY_SQL = /^\s*(?:SELECT|SHOW|DESCRIBE|DESC|EXPLAIN|PRAGMA|WITH\s+[\s\S]+?\bSELECT)\b/i;
-const MUTATING_SQL = /\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|CREATE|REPLACE|GRANT|REVOKE|MERGE|CALL|EXEC|EXECUTE|COPY|ATTACH|DETACH|VACUUM)\b/i;
+const MUTATING_SQL = /\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|CREATE|REPLACE|GRANT|REVOKE|MERGE|CALL|EXEC|EXECUTE|COPY|ATTACH|DETACH|VACUUM|INTO|BULK|OPENROWSET|OPENDATASOURCE|DBCC|SHUTDOWN|BACKUP|RESTORE)\b/i;
 
 function assertReadOnlySql(sql) {
   const cleaned = String(sql || '').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/--[^\n]*/g, ' ').trim();
@@ -117,10 +118,10 @@ function stripHtmlTags(s) {
 const tools = [
   {
     name: 'db_query',
-    description: 'Read-only DB query (SQLite, MySQL, Postgres/Supabase, MongoDB).',
+    description: 'Read-only DB query (SQLite, MySQL, Postgres/Supabase, MSSQL, MongoDB).',
     annotations: { readOnlyHint: true },
     inputSchema: S({
-      engine: { type: 'string', enum: ['auto', 'sqlite', 'mysql', 'postgres', 'mongodb'] },
+      engine: { type: 'string', enum: ['auto', 'sqlite', 'mysql', 'postgres', 'mssql', 'mongodb'] },
       target: { type: 'string' },
       query: { type: 'string' },
       limit: { type: 'number' },
@@ -139,6 +140,7 @@ const tools = [
         if (isFile) engine = 'sqlite';
         else if (/^postgres(ql)?:\/\//i.test(dbUrl) || conn === 'pgsql' || conn === 'postgres') engine = 'postgres';
         else if (/^mongodb(\+srv)?:\/\//i.test(mongoUri) || conn === 'mongodb') engine = 'mongodb';
+        else if (isMssqlConfigured(target, env)) engine = 'mssql';
         else engine = 'mysql';
       }
 
@@ -177,6 +179,19 @@ const tools = [
           return text(truncate(out || '(sonuç yok)'));
         } catch (err) {
           return fail(`PostgreSQL sorgusu başarısız (psql kurulu mu?): ${(err.stderr || err.message || '').toString().trim()}`);
+        }
+      }
+
+      if (engine === 'mssql') {
+        const cfg = resolveMssqlConfig(target, env);
+        if (!cfg) return fail('MSSQL/SQL Server bağlantısı bulunamadı (MSSQL_URL, MSSQL_CONNECTION_STRING, .env DB_CONNECTION=sqlsrv veya appsettings.json).');
+        try {
+          const cleanQuery = String(a.query || '').trim().replace(/;+\s*$/, '');
+          const wrappedSql = `SET NOCOUNT ON; SET ROWCOUNT ${limit}; ${cleanQuery};`;
+          const out = runSqlcmd(cfg, wrappedSql, { timeout: 15000 });
+          return text(truncate(out || '(sonuç yok)'));
+        } catch (err) {
+          return fail(`MSSQL sorgusu başarısız (sqlcmd kurulu mu?): ${(err.stderr || err.message || '').toString().trim()}`);
         }
       }
 

@@ -7,6 +7,7 @@ Plugin root `<plugin-root>` (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, otherwise t
 
 ## Scope & Pipeline Ownership
 - **Domain:** System architecture, REST/GraphQL APIs, DB schemas/migrations, Docker/Kubernetes, Terraform/AWS/Cloudflare, GitHub Actions/GitLab CI, observability, performance budgets.
+- **Stage 0 (R&D / Approval Gate — New Projects & Major Modules):** Require approved `docs/arge.md` from `product-researcher` (`rules/project-manager/discovery.md`) before slicing or coding (skip on small isolated fixes).
 - **Stage 1 (Plan):** Slice atomic infrastructure/backend tasks in `docs/plan.md` with rollback plans and non-overlapping file ownership.
 - **Stage 2 (Coder):** Dispatch `backend-developer`, `devops-engineer`, `architecture-reviewer`, `observability-engineer`, or `performance-engineer`.
 - **Stage 3 (Tester):** Dispatch `qa-engineer` / `zero-error-verifier` for contract tests, dry-run manifests (`kubectl`, `terraform`, `actionlint`, `hadolint`), and integration checks; log defects in `duzeltme.md`.
