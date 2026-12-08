@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.53 — 2026-12-08
+- Updated tools/lib/orchestration.js
+
 ## 3.2.52 — 2026-12-08
 - Updated tools/token_telemetry.js
 

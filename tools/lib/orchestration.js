@@ -34,7 +34,12 @@ function pluginId() {
   }
   return pluginName;
 }
-function agentRef(id) { return id === 'main' || String(id).includes(':') ? id : `${pluginId()}:${id}`; }
+/** Scoped name includes the domain folder of agents/<dir>/<id>.md: plugin:dir:id (as listed by the Agent tool). */
+function agentRef(id, o) {
+  if (id === 'main' || String(id).includes(':')) return id;
+  const m = o && o.agentById && o.agentById.get(id) && /^agents\/([^/]+)\/[^/]+\.md$/.exec(o.agentById.get(id).path || '');
+  return m ? `${pluginId()}:${m[1]}:${id}` : `${pluginId()}:${id}`;
+}
 
 /** Turkish-aware lowercase + diacritic fold so "Şema", "ŞEMA" and "sema" all match; NFC first so decomposed (macOS/clipboard) text folds too. */
 function fold(s) {
@@ -380,8 +385,8 @@ function route({ task = '', paths = [], project = null } = {}) {
     domainSource,
     primary,
     stack: profile && profile.stack ? profile.stack : null,
-    lead: leadId ? { id: leadId, type: agentRef(leadId), model: modelFor(leadId), tier: o.agentById.get(leadId).tier } : null,
-    support: supportIds.map((id) => ({ id, type: agentRef(id), model: modelFor(id) })),
+    lead: leadId ? { id: leadId, type: agentRef(leadId, o), model: modelFor(leadId), tier: o.agentById.get(leadId).tier } : null,
+    support: supportIds.map((id) => ({ id, type: agentRef(id, o), model: modelFor(id) })),
     skill: primary ? `${pluginId()}:${primary}` : null,
     modules,
     rules,
@@ -433,7 +438,7 @@ function buildPlan(card, templateId, taskTitle) {
   const withGates = card.plan.mode === 'pm';
   const lines = [];
   for (const ph of phases) {
-    for (const s of ph.steps) lines.push(`[${agentRef(ph.owner)}] ${ph.title}: ${s}`);
+    for (const s of ph.steps) lines.push(`[${agentRef(ph.owner, o)}] ${ph.title}: ${s}`);
     if (withGates) lines.push(`✔ Kapı (${ph.title}): ${ph.gate}`);
   }
   return { title: (taskTitle || card.task || tpl.title).slice(0, 90), template: tpl.id, mode: card.plan.mode, phases, lines };
