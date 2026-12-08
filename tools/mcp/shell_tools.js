@@ -207,7 +207,7 @@ const tools = [
       }
       const sb = sandboxReason(command);
       if (sb) return fail(`Engellendi (MASTER_SUITE_ALLOWED_ROOTS): ${sb}`);
-      const workDir = cwd ? resolvePath(cwd) : process.cwd();
+      const workDir = resolvePath(cwd || process.cwd());
       if (!fs.existsSync(workDir)) return fail(`cwd bulunamadı: ${workDir}`);
       const built = buildCommand(shell, command);
       const childEnv = { ...process.env, ...(env || {}), PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };

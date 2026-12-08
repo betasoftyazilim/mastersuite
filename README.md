@@ -3,7 +3,7 @@
 [![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**Verified:** 283 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
+**Verified:** 289 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md) & [Claude](tests/claudetest.md)
 
@@ -148,7 +148,7 @@ pip install ruff sqlfluff
 
 ## Verification, Benchmarks & Adversarial Security
 
-All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**283+ assertions, 0 failed, 0 skipped** in local full runs):
+All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**289 assertions, 0 failed, 0 skipped**):
 
 - **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
   - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** (**-80.1%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
