@@ -43,7 +43,7 @@ node tools/tests/benchmark-overhead.test.js
   - Instant `PostToolUse` hook (`hook.js`) for BOM removal, syntax checking, secret leak detection, and prompt-injection scanning.
 - **Developer Power Tools & Self-Improving Memory:**
   - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`).
-  - `recall_lessons` & `record_lesson` backed by global `~/.master-suite/lessons.json`.
+  - Hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) shared across projects + **Project lessons** (`.master-suite/lessons.json`) scoped to the current repository, with **project-first recall priority**.
   - Built-in workflows: `tdd`, `handoff`, `verification-before-completion`, `systematic-debugging`, `self-improvement`, `security-audit`.
 
 ---
@@ -154,8 +154,8 @@ All claims are continuously verified on **Ubuntu & Windows** via [`.github/workf
   - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** (**-80.1%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
   - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection (**301 chars**) are verified in isolated sessions.
 - **Adversarial & Sandbox Tests (`tools/tests/benchmark-overhead.test.js` & `tools/tests/mcp.test.js` — Scenario C):**
-  - **Shell Guard:** Blocks **42/42** destructive commands plus **10/10** chained/encoded obfuscation bypasses (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`).
-  - **Path & Sandbox Isolation:** Blocks `..` traversal, mixed-slash escapes, null-byte (`\0`) injections, **6/6** NTFS `junction` escapes across `fs_*`/`shell_run`/`project_status`, and cloud metadata SSRF (`169.254.169.254`, IPv6 link-local).
+  - **Shell Command Guard (Heuristic, not OS-level isolation):** Blocks **42/42** destructive commands, **10/10** chained/encoded evasion payloads (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`), and out-of-root paths in `shell_run` commands (with default `cwd` enforced via `resolvePath`).
+  - **Filesystem Boundary Protection (`MASTER_SUITE_ALLOWED_ROOTS`):** Resolves canonical paths to block `..` traversal, null-byte (`\0`) injections, **6/6** NTFS `junction` escapes across `fs_*`/`shell_run`/`project_status`, and cloud metadata SSRF (`169.254.169.254`, IPv6 link-local).
 - **Transparent A/B & Platform Reports:**
   - [`tests/README.md`](./tests/README.md) — Full test matrix & reproduction commands
   - [`tests/geminitest.md`](./tests/geminitest.md) — Gemini / Antigravity full verification (**283 PASS, 0 FAIL, 0 SKIP**)
@@ -169,5 +169,7 @@ node tools/tests/mcp.test.js
 node tools/healthcheck.js
 node tools/reliability.js
 node tools/skill-quality.js
+node tools/bump_version.js --check
 node tools/validate.js orchestration
+node tools/bom.js tools rules agents README.md package.json
 ```
