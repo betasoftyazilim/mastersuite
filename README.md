@@ -9,7 +9,7 @@
 
 **Verified:** 290 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
-**AI Validation:** Independently tested with [Gemini](tests/geminitest.md) & [Claude](tests/claudetest.md) — AI review log: [Evaluations](tests/evaluations.md) (97–98/100)
+**AI Validation:** Independently tested with [Gemini](tests/geminitest.md), [Claude](tests/claudetest.md) & [ChatGPT](tests/chatgpttest.md) — AI review log: [Evaluations](tests/evaluations.md) (8.8/10 – 98/100)
 
 **Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 70 tools (27,505 chars) → 10 tools (4,842 chars) = **-82.4% schema overhead**
 
@@ -177,7 +177,8 @@ All claims are continuously verified on **Ubuntu & Windows** via [`.github/workf
   - [`tests/README.md`](./tests/README.md) — Full test matrix & reproduction commands
   - [`tests/geminitest.md`](./tests/geminitest.md) — Gemini / Antigravity full verification (**283 PASS, 0 FAIL, 0 SKIP**)
   - [`tests/claudetest.md`](./tests/claudetest.md) — Transparent Claude Code A/B benchmarks (`t1–t10`, including raw JSON data and unvarnished fixed-overhead findings)
-  - [`tests/evaluations.md`](./tests/evaluations.md) — Independent AI repository evaluation log (**97–98 / 100**)
+  - [`tests/chatgpttest.md`](./tests/chatgpttest.md) — Independent ChatGPT production-readiness evaluation on `v3.2.55` (**8.8 / 10** across 10 categories)
+  - [`tests/evaluations.md`](./tests/evaluations.md) — Independent AI repository evaluation log (**8.8 / 10 – 98 / 100**)
 
 ```bash
 node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js

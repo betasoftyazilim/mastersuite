@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.56 — 2026-12-08
+- Updated README.md, tests/chatgpttest.md, tests/evaluations.md
+
 ## 3.2.55 — 2026-12-08
 - Updated README.md
 
