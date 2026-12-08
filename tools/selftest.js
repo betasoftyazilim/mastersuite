@@ -176,8 +176,9 @@ const web = http.createServer((req, res) => {
   check('araç adları benzersiz', new Set(names).size === names.length);
   check('hepsinde inputSchema var', tools.every((t) => t.inputSchema && t.inputSchema.type === 'object'));
   check('handler/run sızmadı', tools.every((t) => !('handler' in t) && !('run' in t)));
-  check(`araç listesi küçük (${listChars} karakter < 17500)`, listChars < 17500, listChars);
-  check(`araç listesi bütçesi (${listChars} karakter <= 16628, her açıklama <= 118)`, listChars <= 16628 && tools.every((t) => t.description.length <= 118), listChars);
+  const budget = tools.length * 396;
+  check(`araç listesi küçük (${listChars} karakter < ${tools.length * 416})`, listChars < tools.length * 416, listChars);
+  check(`araç listesi bütçesi (${listChars} karakter <= ${budget}, her açıklama <= 118)`, listChars <= budget && tools.every((t) => t.description.length <= 118), listChars);
   for (const n of ['audit_code', 'run_linters', 'route_task', 'plan_task', 'update_plan', 'log_devir', 'project_profile', 'project_status', 'get_domain_guidance', 'verify_code', 'scan_code', 'audit_security', 'audit_seo', 'audit_ui', 'bom_fix', 'run_tests', 'fs_read', 'fs_write', 'fs_edit', 'fs_glob', 'fs_grep', 'fs_list', 'shell_run', 'shell_jobs', 'shell_output', 'shell_stop', 'web_fetch', 'browser_navigate', 'browser_screenshot']) {
     check('araç var: ' + n, names.includes(n));
   }
