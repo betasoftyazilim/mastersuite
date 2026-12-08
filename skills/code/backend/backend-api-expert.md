@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness and security rules for backend se
 
 # Backend / API Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Authorization gotchas
 - **Missing per-resource authorization (IDOR)** — checking that a request is *authenticated* is not the same as checking the caller is *allowed to act on this specific resource ID*; every endpoint that takes a resource identifier from the client must verify the authenticated caller actually owns/can-access that specific ID, not just that they're logged in.

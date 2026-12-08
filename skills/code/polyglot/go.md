@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness and safety rules for Go — error
 
 # Go Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Error-handling gotchas
 - **Ignoring a returned `error`** (`_ = doThing()` or just not checking it) is the single most common Go bug class — every returned error must be checked or explicitly, visibly discarded with a comment explaining why it's safe to ignore.

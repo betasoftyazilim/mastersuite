@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness and safety rules for TypeScript/J
 
 # TypeScript / JavaScript / Node Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Type-safety gotchas
 - **`any` used to silence a type error** defeats the entire point of TypeScript at that call site and everywhere the value flows afterward. Use `unknown` and narrow it, or fix the actual type.

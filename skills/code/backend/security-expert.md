@@ -5,7 +5,7 @@ description: Scans for hardcoded secrets/credentials, command injection, weak cr
 
 # Security Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## This skill is layer two, not a replacement for layer one
 `tools/scan.js` (used by every `*-expert` language skill) already covers `eval()`, string-concatenated SQL, PHP `unserialize()`/`@` suppression, and loose equality. **Always run that too** — this skill adds what it doesn't cover: secrets, command injection, weak crypto, insecure deserialization beyond PHP's `unserialize`, and live HTTP security headers. Running only one of the two is an incomplete security pass.

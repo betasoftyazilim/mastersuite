@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness and performance rules for SQL and
 
 # SQL / Database Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Query-correctness gotchas
 - **`NULL` compared with `=`/`!=`** always yields `NULL` (neither true nor false), never matching — use `IS NULL`/`IS NOT NULL` explicitly; a `WHERE column != 'x'` silently excludes every row where `column` is `NULL`, which is rarely the intent.

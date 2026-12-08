@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness rules for Rust — panics vs Resu
 
 # Rust Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Panic vs. error-handling gotchas
 - **`.unwrap()`/`.expect()` on a `Result`/`Option` in a code path that can realistically fail at runtime** (parsing external input, a network call, a file read) crashes the whole process/thread on that failure instead of letting the caller handle it. Reserve `unwrap`/`expect` for cases that are truly programmer-guaranteed invariants (and prefer `expect("reason")` over bare `unwrap()` so the panic message says why it was assumed safe).

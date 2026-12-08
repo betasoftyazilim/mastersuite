@@ -31,7 +31,7 @@ node tools/tests/benchmark-overhead.test.js
 - **Token Optimization:**
   - `MASTER_SUITE_MAX_CHARS=4000` (default output cap with automatic spill-to-file).
   - `MAX_RULES_CHARS=4500` one-time per-domain rule injection via `tools/hook.js`.
-  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, ~84% schema token reduction).
+  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, **-80.4%** schema payload reduction: 24,700 → 4,842 chars).
 - **Live Browser & UI/UX Engineering:**
   - `vercel-labs/agent-browser` integration (`agent_browser_open`, `agent_browser_snapshot` with `@e1`/`@e2` refs, `agent_browser_smoke` for 375px/1280px overflow, broken images & console errors).
   - Microsoft **Playwright MCP** (`@playwright/mcp`) bundled in `.mcp.json` for accessibility-tree E2E browser workflows.

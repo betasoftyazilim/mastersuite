@@ -5,7 +5,7 @@ description: Deep, gotcha-specific correctness and safety rules for Java — equ
 
 # Java Expert
 
-> Governed by `rules/core.md` and `rules/core.md` on top of everything below — read both once per task alongside this skill.
+> Governed by `rules/core.md` on top of everything below — read it once per task alongside this skill.
 
 ## Correctness gotchas
 - **`==` on boxed types / `String`** compares reference identity, not value, for anything beyond small cached Integers (-128..127) and interned string literals. Always use `.equals()` (or `Objects.equals()` to be null-safe) for value comparison.
