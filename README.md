@@ -131,13 +131,13 @@ Add to your client's MCP configuration (replace `<PLUGIN_DIR>` with the cloned p
 ```
 *(Optional: add `"MASTER_SUITE_LITE": "1"` for minimal 10-tool startup with `tool_search` + `tool_exec`.)*
 
-### 3. Claude Code Local Marketplace (Alternative)
+### 4. Claude Code Local Marketplace (Alternative)
 ```bash
 claude plugin marketplace add ~/.claude/plugins
 claude plugin install master-suite@local-marketplace
 ```
 
-### 4. Install Optional CLI Power Tools
+### 5. Install Optional CLI Power Tools
 ```bash
 npm install -g agent-browser repomix @ast-grep/cli @biomejs/biome htmlhint skills
 pip install ruff sqlfluff
