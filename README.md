@@ -7,21 +7,22 @@
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md) & [Claude](tests/claudetest.md) — AI review log: [Evaluations](tests/evaluations.md) (97–98/100)
 
-**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 63 tools (24,700 chars) → 10 tools (4,842 chars) = **-80.4% schema overhead**
+**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 70 tools (27,505 chars) → 10 tools (4,842 chars) = **-82.4% schema overhead**
 
-**Latest Release:** [`CHANGELOG.md`](./CHANGELOG.md) (automated releases via [`release.yml`](./.github/workflows/release.yml)) — `MASTER_SUITE_LITE=1` (`-80.4%`), hybrid project/global memory, `shell_run` path guard & `auto_update` rollback, and **290** CI-verified assertions.
+**Latest Release:** [`CHANGELOG.md`](./CHANGELOG.md) (automated releases via [`release.yml`](./.github/workflows/release.yml)) — **70 MCP tools**, `MASTER_SUITE_LITE=1` (`-82.4%`), 6-domain symmetric `skills/` + `rules/` + `agents/` architecture, standalone `mcp/` hub (12 MCP folders), **36 specialized agents** (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), and built-in `llm-evals` + `e2e` suites.
 
-Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **63 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
+Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **70 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
 
 ### 1-Minute Quick Start & Working Example
 
 ```bash
 git clone https://github.com/betasoftyazilim/mastersuite.git
 cd mastersuite
-node tools/validate.js orchestration   # SONUÇ: PASS=5 FAIL=0
+node tools/validate.js orchestration        # SONUÇ: PASS=5 FAIL=0
+node tools/tests/llm-evals/run_evals.js     # llm-evals: PASS=6 FAIL=0
+node tools/tests/e2e/smoke.e2e.js           # e2e-smoke: PASS (tools=70)
 node tools/tests/benchmark-overhead.test.js
-# MEASURE LITE_REDUCTION: 63 tools (24700 chars) -> 10 tools (4842 chars), -80.4%
-# MEASURE SESSION_START_HOOK: 301 chars
+# MEASURE LITE_REDUCTION: 70 tools (27505 chars) -> 10 tools (4842 chars), -82.4%
 ```
 
 ---
@@ -31,7 +32,7 @@ node tools/tests/benchmark-overhead.test.js
 - **Token Optimization:**
   - `MASTER_SUITE_MAX_CHARS=4000` (default output cap with automatic spill-to-file).
   - `MAX_RULES_CHARS=4500` one-time per-domain rule injection via `tools/hook.js`.
-  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, **-80.4%** schema payload reduction: 24,700 → 4,842 chars).
+  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, **-82.4%** schema payload reduction: 27,505 → 4,842 chars).
 - **Live Browser & UI/UX Engineering:**
   - `vercel-labs/agent-browser` integration (`agent_browser_open`, `agent_browser_snapshot` with `@e1`/`@e2` refs, `agent_browser_smoke` for 375px/1280px overflow, broken images & console errors).
   - Microsoft **Playwright MCP** (`@playwright/mcp`) bundled in `.mcp.json` for accessibility-tree E2E browser workflows.
@@ -40,25 +41,34 @@ node tools/tests/benchmark-overhead.test.js
 - **SEO, Schema.org & PageSpeed (`pagespeed.web.dev`):**
   - `audit_seo` (`seo.js`): 14 KB initial-payload budget, Meta/Canonical, Open Graph & Twitter Cards, JSON-LD `@graph` validation (with 2025–2026 deprecated type warnings), `vitals`, `geo`, and live PageSpeed Insights v5 API (`psi.js`).
 - **OWASP Top 10:2025 & SAST Security:**
-  - `rules/security.md` (OWASP 2025 A01–A10, Project CodeGuard, Supply Chain A03, Fail-Closed A10).
+  - `rules/code/security.md` (OWASP 2025 A01–A10, Project CodeGuard, Supply Chain A03, Fail-Closed A10).
   - `audit_security` & `scan_code` + `run_linters` (`gitleaks`, `trivy`, `phpstan`, `php-cs-fixer`, `composer-audit`, `biome`, `htmlhint`, `ruff`, `sqlfluff`, `clippy`, `actionlint`, `hadolint`, `shellcheck`).
   - Instant `PostToolUse` hook (`hook.js`) for BOM removal, syntax checking, secret leak detection, and prompt-injection scanning.
-- **Developer Power Tools & Self-Improving Memory:**
-  - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`).
-  - Hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) shared across projects + **Project lessons** (`.master-suite/lessons.json`) scoped to the current repository, with **project-first recall priority**.
-  - Built-in workflows: `tdd`, `handoff`, `verification-before-completion`, `systematic-debugging`, `self-improvement`, `security-audit`.
+- **Developer Power Tools, Ecosystem MCP & Self-Improving Memory:**
+  - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`), `rea_run` (`morluto/rea` reverse engineering CLI).
+  - Built-in ecosystem MCP tools (`tools/mcp/integrations_tools.js`): `db_query` (read-only SQLite/MySQL/PostgreSQL/Supabase/MongoDB), `web_search` (Brave Search/Tavily/DuckDuckGo), `github_ops` (GitHub REST v3), `workspace_ops` (Slack & Notion), `cloud_ops` (Cloudflare v4 & AWS CLI), `openrouter_route` (OpenRouter multi-LLM).
+  - Hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) + **Project lessons** (`.master-suite/lessons.json`) with **project-first recall priority**, plus continuous QA feedback (`skills/qa/bug-reports/feedback-queue.md` → `skill-manager`).
 
 ---
 
-## Modular Skills (59) & Specialized Agents (23)
+## Symmetric 6-Domain Architecture (`skills/`, `rules/`, `agents/`) + `mcp/`
 
-Skills are loaded progressively via `route_task` and `skills/skills_manifest.md` so unused domains never bloat your context window:
+All capabilities are organized into 6 symmetric domain hubs loaded progressively via `route_task` and `skills/skills_manifest.md`:
 
-- **Engineering & Reliability Workflows:** `tdd`, `systematic-debugging`, `verification-before-completion`, `handoff`, `self-improvement`, `git-guardrails`, `project-manager`, `release`, `architecture`, `qa`, `ai-reliability`, `observability`, `performance`, `hunt`, `verify`, `test`, `safe`, `auto`, `suite`, `profesyonel`
-- **Languages, Backends & Infrastructure:** `php`, `python` (`py`), `typescript` (`ts`), `net`, `go`, `rust`, `mobile`, `react-nextjs`, `backend`, `api`, `db`, `docker-k8s`, `devops`, `polyglot`
-- **Frontend, UI/UX, Accessibility & SEO:** `html`, `ui`, `ui-ux`, `bootstrap`, `design`, `a11y`, `dom`, `seo`, `seotools`, `schema`, `content`, `docs`
-- **Security & MCP Power Integrations:** `security-audit` (`sec`), `agent-browser`, `playwright-mcp`, `ast-grep`, `repomix`, `context7`, `mcp`, `hallmark`, `code`
-- **23 Specialized Agents (`agents/`):** `developer`, `backend-developer`, `frontend-developer`, `dotnet-architect`, `mobile-engineer`, `devops-engineer`, `architecture-reviewer`, `polyglot-code-reviewer`, `security-expert`, `seo-expert`, `ui-ux-reviewer`, `qa-engineer`, `performance-engineer`, `observability-engineer`, `reliability-reviewer`, `release-engineer`, `project-manager`, `writer`, `zero-error-verifier`, and `rust-{engineer,researcher,reviewer,build-resolver}`.
+- **`code/`** — Languages (`php`, `python`, `typescript`, `net`, `rust`, `go`, `polyglot`), `html/` (Semantic HTML5, Bootstrap 5.3, `seo/` 5 folders, `premium-web-art-director`), `mobile/`, `frontend/` (React/Next/Vue/Angular), `frameworks/` (Laravel/Django/Rails), `backend/`, `api/` (REST/GraphQL), `debugging/`, `security/`, `testing/`, `quality/` (Clean Code & SOLID).
+- **`content/`** — `copywriting/`, `technical-docs/`, `anti-ai-slop/`.
+- **`design/`** — `art-direction/`, `design-systems/`, `anti-slop/`, `motion-micro/`, `ux-a11y/`, `critique-polish/`, `hallmark/`, `ui-ux/`.
+- **`devops/`** — `architecture/`, `docker-k8s/`, `git-guardrails/`, `observability/`, `performance/`, `release/`, `standards.md` (+ `rules/devops/`: Docker, K8s, Terraform, AWS, GitHub Actions, GitLab CI).
+- **`project-manager/`** — 4-stage pipeline (`PM -> Coder -> Tester -> Security Expert`), `suite.md`, `permissions.md`, `handoff/`, `self-improvement/`.
+- **`qa/`** — `discipline/`, `protocols/`, `meta/`, `ai-reliability/`, `verification-before-completion/`, `bug-reports/` (`TEMPLATE.md`, `feedback-queue.md` → `skill-manager`).
+- **`mcp/` (Standalone Root Hub — 12 MCP folders):** `agent-browser/`, `ast-grep/`, `brave-search/`, `cloudflare-aws/`, `context7/`, `database/`, `github/`, `openrouter/`, `playwright-mcp/`, `rea/`, `repomix/`, `slack-notion/`.
+- **36 Specialized Agents (`agents/`):**
+  - `project-manager/` (5): `project-manager`, `technical-project-manager`, `software-project-manager`, `web-project-manager`, `skill-manager`
+  - `code/` (8): `developer`, `backend-developer`, `frontend-developer`, `dotnet-architect`, `mobile-engineer`, `rust-engineer` (unified 4-mode), `security-expert`, `seo-expert`
+  - `design/` (6): `ui-ux-designer`, `graphic-designer`, `product-designer`, `software-designer`, `application-designer`, `ui-ux-reviewer`
+  - `content/` (4): `content-manager`, `content-strategist`, `content-writer`, `writer`
+  - `qa/` (8): `qa-engineer`, `software-tester`, `ux-researcher`, `ui-tester`, `seo-auditor`, `zero-error-verifier`, `polyglot-code-reviewer`, `reliability-reviewer`
+  - `devops/` (5): `devops-engineer`, `architecture-reviewer`, `observability-engineer`, `performance-engineer`, `release-engineer`
 
 ---
 
@@ -68,13 +78,14 @@ Skills are loaded progressively via `route_task` and `skills/skills_manifest.md`
 master-suite/
 ├── .claude-plugin/plugin.json   Plugin manifest (name: master-suite)
 ├── .mcp.json                    Local MCP server config (tools/mcp_server.js)
-├── agents/                      Specialized agent definitions
-├── skills/                      Modular SKILL.md hubs + skills_manifest.md
-├── rules/                       core.md + per-domain rules (html, design, security, php, python, typescript, net, go, rust...)
-├── schema/                      orchestration.json & domain schemas
+├── agents/                      36 specialized agents in 6 domain folders (code, content, design, devops, project-manager, qa)
+├── skills/                      6 symmetric skill hubs + skills_manifest.md (incl. qa/bug-reports/)
+├── rules/                       core.md + AGENTS.md + 44 domain rules in 5 folders (code, design, devops, project-manager, qa)
+├── mcp/                         12 standalone MCP integration skill folders
+├── schema/                      orchestration.json, design-system.json & domain schemas
 ├── hooks/hooks.json             SessionStart memory + PostToolUse quality/BOM/security gates
 ├── companents/                  Local shared runtime bins (bin/), package caches (cache/), and libs (libs/)
-└── tools/                       mcp_server.js, CLI auditors (verify, ui, seo, security, lint, bom), and tests/
+└── tools/                       mcp_server.js (70 tools), CLI auditors, and tests/ (unit, mcp, llm-evals/, e2e/)
 ```
 
 ---
@@ -153,8 +164,8 @@ pip install ruff sqlfluff
 All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**290 assertions, 0 failed, 0 skipped**):
 
 - **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
-  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,700 chars)** to **10 core tools (4,842 chars)** (**-80.4%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
-  - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection (**301 chars**) are verified in isolated sessions.
+  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **70 tools (27,505 chars)** to **10 core tools (4,842 chars)** (**-82.4%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
+  - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection are verified in isolated sessions.
 - **Adversarial & Sandbox Tests (`tools/tests/benchmark-overhead.test.js` & `tools/tests/mcp.test.js` — Scenario C):**
   - **Shell Command Guard (Heuristic, not OS-level isolation):** Blocks **42/42** destructive commands, **10/10** chained/encoded evasion payloads (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`), and out-of-root paths in `shell_run` commands (with default `cwd` enforced via `resolvePath`).
   - **Filesystem Boundary Protection (`MASTER_SUITE_ALLOWED_ROOTS`):** Resolves canonical paths to block `..` traversal, null-byte (`\0`) injections, **6/6** NTFS `junction` escapes across `fs_*`/`shell_run`/`project_status`, and cloud metadata SSRF (`169.254.169.254`, IPv6 link-local).
@@ -166,6 +177,8 @@ All claims are continuously verified on **Ubuntu & Windows** via [`.github/workf
 
 ```bash
 node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/premium-routing.test.js tools/tests/uiux.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js
+node tools/tests/llm-evals/run_evals.js
+node tools/tests/e2e/smoke.e2e.js
 node tools/tests/skill-routing-regression.js
 node tools/tests/audits.test.js
 node tools/tests/mcp.test.js

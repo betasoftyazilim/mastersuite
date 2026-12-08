@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.50 — 2026-12-08
+- Updated README.md
+
 ## 3.2.49 — 2026-12-08
 - Updated agents/project-manager/skill-manager.md, qa-testing/README.md, rules/qa/qa.md, schema/orchestration.json, skills/qa/SKILL.md (+6 more)
 
