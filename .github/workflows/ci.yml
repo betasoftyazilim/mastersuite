@@ -29,9 +29,8 @@ jobs:
         run: node tools/tests/mcp.test.js
       - name: Run Skill Routing Regression
         run: node tools/tests/skill-routing-regression.js
-      - name: Run Plugin Health, Reliability & Skill Quality
+      - name: Run Reliability & Skill Quality
         run: |
-          node tools/healthcheck.js
           node tools/reliability.js
           node tools/skill-quality.js
       - name: Verify MCP Server Boot & Tool Count

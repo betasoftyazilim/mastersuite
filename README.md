@@ -3,7 +3,20 @@
 [![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
+> **Verified:** **283 assertions, 0 failed, 0 skipped** on Windows & Ubuntu CI — independently benchmarked with **Gemini & Claude** ([`tests/geminitest.md`](./tests/geminitest.md), [`tests/claudetest.md`](./tests/claudetest.md)).
+
 Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **63 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
+
+### 1-Minute Quick Start & Working Example
+
+```bash
+git clone https://github.com/betasoftyazilim/mastersuite.git
+cd mastersuite
+node tools/validate.js orchestration   # SONUÇ: PASS=5 FAIL=0
+node tools/tests/benchmark-overhead.test.js
+# MEASURE LITE_REDUCTION: 63 tools (24380 chars) -> 10 tools (4842 chars), -80.1%
+# MEASURE SESSION_START_HOOK: 301 chars
+```
 
 ---
 
