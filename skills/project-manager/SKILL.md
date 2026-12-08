@@ -1,25 +1,31 @@
 ---
 name: project-manager
 description: "Planning and orchestration: plan templates, task slicing, 4 quality gates, /suite engine, permission modes."
-command: "/project-manager, /auto, /pm, /safe, /suite"
+command: "/project-manager, /auto, /safe, /suite"
 agents:
-  - "agents/project-manager.md"
+  - "agents/project-manager/project-manager.md"
+  - "agents/project-manager/technical-project-manager.md"
+  - "agents/project-manager/software-project-manager.md"
+  - "agents/project-manager/web-project-manager.md"
 rules:
-  - "rules/system.md"
+  - "rules/project-manager/system.md"
 schema: "schema/orchestration.json"
 ---
 
 # 🧭 /pm & /suite — Technical Project Manager & Suite Orchestrator
 
-> Agent: `agents/project-manager.md` | Contract: `schema/orchestration.json` (intents, plan templates, quality gates)
+> Agent: `agents/project-manager/project-manager.md` | Contract: `schema/orchestration.json` (intents, plan templates, quality gates)
 
-## Flow
-1. `route_task` -> plan mode `pm`? then `plan_task {write:true}` builds `docs/plan.md` from the matching template (project, feature, bugfix, audit, migration, release, refactor).
-2. Refine only the slice phase: atomic tasks, each with owner agent, files and ONE verification command; `update_plan` saves the refined list.
-3. Dispatch owners with their own `route_task` card; close phases with gate evidence; `log_devir` per finished task.
-4. Continuous dispatch: follow `core.md` §0.7 (written queue, "who works where" table, re-run an agent's tests yourself, dispatch the next non-conflicting task at once).
+## 4-Stage Quality Pipeline (`PM -> Coder -> Tester -> Security Expert`)
+1. **PM (Workload-Specialized):** Select `technical-project-manager` (Infra/API/DevOps/DB), `software-project-manager` (.NET/Rust/Python/Mobile/ERP), or `web-project-manager` (HTML5/Bootstrap/React/PHP/SEO/UI). Run `plan_task {write:true}` (`docs/plan.md`), assign file ownership and ONE verification command per task.
+2. **Coder:** Dispatch matching coding agent (`developer`, `backend-developer`, `frontend-developer`, `dotnet-architect`, `mobile-engineer`, `rust-engineer`); require `verify_code` + `bom_fix`.
+3. **Tester:** Dispatch `qa-engineer` + `zero-error-verifier` immediately; write any defect with `file:line` evidence to `duzeltme.md` and return to Coder.
+4. **Security Expert:** Dispatch `security-expert` (`audit_security` + `scan_code` + OWASP 2025 check); block closure until Critical/High findings and `duzeltme.md` reach zero.
+5. **Continuous Dispatch:** Follow `core.md` §0.7 (never leave workers idle; re-verify claims yourself; `log_devir` per finished step).
 
 ## Modules
 - [suite.md](suite.md) — `/suite` command engine (`tools/suite.js`).
 - [permissions.md](permissions.md) — `/auto` and `/safe` permission-mode procedures.
 - [standards.md](standards.md) — surgical discipline and token conservation standards.
+- [handoff/handoff.md](handoff/handoff.md) — `/handoff` context handoff protocol instead of compaction.
+- [self-improvement/self-improvement.md](self-improvement/self-improvement.md) — `record_lesson` / `recall_lessons` self-learning loop.

@@ -7,7 +7,7 @@
  *   node tools/rust_skillcheck.js [--no-compile] [--json]
  *
  *   structure : every skills/code/rust/*.md and agents/rust-*.md has front matter (name, description);
- *               every `*.md` module / tool named in rules/rust.md, skills/rust/SKILL.md and the agents exists.
+ *               every `*.md` module / tool named in rules/code/rust.md, skills/rust/SKILL.md and the agents exists.
  *   examples  : every ```rust block (outside a "bad"/"ignore"/pseudo block) is type-checked with rustc
  *               (edition 2021, metadata only). Blocks failing ONLY on unresolved names/crates are
  *               "fragment" (expected, WARN); any other error is a SUSPECT (FAIL) — the example teaches
@@ -29,8 +29,8 @@ const rel = (p) => path.relative(ROOT, p).replace(/\\/g, '/');
 
 const files = [
   ...list(path.join(ROOT, 'skills', 'code', 'rust'), /\.md$/),
-  ...list(path.join(ROOT, 'agents'), /^rust-.*\.md$/),
-  path.join(ROOT, 'rules', 'rust.md'),
+  ...list(path.join(ROOT, 'agents', 'code'), /^rust-.*\.md$/),
+  path.join(ROOT, 'rules', 'code', 'rust.md'),
   path.join(ROOT, 'skills', 'rust', 'SKILL.md'),
 ].filter((p) => fs.existsSync(p));
 

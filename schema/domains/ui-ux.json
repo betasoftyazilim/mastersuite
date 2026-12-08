@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "ui-ux",
-  "skill": "skills/ui-ux/SKILL.md",
+  "skill": "skills/design/SKILL.md",
   "description": "Cross-platform design-system, usability and accessibility quality for Web, XAML/WPF and mobile interfaces.",
   "layers": [
     { "id": "design-system", "responsibility": "Tokens, typography, color roles, spacing and component states", "owns": ["**/*tokens*", "**/*theme*", "**/*.css", "**/*.scss", "**/*.xaml"] },
@@ -14,7 +14,7 @@
       "agent": "ui-ux-reviewer",
       "responsibility": "Finds concrete visual, usability, accessibility and platform-consistency defects.",
       "how": [
-        "Read rules/ui-ux.md and the matching skills/ui-ux module",
+        "Read rules/design/ui-ux.md and the matching skills/ui-ux module",
         "node tools/uiux.js <path>",
         "Run ui.js, audit.js, seo.js, dotnet or mobile checks when applicable",
         "Report automated evidence separately from manual visual/device checks"

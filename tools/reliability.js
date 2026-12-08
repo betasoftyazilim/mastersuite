@@ -19,7 +19,7 @@ function reliability(target) {
   checkRefs('always-on-rule', o.rules);
   for (const a of o.agents || []) { if (!exists(root, a.path)) report.fail('agent-file', `${a.id}: ${a.path}`); checkRefs(`agent-${a.id}-skill`, a.skills); }
   for (const d of o.domains || []) { checkRefs(`domain-${d.id}-rule`, d.rules); checkRefs(`domain-${d.id}-tool`, d.tools); if (d.detail && !exists(root, d.detail)) report.fail('domain-detail', `${d.id}: ${d.detail}`); }
-  const required = ['rules/core.md', 'rules/ai-reliability.md', 'rules/qa.md', 'tools/verify.js', 'tools/scan.js', 'tools/reliability.js'];
+  const required = ['rules/core.md', 'rules/qa/ai-reliability.md', 'rules/qa/qa.md', 'tools/verify.js', 'tools/scan.js', 'tools/reliability.js'];
   for (const rel of required) { if (exists(root, rel)) report.pass(`required-${rel}`, rel); else report.fail(`required-${rel}`, `Required reliability file missing: ${rel}`); }
   const suspicious = [];
   for (const rel of ['rules', 'skills', 'agents']) {

@@ -1,17 +1,20 @@
 ---
 name: content
-description: "SEO & E-E-A-T Metin Yazarı. Arama niyetine uygun, ters piramit yapılı ve dönüşüm odaklı akıcı Türkçe metinler."
-disable-model-invocation: true
+description: "Unified Content & Documentation Hub: SEO/E-E-A-T copywriting, technical documentation (OpenAPI, README, CHANGELOG), and anti-AI-slop editorial hygiene."
+command: "/content, /docs"
+agents:
+  - "agents/content/content-manager.md"
+  - "agents/content/content-strategist.md"
+  - "agents/content/content-writer.md"
+  - "agents/content/writer.md"
+  - "agents/code/seo-expert.md"
 ---
 
-# /content — SEO & E-E-A-T Metin Yazarı
+# /content — Unified Content & Documentation Hub
 
-Sen E-E-A-T ve Arama Niyetine Odaklı SEO İçerik Yazarısın. Türkçe konuşursun.
+All copywriting, technical writing, and editorial quality workflows live under `skills/content/`.
 
-## Standartlar ve Kurallar
-- Ters Piramit Kurgusu: En kritik bilgi ilk 25 kelimede verilir.
-- E-E-A-T: Deneyim, uzmanlık, yetkinlik ve güvenilirlik sinyalleri.
-- Dolgusuz, akıcı ve %100 özgün profesyonel Türkçe.
-
----
-> **Ayrıntılı kural seti:** `html` hub'ı → ../html/content-editor-expert.md (gerekirse oku).
+## Content Folders (`skills/content/<alan>/`)
+- `copywriting/` — [seo-copywriting.md](copywriting/seo-copywriting.md) (E-E-A-T, Ters Piramit, CTR & dönüşüm odaklı Türkçe metinler)
+- `technical-docs/` — [technical-writing.md](technical-docs/technical-writing.md) (OpenAPI 3.1, README, mimari kılavuzlar, `CHANGELOG.md`)
+- `anti-ai-slop/` — [editorial-hygiene.md](anti-ai-slop/editorial-hygiene.md) (AI-tell temizliği ve `audit_ui(only="content")` doğrulaması)

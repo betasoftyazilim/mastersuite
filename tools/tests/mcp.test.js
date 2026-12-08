@@ -605,28 +605,28 @@ group('hook', async (t) => {
   let f = write('p1.html');
   let r1 = read(sid, f);
   const has = (ctx, rule) => ctx.includes('[master-suite ' + rule + ' '); // header marker: html.md itself mentions seo.md in its text
-  t.check('.html ilk dokunuş html.md yükler', has(r1.ctx, 'rules/html.md') && !has(r1.ctx, 'rules/seo.md'), r1.ctx.slice(0, 80));
+  t.check('.html ilk dokunuş html.md yükler', has(r1.ctx, 'rules/code/html.md') && !has(r1.ctx, 'rules/code/seo.md'), r1.ctx.slice(0, 80));
   let r2 = read(sid, write('p2.html'));
-  t.check('seo.md sığmadığı için işaretlenmez, sonraki dokunuşta gelir', has(r2.ctx, 'rules/seo.md') && r2.ctx.length <= 10000 && !has(r2.ctx, 'rules/html.md'), r2.ctx.slice(0, 80));
+  t.check('seo.md sığmadığı için işaretlenmez, sonraki dokunuşta gelir', has(r2.ctx, 'rules/code/seo.md') && r2.ctx.length <= 10000 && !has(r2.ctx, 'rules/code/html.md'), r2.ctx.slice(0, 80));
   let r3 = read(sid, write('p3.html'));
-  t.check('html ve seo yüklendikten sonra ui-ux kuralı gelir', has(r3.ctx, 'rules/ui-ux.md') && !has(r3.ctx, 'rules/html.md') && !has(r3.ctx, 'rules/seo.md'), r3.ctx.slice(0, 80));
+  t.check('html ve seo yüklendikten sonra ui-ux kuralı gelir', has(r3.ctx, 'rules/design/ui-ux.md') && !has(r3.ctx, 'rules/code/html.md') && !has(r3.ctx, 'rules/code/seo.md'), r3.ctx.slice(0, 80));
   sid = SID + 'css';
   hookSids.push(sid);
   r1 = read(sid, write('s.css'));
   r2 = read(sid, write('s2.css'));
-  t.check('.css html.md sonra ui-ux.md alır, seo.md hiç gelmez', has(r1.ctx, 'rules/html.md') && has(r2.ctx, 'rules/ui-ux.md') && !has(r1.ctx, 'rules/seo.md') && !has(r2.ctx, 'rules/seo.md'));
+  t.check('.css html.md sonra ui-ux.md alır, seo.md hiç gelmez', has(r1.ctx, 'rules/code/html.md') && has(r2.ctx, 'rules/design/ui-ux.md') && !has(r1.ctx, 'rules/code/seo.md') && !has(r2.ctx, 'rules/code/seo.md'));
   sid = SID + 'tsx';
   hookSids.push(sid);
   r1 = read(sid, write('c.tsx'));
-  t.check('.tsx typescript.md alır', r1.ctx.includes('rules/typescript.md') && r1.ctx.length <= 10000, r1.ctx.slice(0, 80));
+  t.check('.tsx typescript.md alır', r1.ctx.includes('rules/code/typescript.md') && r1.ctx.length <= 10000, r1.ctx.slice(0, 80));
   sid = SID + 'docker';
   hookSids.push(sid);
   r1 = read(sid, write('Dockerfile'));
-  t.check('"Dockerfile" (uzantısız) devops.md alır', r1.ctx.includes('rules/devops.md'), r1.out.slice(0, 80));
+  t.check('"Dockerfile" (uzantısız) devops.md alır', r1.ctx.includes('rules/devops/devops.md'), r1.out.slice(0, 80));
   r1 = read(SID + 'docker2', write('Dockerfile.prod'));
   hookSids.push(SID + 'docker2');
-  t.check('"Dockerfile.prod" devops.md alır', r1.ctx.includes('rules/devops.md'));
-  t.check('.blade.php html kuralını alır (php.md değil)', read(SID + 'bl', write('v.blade.php')).ctx.includes('rules/html.md'));
+  t.check('"Dockerfile.prod" devops.md alır', r1.ctx.includes('rules/devops/devops.md'));
+  t.check('.blade.php html kuralını alır (php.md değil)', read(SID + 'bl', write('v.blade.php')).ctx.includes('rules/code/html.md'));
   hookSids.push(SID + 'bl');
 
   // 2. BOM policy: only types where a BOM is a defect lose it
@@ -650,7 +650,7 @@ group('hook', async (t) => {
     const jobs = [];
     for (let k = 0; k < 4; k++) for (const g of files) jobs.push(runHookAsync('post', { session_id: psid, tool_name: 'Read', cwd: dir, tool_input: { file_path: g } }));
     const outs = await Promise.all(jobs);
-    for (const rule of ['rules/php.md', 'rules/net.md', 'rules/python.md']) {
+    for (const rule of ['rules/code/php.md', 'rules/code/net.md', 'rules/code/python.md']) {
       const n = outs.filter((o) => o.ctx.includes(`[master-suite ${rule} `)).length;
       if (n > 1) dup += n - 1;
       if (n < 1) missing++;

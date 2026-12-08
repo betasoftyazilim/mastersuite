@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "mobile",
-  "skill": "skills/mobile/SKILL.md",
+  "skill": "skills/code/SKILL.md",
   "description": "Android APK/AAB (Kotlin, Compose), iOS SwiftUI, mobile Core Web Vitals.",
   "layers": [
     {
@@ -26,7 +26,7 @@
       "agent": "mobile-engineer",
       "responsibility": "Native Android (Kotlin/Compose) and iOS (SwiftUI) engineering plus mobile Core Web Vitals.",
       "how": [
-        "Read mobile/android-apk.md and rules/mobile.md only",
+        "Read mobile/android-apk.md and rules/code/mobile.md only",
         "node tools/audit.js <yol> --only=mobile",
         "node tools/uiux.js <yol>",
         "node tools/verify.js <yol>",

@@ -5,7 +5,7 @@ description: Unified .NET 9/10 / C# 12-14 / WPF-XAML / CommunityToolkit.Mvvm / E
 
 # .NET / C# / WPF master module
 
-Rules: `rules/net.md` (always) + `rules/core.md`. Deep audit without a compiler: `node tools/audit.js <path>` (async/UI blocking, XAML virtualization, DataGrid rules, disposables). Build gate: `dotnet build` = 0 errors, 0 warnings.
+Rules: `rules/code/net.md` (always) + `rules/core.md`. Deep audit without a compiler: `node tools/audit.js <path>` (async/UI blocking, XAML virtualization, DataGrid rules, disposables). Build gate: `dotnet build` = 0 errors, 0 warnings.
 
 ## 1. C# gotchas
 ### Async gotchas

@@ -5,7 +5,7 @@ description: Domain constraints for Rust (layer 3) — CLI, cloud-native service
 
 # Rust domain constraints
 
-> Layer 3 comes first: the domain decides the design. Rules: `rules/rust.md`.
+> Layer 3 comes first: the domain decides the design. Rules: `rules/code/rust.md`.
 
 ## CLI tools (clap)
 `clap` derive; `--help`/`--version`; exit codes (0 ok, 1 failure, 2 usage, 130 on SIGINT); stdout = data, stderr = logs/diagnostics; `--json` machine output; config precedence **flags > env > project file > user file > defaults**; no panics for user mistakes (friendly `anyhow` chain, `{:#}`); honor `NO_COLOR`, detect TTY (`std::io::IsTerminal`), handle `SIGPIPE`/broken pipe quietly; stream large input (`BufRead`), never read whole files blindly; tests with `assert_cmd` + `predicates` + `insta`; cross-platform paths (`PathBuf`, `dirs`), CRLF aware.

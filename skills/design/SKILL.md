@@ -2,9 +2,16 @@
 name: design
 description: "Görsel Tasarım, UI/UX, Design Engineering ve Anti-Slop Estetik Yeteneği (Anthropic frontend-design, UI/UX Pro Max, Taste Skill, Vercel Guidelines, Emil Kowalski, Bencium UX)."
 command: "/design, /ui-ux, /taste, /polish, /critique"
+agents:
+  - "agents/design/ui-ux-designer.md"
+  - "agents/design/graphic-designer.md"
+  - "agents/design/product-designer.md"
+  - "agents/design/software-designer.md"
+  - "agents/design/application-designer.md"
+  - "agents/design/ui-ux-reviewer.md"
 rules:
-  - "rules/design.md"
-  - "rules/html.md"
+  - "rules/design/design.md"
+  - "rules/code/html.md"
   - "rules/core.md"
 ---
 
@@ -56,4 +63,17 @@ Kod yazmaya başlamadan ve arayüz tasarlarken şu sıra takip edilir:
 ## 🛠️ DENETİM VE CİLALAMA KOMUTLARI
 - `/critique`: Sayfanın görsel hiyerarşisini, kontrastını ve tasarım açıklarını eleştirir.
 - `/polish`: Boşlukları (margin/padding), tipografi puntosunu, gölgeleri ve buton mikro etkileşimlerini mükemmelleştirir.
+
+---
+
+## 📁 TASARIM ALT KLASÖRLERİ (`skills/design/<alan>/`)
+- [art-direction/art-direction.md](art-direction/art-direction.md) — Sanat yönetimi, 60-30-10 renk ve görsel hiyerarşi
+- [design-systems/design-systems.md](design-systems/design-systems.md) — Tasarım sistemleri, CSS token'ları ve Design DNA
+- [anti-slop/anti-slop.md](anti-slop/anti-slop.md) — Taste Skill ve Anti-Slop kalite kapıları
+- [motion-micro/motion-micro.md](motion-micro/motion-micro.md) — Mikro etkileşimler, geçiş eğrileri ve `prefers-reduced-motion`
+- [ux-a11y/ux-a11y.md](ux-a11y/ux-a11y.md) — UX ergonomisi (Fitts/Hick) ve WCAG 2.2 erişilebilirlik
+- [critique-polish/critique-polish.md](critique-polish/critique-polish.md) — `/critique`, `/polish` ve `375px/768px/1280px` görsel doğrulama
+- [hallmark/SKILL.md](hallmark/SKILL.md) — Hallmark (`Nutlope/hallmark`) tema, anatomi ve `sloplint` modülleri
+- [ui-ux/SKILL.md](ui-ux/SKILL.md) — Platform bazlı UI/UX sözleşmeleri (`web.md`, `mobile.md`, `net-xaml.md`, `design-system.md`)
+
 

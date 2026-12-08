@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "observability",
-  "skill": "skills/observability/SKILL.md",
+  "skill": "skills/devops/SKILL.md",
   "description": "Structured logs, telemetry context, health signals, redaction and SLO evidence.",
   "layers": [
     { "id": "logging", "responsibility": "Structured, correlated and redacted application logs", "owns": ["**/*.cs", "**/*.ts", "**/*.js", "**/*.py", "**/*.php", "**/*.go", "**/*.java", "**/*.rs"] },

@@ -26,7 +26,7 @@
       "agent": "dotnet-architect",
       "responsibility": "Implements and reviews C#/.NET 9-10, ASP.NET Core, WPF, EF Core and .NET release evidence.",
       "how": [
-        "Read code/net/csharp-expert.md, the matching skills/net module and rules/net.md",
+        "Read code/net/csharp-expert.md, the matching skills/net module and rules/code/net.md",
         "dotnet build (node tools/verify.js <yol> for a single file without a project)",
         "node tools/audit.js <yol> --only=csharp,xaml",
         "node tools/uiux.js <yol> when XAML/WPF UI is involved",

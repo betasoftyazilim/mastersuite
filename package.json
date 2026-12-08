@@ -1,7 +1,7 @@
 {
   "name": "master-suite",
-  "version": "3.2.46",
-  "description": "Minimum-token AI coding plugin (Antigravity, Claude Code, Cursor, Codex): 63 MCP tools, -80% LITE mode, OWASP 2025, SEO/PageSpeed & self-learning memory.",
+  "version": "3.2.47",
+  "description": "Minimum-token AI coding plugin (Antigravity, Claude Code, Cursor, Codex): 70 MCP tools, -80% LITE mode, OWASP 2025, SEO/PageSpeed & self-learning memory.",
   "bin": {
     "master-suite": "./install.js"
   },

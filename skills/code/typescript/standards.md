@@ -14,7 +14,7 @@ This skill provides autonomous, token-efficient, production-grade engineering fo
 ---
 
 ## 🎯 1. CORE INVARIANTS & POLICIES
-Core invariants (strict mode, zero `any`, explicit types, null safety, async discipline, security, two-stage verification): `rules/typescript.md` (the hook loads it when a `.ts` file is touched).
+Core invariants (strict mode, zero `any`, explicit types, null safety, async discipline, security, two-stage verification): `rules/code/typescript.md` (the hook loads it when a `.ts` file is touched).
 
 ---
 

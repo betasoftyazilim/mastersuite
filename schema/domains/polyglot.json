@@ -31,7 +31,7 @@
       "agent": "developer",
       "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
       "how": [
-        "Read code/polyglot/<cpp|go|java|rust>.md matching the file extension, then rules/polyglot.md",
+        "Read code/polyglot/<cpp|go|java|rust>.md matching the file extension, then rules/code/polyglot.md",
         "node tools/verify.js <yol>",
         "node tools/test.js <dil> <yol> --mode=normal|full",
         "node tools/scan.js <yol>",

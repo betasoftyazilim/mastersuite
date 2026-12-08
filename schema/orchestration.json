@@ -30,7 +30,7 @@
   },
   "rules": [
     "rules/core.md",
-    "rules/ai-reliability.md"
+    "rules/qa/ai-reliability.md"
   ],
   "qualityGates": [
     {
@@ -53,7 +53,7 @@
   "agents": [
     {
       "id": "developer",
-      "path": "agents/developer.md",
+      "path": "agents/code/developer.md",
       "domains": [
         "php",
         "python",
@@ -80,7 +80,7 @@
     },
     {
       "id": "backend-developer",
-      "path": "agents/backend-developer.md",
+      "path": "agents/code/backend-developer.md",
       "domains": [
         "backend"
       ],
@@ -102,7 +102,7 @@
     },
     {
       "id": "security-expert",
-      "path": "agents/security-expert.md",
+      "path": "agents/code/security-expert.md",
       "domains": [
         "backend",
         "php"
@@ -123,7 +123,7 @@
     },
     {
       "id": "frontend-developer",
-      "path": "agents/frontend-developer.md",
+      "path": "agents/code/frontend-developer.md",
       "domains": [
         "html"
       ],
@@ -139,13 +139,13 @@
         "node tools/verify.js <yol>"
       ],
       "skills": [
-        "skills/html/SKILL.md",
-        "skills/html/design/workflow.md"
+        "skills/code/SKILL.md",
+        "skills/code/html/design/workflow.md"
       ]
     },
     {
       "id": "seo-expert",
-      "path": "agents/seo-expert.md",
+      "path": "agents/code/seo-expert.md",
       "domains": [
         "html"
       ],
@@ -161,13 +161,13 @@
         "node tools/seotools.js <tool> [target] [options]"
       ],
       "skills": [
-        "skills/html/SKILL.md",
-        "skills/seotools/SKILL.md"
+        "skills/code/SKILL.md",
+        "skills/code/SKILL.md"
       ]
     },
     {
       "id": "writer",
-      "path": "agents/writer.md",
+      "path": "agents/content/writer.md",
       "domains": [
         "html"
       ],
@@ -180,12 +180,68 @@
         "node tools/ui.js --only content <yol>"
       ],
       "skills": [
-        "skills/html/SKILL.md"
+        "skills/content/SKILL.md"
+      ]
+    },
+    {
+      "id": "content-manager",
+      "path": "agents/content/content-manager.md",
+      "domains": [
+        "html",
+        "project-manager"
+      ],
+      "tier": "standard",
+      "role": "Content Manager: owns editorial calendar, publishing workflow, brand voice, anti-AI-slop gates, and strategist/writer/SEO coordination.",
+      "when": [
+        "Editorial workflow, content calendar, brand tone review or publish gating is requested"
+      ],
+      "runs": [
+        "node tools/ui.js --only content <yol>"
+      ],
+      "skills": [
+        "skills/content/SKILL.md"
+      ]
+    },
+    {
+      "id": "content-strategist",
+      "path": "agents/content/content-strategist.md",
+      "domains": [
+        "html"
+      ],
+      "tier": "standard",
+      "role": "Content Strategist: designs search-intent mapping, pillar/topic cluster architecture, Information Gain & E-E-A-T briefs, and CTR plans.",
+      "when": [
+        "Content strategy, topic clusters, search intent or E-E-A-T brief is requested"
+      ],
+      "runs": [
+        "node tools/seotools.js topic_cluster <yol>",
+        "node tools/seotools.js information_gain <yol>"
+      ],
+      "skills": [
+        "skills/content/SKILL.md"
+      ]
+    },
+    {
+      "id": "content-writer",
+      "path": "agents/content/content-writer.md",
+      "domains": [
+        "html"
+      ],
+      "tier": "lean",
+      "role": "Content Writer: writes original, conversion-focused, E-E-A-T and inverted-pyramid Turkish/multilingual web copy, articles, and product pages.",
+      "when": [
+        "SEO articles, landing copy, blog posts or product descriptions must be written"
+      ],
+      "runs": [
+        "node tools/ui.js --only content <yol>"
+      ],
+      "skills": [
+        "skills/content/SKILL.md"
       ]
     },
     {
       "id": "qa-engineer",
-      "path": "agents/qa-engineer.md",
+      "path": "agents/qa/qa-engineer.md",
       "domains": [
         "qa"
       ],
@@ -205,8 +261,90 @@
       ]
     },
     {
+      "id": "software-tester",
+      "path": "agents/qa/software-tester.md",
+      "domains": [
+        "qa"
+      ],
+      "tier": "standard",
+      "role": "Software Tester: executes unit, integration, API, DB, and regression suites (Jest, Pytest, PHPUnit, dotnet, cargo) and logs defects to duzeltme.md.",
+      "when": [
+        "Unit, integration, API, DB, or regression test execution is required"
+      ],
+      "runs": [
+        "node tools/test.js <dil> <yol> --mode=normal|full",
+        "node tools/verify.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md"
+      ]
+    },
+    {
+      "id": "ux-researcher",
+      "path": "agents/qa/ux-researcher.md",
+      "domains": [
+        "qa",
+        "ui-ux"
+      ],
+      "tier": "standard",
+      "role": "UX Researcher: evaluates usability, task friction, information architecture, cognitive load (Hick/Fitts), and accessibility journeys.",
+      "when": [
+        "Usability, user flow friction, onboarding or accessibility journey evaluation is requested"
+      ],
+      "runs": [
+        "node tools/uiux.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md",
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "ui-tester",
+      "path": "agents/qa/ui-tester.md",
+      "domains": [
+        "qa",
+        "ui-ux",
+        "html"
+      ],
+      "tier": "standard",
+      "role": "UI Tester: runs live browser E2E and visual verification (Playwright, Cypress, Agent Browser) across 375px/768px/1280px viewports.",
+      "when": [
+        "Live browser E2E, responsive viewport, broken image, overflow or UI console check is requested"
+      ],
+      "runs": [
+        "node tools/ui.js <yol>",
+        "node tools/uiux.js <yol>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md",
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "seo-auditor",
+      "path": "agents/qa/seo-auditor.md",
+      "domains": [
+        "qa",
+        "html"
+      ],
+      "tier": "standard",
+      "role": "SEO Auditor: performs read-only technical SEO, JSON-LD Schema, Core Web Vitals, GEO/AEO, canonical, hreflang, and broken-link audits.",
+      "when": [
+        "Technical SEO, Schema.org, Core Web Vitals, canonical or crawl audit is requested"
+      ],
+      "runs": [
+        "node tools/seo.js <url> [--live]",
+        "node tools/seotools.js serp_score <url>"
+      ],
+      "skills": [
+        "skills/qa/SKILL.md",
+        "skills/code/SKILL.md"
+      ]
+    },
+    {
       "id": "zero-error-verifier",
-      "path": "agents/zero-error-verifier.md",
+      "path": "agents/qa/zero-error-verifier.md",
       "domains": [
         "qa",
         "polyglot"
@@ -228,7 +366,7 @@
     },
     {
       "id": "polyglot-code-reviewer",
-      "path": "agents/polyglot-code-reviewer.md",
+      "path": "agents/qa/polyglot-code-reviewer.md",
       "domains": [
         "qa"
       ],
@@ -248,7 +386,7 @@
     },
     {
       "id": "mobile-engineer",
-      "path": "agents/mobile-engineer.md",
+      "path": "agents/code/mobile-engineer.md",
       "domains": [
         "mobile"
       ],
@@ -263,12 +401,12 @@
         "node tools/lint.js <yol>"
       ],
       "skills": [
-        "skills/mobile/SKILL.md"
+        "skills/code/SKILL.md"
       ]
     },
     {
       "id": "devops-engineer",
-      "path": "agents/devops-engineer.md",
+      "path": "agents/devops/devops-engineer.md",
       "domains": [
         "devops"
       ],
@@ -287,7 +425,7 @@
     },
     {
       "id": "architecture-reviewer",
-      "path": "agents/architecture-reviewer.md",
+      "path": "agents/devops/architecture-reviewer.md",
       "domains": [
         "architecture"
       ],
@@ -301,12 +439,12 @@
         "node tools/architecture.js <yol>"
       ],
       "skills": [
-        "skills/architecture/SKILL.md"
+        "skills/devops/SKILL.md"
       ]
     },
     {
       "id": "release-engineer",
-      "path": "agents/release-engineer.md",
+      "path": "agents/devops/release-engineer.md",
       "domains": [
         "release"
       ],
@@ -320,12 +458,12 @@
         "node tools/release.js <yol>"
       ],
       "skills": [
-        "skills/release/SKILL.md"
+        "skills/devops/SKILL.md"
       ]
     },
     {
       "id": "observability-engineer",
-      "path": "agents/observability-engineer.md",
+      "path": "agents/devops/observability-engineer.md",
       "domains": [
         "observability"
       ],
@@ -339,12 +477,12 @@
         "node tools/observability.js <yol>"
       ],
       "skills": [
-        "skills/observability/SKILL.md"
+        "skills/devops/SKILL.md"
       ]
     },
     {
       "id": "performance-engineer",
-      "path": "agents/performance-engineer.md",
+      "path": "agents/devops/performance-engineer.md",
       "domains": [
         "performance"
       ],
@@ -358,12 +496,12 @@
         "node tools/performance.js <yol>"
       ],
       "skills": [
-        "skills/performance/SKILL.md"
+        "skills/devops/SKILL.md"
       ]
     },
     {
       "id": "dotnet-architect",
-      "path": "agents/dotnet-architect.md",
+      "path": "agents/code/dotnet-architect.md",
       "domains": [
         "net"
       ],
@@ -381,12 +519,12 @@
         "node tools/architecture.js <yol>"
       ],
       "skills": [
-        "skills/net/SKILL.md"
+        "skills/code/SKILL.md"
       ]
     },
     {
       "id": "reliability-reviewer",
-      "path": "agents/reliability-reviewer.md",
+      "path": "agents/qa/reliability-reviewer.md",
       "domains": [
         "ai-reliability"
       ],
@@ -400,12 +538,12 @@
         "node tools/reliability.js <yol>"
       ],
       "skills": [
-        "skills/ai-reliability/SKILL.md"
+        "skills/qa/SKILL.md"
       ]
     },
     {
       "id": "ui-ux-reviewer",
-      "path": "agents/ui-ux-reviewer.md",
+      "path": "agents/design/ui-ux-reviewer.md",
       "domains": [
         "ui-ux"
       ],
@@ -422,18 +560,115 @@
         "node tools/verify.js <yol>"
       ],
       "skills": [
-        "skills/ui-ux/SKILL.md",
-        "skills/html/design/workflow.md"
+        "skills/design/SKILL.md",
+        "skills/code/html/design/workflow.md"
+      ]
+    },
+    {
+      "id": "ui-ux-designer",
+      "path": "agents/design/ui-ux-designer.md",
+      "domains": [
+        "ui-ux",
+        "html"
+      ],
+      "tier": "standard",
+      "role": "UI/UX Designer: designs web/cross-platform interfaces, wireframes, design tokens, interaction flows, and WCAG 2.2 AA layouts.",
+      "when": [
+        "Interface design, wireframe, design system or responsive UX layout is requested"
+      ],
+      "runs": [
+        "node tools/design.js search \"<sorgu>\" --json",
+        "node tools/uiux.js <yol>"
+      ],
+      "skills": [
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "graphic-designer",
+      "path": "agents/design/graphic-designer.md",
+      "domains": [
+        "ui-ux",
+        "html"
+      ],
+      "tier": "standard",
+      "role": "Graphic Designer: owns visual identity, 60-30-10 color systems, typography pairing, hero/banner composition, iconography, and anti-slop craft.",
+      "when": [
+        "Visual identity, color palette, typography scale, hero/banner or brand aesthetics are designed"
+      ],
+      "runs": [
+        "node tools/design.js brief \"<sorgu>\" --json"
+      ],
+      "skills": [
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "product-designer",
+      "path": "agents/design/product-designer.md",
+      "domains": [
+        "ui-ux",
+        "html",
+        "project-manager"
+      ],
+      "tier": "standard",
+      "role": "Product Designer: owns user journeys, feature UX, CTA/conversion clarity, onboarding, and complete empty/loading/error states.",
+      "when": [
+        "Product flow, user journey, onboarding, or feature UX specification is designed"
+      ],
+      "runs": [
+        "node tools/ui.js <yol>"
+      ],
+      "skills": [
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "software-designer",
+      "path": "agents/design/software-designer.md",
+      "domains": [
+        "ui-ux",
+        "net"
+      ],
+      "tier": "standard",
+      "role": "Software Designer: designs desktop/ERP software UIs (.NET/WPF/XAML, WinUI, Electron), high-density grids, and keyboard-first workflows.",
+      "when": [
+        "Desktop, ERP, or WPF/XAML screen design and ergonomics are requested"
+      ],
+      "runs": [
+        "node tools/audit.js <yol> --only=xaml"
+      ],
+      "skills": [
+        "skills/design/SKILL.md"
+      ]
+    },
+    {
+      "id": "application-designer",
+      "path": "agents/design/application-designer.md",
+      "domains": [
+        "ui-ux",
+        "mobile"
+      ],
+      "tier": "standard",
+      "role": "Application Designer: designs native and cross-platform mobile/app experiences (Material 3, iOS HIG, Flutter, PWA) with touch-first ergonomics.",
+      "when": [
+        "Mobile or native/cross-platform app screen design and touch navigation are requested"
+      ],
+      "runs": [
+        "node tools/audit.js <yol> --only=mobile"
+      ],
+      "skills": [
+        "skills/design/SKILL.md"
       ]
     },
     {
       "id": "project-manager",
-      "path": "agents/project-manager.md",
+      "path": "agents/project-manager/project-manager.md",
       "domains": [
         "project-manager"
       ],
       "tier": "standard",
-      "role": "Builds docs/plan.md from plan templates, slices atomic tasks with owners and verification, enforces the 4 quality gates.",
+      "role": "Master orchestrator for the 4-stage delivery pipeline (PM -> Coder -> Tester -> Security Expert), routing Technical/Software/Web PMs and enforcing duzeltme.md closure.",
       "when": [
         "A multi-step or multi-domain task",
         "A new project, roadmap or sprint"
@@ -447,80 +682,91 @@
       ]
     },
     {
+      "id": "technical-project-manager",
+      "path": "agents/project-manager/technical-project-manager.md",
+      "domains": [
+        "project-manager",
+        "devops",
+        "architecture",
+        "backend"
+      ],
+      "tier": "standard",
+      "role": "Technical PM for architecture, API/microservices, DB migrations, DevOps, Docker/K8s, cloud, CI/CD, observability, and performance using PM -> Coder -> Tester -> Security Expert.",
+      "when": [
+        "Architecture, DevOps, cloud, CI/CD, API or database infrastructure work is planned"
+      ],
+      "runs": [
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
+        "node tools/project.js status"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "software-project-manager",
+      "path": "agents/project-manager/software-project-manager.md",
+      "domains": [
+        "project-manager",
+        "net",
+        "rust",
+        "python",
+        "polyglot",
+        "mobile"
+      ],
+      "tier": "standard",
+      "role": "Software PM for desktop/ERP (.NET/C#/WPF), Rust, Python, Go, C++/Java, and mobile apps using PM -> Coder -> Tester -> Security Expert.",
+      "when": [
+        "Desktop, ERP, mobile, CLI, or native/managed software project is planned"
+      ],
+      "runs": [
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
+        "node tools/project.js status"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "web-project-manager",
+      "path": "agents/project-manager/web-project-manager.md",
+      "domains": [
+        "project-manager",
+        "html",
+        "php",
+        "typescript",
+        "ui-ux"
+      ],
+      "tier": "standard",
+      "role": "Web PM for semantic HTML5, Bootstrap 5.3, React/Next.js/Vue/Angular, PHP/Laravel, SEO/Schema/GEO, and UI/UX web projects using PM -> Coder -> Tester -> Security Expert.",
+      "when": [
+        "Web portal, landing page, SaaS/admin panel, e-commerce or SEO/UI redesign is planned"
+      ],
+      "runs": [
+        "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
+        "node tools/project.js status"
+      ],
+      "skills": [
+        "skills/project-manager/SKILL.md"
+      ]
+    },
+    {
       "id": "rust-engineer",
-      "path": "agents/rust-engineer.md",
+      "path": "agents/code/rust-engineer.md",
       "domains": [
         "rust"
       ],
       "tier": "standard",
-      "role": "Senior Rust engineer: implements, fixes, refactors and ports Rust (tokio servers, unsafe/FFI, CLI, libraries) with layered reasoning and compiler-proven results.",
+      "role": "Unified Rust specialist: implements, fixes, ports, resolves cargo build/clippy errors, audits changes read-only, and researches crate/std APIs with compiler-proven results.",
       "when": [
-        "*.rs or Cargo.toml is written or changed",
-        "A Rust bug must be fixed or code ported to Rust"
+        "*.rs or Cargo.toml is written, changed, audited, or failing cargo check/clippy/test",
+        "A Rust bug must be fixed, code ported to Rust, or a crate/API verified"
       ],
       "runs": [
         "node tools/rust.js <yol> --cargo",
+        "cargo check -p <crate> --message-format=short",
         "node tools/verify.js <yol>",
         "node tools/lint.js <yol>"
-      ],
-      "skills": [
-        "skills/code/SKILL.md"
-      ]
-    },
-    {
-      "id": "rust-reviewer",
-      "path": "agents/rust-reviewer.md",
-      "domains": [
-        "rust"
-      ],
-      "tier": "standard",
-      "role": "Independent read-only Rust reviewer: verifies claims against code, runs the Rust gate, reports prioritized findings with evidence.",
-      "when": [
-        "A Rust change from another author or agent must be accepted or audited"
-      ],
-      "runs": [
-        "node tools/rust.js <yol> --cargo"
-      ],
-      "skills": [
-        "skills/code/SKILL.md"
-      ]
-    },
-    {
-      "id": "rust-build-resolver",
-      "path": "agents/rust-build-resolver.md",
-      "domains": [
-        "rust"
-      ],
-      "tier": "standard",
-      "role": "Rust compile/build-error specialist: fixes cargo check/clippy/test failures with minimal one-error-at-a-time changes and stops after 3 failed attempts.",
-      "when": [
-        "cargo check/clippy/test is red and the cause is not obvious",
-        "A dependency, feature or lifetime error loops"
-      ],
-      "runs": [
-        "cargo check -p <crate> --message-format=short",
-        "node tools/rust.js <yol>"
-      ],
-      "skills": [
-        "skills/code/SKILL.md"
-      ]
-    },
-    {
-      "id": "rust-researcher",
-      "path": "agents/rust-researcher.md",
-      "domains": [
-        "rust"
-      ],
-      "tier": "standard",
-      "role": "Read-only Rust documentation researcher: looks up the real API/version/features of a crate or std item (local registry source, docs.rs, crates.io, RustSec) so code never guesses.",
-      "when": [
-        "An unfamiliar crate or API will be used",
-        "A method or feature flag 'should exist' but is unverified",
-        "A dependency must be chosen"
-      ],
-      "runs": [
-        "web_fetch docs.rs / crates.io / rustsec.org",
-        "cargo tree -e features -i <crate>"
       ],
       "skills": [
         "skills/code/SKILL.md"
@@ -548,7 +794,9 @@
       "module": "code/php/php-expert.md",
       "protocol": "php",
       "rules": [
-        "rules/php.md"
+        "rules/code/php.md",
+        "rules/code/laravel.md",
+        "rules/code/security.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -592,7 +840,7 @@
       "module": "code/net/csharp-expert.md",
       "protocol": "net",
       "rules": [
-        "rules/net.md"
+        "rules/code/net.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -614,7 +862,7 @@
     },
     {
       "id": "html",
-      "skill": "skills/html/SKILL.md",
+      "skill": "skills/code/SKILL.md",
       "agent": "frontend-developer",
       "commands": [
         "/html",
@@ -649,12 +897,13 @@
         "premium-web-art-director",
         "seotools"
       ],
-      "module": "html/frontend-web-expert.md",
+      "module": "code/html/frontend-web-expert.md",
       "protocol": "html",
       "rules": [
-        "rules/html.md",
-        "rules/seo.md",
-        "rules/design.md"
+        "rules/code/html.md",
+        "rules/code/seo.md",
+        "rules/design/design.md",
+        "rules/code/html-templates.md"
       ],
       "tools": [
         "tools/ui.js",
@@ -688,7 +937,7 @@
     },
     {
       "id": "mobile",
-      "skill": "skills/mobile/SKILL.md",
+      "skill": "skills/code/SKILL.md",
       "agent": "mobile-engineer",
       "commands": [
         "/mobile"
@@ -707,10 +956,10 @@
         "mobil",
         "flutter"
       ],
-      "module": "mobile/android-apk.md",
+      "module": "code/mobile/android-apk.md",
       "protocol": "mobile",
       "rules": [
-        "rules/mobile.md"
+        "rules/code/mobile.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -770,7 +1019,9 @@
       "module": "code/backend/backend-api-expert.md",
       "protocol": "backend",
       "rules": [
-        "rules/backend.md"
+        "rules/code/backend.md",
+        "rules/code/rest.md",
+        "rules/code/graphql.md"
       ],
       "tools": [
         "tools/audit.js",
@@ -797,11 +1048,11 @@
       "skill": "skills/code/SKILL.md",
       "agent": "developer",
       "commands": [
-        "/python",
-        "/py"
+        "/python"
       ],
       "aliases": [
         "python",
+        "py",
         "django",
         "fastapi",
         "flask",
@@ -812,7 +1063,8 @@
       "module": "code/python/python-expert.md",
       "protocol": "python",
       "rules": [
-        "rules/python.md"
+        "rules/code/python.md",
+        "rules/code/django.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -856,7 +1108,11 @@
       "module": "code/typescript/gotchas.md",
       "protocol": "ts",
       "rules": [
-        "rules/typescript.md"
+        "rules/code/typescript.md",
+        "rules/code/react.md",
+        "rules/code/nextjs.md",
+        "rules/code/vue.md",
+        "rules/code/angular.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -904,7 +1160,10 @@
         ".java": "code/polyglot/java.md"
       },
       "rules": [
-        "rules/polyglot.md"
+        "rules/code/polyglot.md",
+        "rules/code/rails.md",
+        "rules/code/clean-code.md",
+        "rules/code/solid.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -952,7 +1211,7 @@
       "module": "code/rust/rust-expert.md",
       "protocol": "rust",
       "rules": [
-        "rules/rust.md"
+        "rules/code/rust.md"
       ],
       "tools": [
         "tools/rust.js",
@@ -1000,7 +1259,13 @@
       "module": "devops/standards.md",
       "protocol": "devops",
       "rules": [
-        "rules/devops.md"
+        "rules/devops/devops.md",
+        "rules/devops/docker.md",
+        "rules/devops/kubernetes.md",
+        "rules/devops/terraform.md",
+        "rules/devops/aws.md",
+        "rules/devops/github-actions.md",
+        "rules/devops/gitlab-ci.md"
       ],
       "tools": [
         "tools/scan.js",
@@ -1044,7 +1309,11 @@
       ],
       "module": "qa/discipline/zero-error-doctrine.md",
       "rules": [
-        "rules/qa.md"
+        "rules/qa/qa.md",
+        "rules/qa/jest.md",
+        "rules/qa/cypress.md",
+        "rules/qa/playwright.md",
+        "rules/qa/pytest.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -1075,11 +1344,11 @@
       "commands": [
         "/project-manager",
         "/auto",
-        "/pm",
         "/safe",
         "/suite"
       ],
       "aliases": [
+        "pm",
         "sprint",
         "roadmap",
         "yol haritasi",
@@ -1087,7 +1356,8 @@
       ],
       "module": "project-manager/standards.md",
       "rules": [
-        "rules/system.md"
+        "rules/project-manager/system.md",
+        "rules/project-manager/context-handoff.md"
       ],
       "tools": [
         "tools/project.js"
@@ -1104,7 +1374,7 @@
     },
     {
       "id": "architecture",
-      "skill": "skills/architecture/SKILL.md",
+      "skill": "skills/devops/SKILL.md",
       "agent": "architecture-reviewer",
       "commands": [
         "/architecture"
@@ -1118,9 +1388,9 @@
         "circular dependency",
         "modular monolith"
       ],
-      "module": "architecture/SKILL.md",
+      "module": "devops/architecture/architecture.md",
       "rules": [
-        "rules/architecture.md"
+        "rules/devops/architecture.md"
       ],
       "tools": [
         "tools/architecture.js"
@@ -1138,7 +1408,7 @@
     },
     {
       "id": "release",
-      "skill": "skills/release/SKILL.md",
+      "skill": "skills/devops/SKILL.md",
       "agent": "release-engineer",
       "commands": [
         "/release"
@@ -1153,9 +1423,9 @@
         "provenance",
         "rollback"
       ],
-      "module": "release/SKILL.md",
+      "module": "devops/release/release.md",
       "rules": [
-        "rules/release.md"
+        "rules/devops/release.md"
       ],
       "tools": [
         "tools/release.js",
@@ -1176,7 +1446,7 @@
     },
     {
       "id": "observability",
-      "skill": "skills/observability/SKILL.md",
+      "skill": "skills/devops/SKILL.md",
       "agent": "observability-engineer",
       "commands": [
         "/observability"
@@ -1191,9 +1461,9 @@
         "health endpoint",
         "slo"
       ],
-      "module": "observability/SKILL.md",
+      "module": "devops/observability/observability.md",
       "rules": [
-        "rules/observability.md"
+        "rules/devops/observability.md"
       ],
       "tools": [
         "tools/observability.js",
@@ -1214,7 +1484,7 @@
     },
     {
       "id": "performance",
-      "skill": "skills/performance/SKILL.md",
+      "skill": "skills/devops/SKILL.md",
       "agent": "performance-engineer",
       "commands": [
         "/performance"
@@ -1229,9 +1499,9 @@
         "benchmark",
         "k6"
       ],
-      "module": "performance/SKILL.md",
+      "module": "devops/performance/performance.md",
       "rules": [
-        "rules/performance.md"
+        "rules/devops/performance.md"
       ],
       "tools": [
         "tools/performance.js",
@@ -1253,7 +1523,7 @@
     },
     {
       "id": "ai-reliability",
-      "skill": "skills/ai-reliability/SKILL.md",
+      "skill": "skills/qa/SKILL.md",
       "agent": "reliability-reviewer",
       "commands": [
         "/ai-reliability"
@@ -1267,9 +1537,9 @@
         "prompt injection",
         "hata önleme"
       ],
-      "module": "ai-reliability/SKILL.md",
+      "module": "qa/ai-reliability/ai-reliability.md",
       "rules": [
-        "rules/ai-reliability.md"
+        "rules/qa/ai-reliability.md"
       ],
       "tools": [
         "tools/reliability.js"
@@ -1287,7 +1557,7 @@
     },
     {
       "id": "ui-ux",
-      "skill": "skills/ui-ux/SKILL.md",
+      "skill": "skills/design/SKILL.md",
       "agent": "ui-ux-reviewer",
       "commands": [
         "/ui-ux"
@@ -1308,9 +1578,9 @@
         "compose ui",
         "swiftui"
       ],
-      "module": "ui-ux/design-system.md",
+      "module": "design/ui-ux/design-system.md",
       "rules": [
-        "rules/ui-ux.md"
+        "rules/design/ui-ux.md"
       ],
       "tools": [
         "tools/uiux.js",
@@ -1369,7 +1639,7 @@
       "lead": "frontend-developer",
       "support": [],
       "modules": [
-        "html/premium-web-art-director/SKILL.md"
+        "code/html/premium-web-art-director/SKILL.md"
       ],
       "tools": [
         "node tools/ui.js <yol>",
@@ -1490,7 +1760,7 @@
       "lead": "seo-expert",
       "support": [],
       "modules": [
-        "html/seo-expert.md"
+        "code/html/seo-expert.md"
       ],
       "ruleHints": [
         "seo"
@@ -1789,7 +2059,7 @@
       "lead": "writer",
       "support": [],
       "modules": [
-        "html/technical-writer.md"
+        "code/html/technical-writer.md"
       ],
       "tools": [],
       "plan": {
@@ -1817,7 +2087,7 @@
       "lead": "writer",
       "support": [],
       "modules": [
-        "html/content-editor-expert.md"
+        "code/html/content-editor-expert.md"
       ],
       "tools": [
         "node tools/ui.js --only content <yol>"
@@ -2046,7 +2316,7 @@
         "reliability-reviewer"
       ],
       "modules": [
-        "architecture/SKILL.md"
+        "devops/architecture/architecture.md"
       ],
       "tools": [
         "node tools/architecture.js <yol>"
@@ -2083,7 +2353,7 @@
         "zero-error-verifier"
       ],
       "modules": [
-        "release/SKILL.md"
+        "devops/release/release.md"
       ],
       "tools": [
         "node tools/release.js <yol>",
@@ -2118,7 +2388,7 @@
         "security-expert"
       ],
       "modules": [
-        "observability/SKILL.md"
+        "devops/observability/observability.md"
       ],
       "tools": [
         "node tools/observability.js <yol>"
@@ -2154,7 +2424,7 @@
         "backend-developer"
       ],
       "modules": [
-        "performance/SKILL.md"
+        "devops/performance/performance.md"
       ],
       "tools": [
         "node tools/performance.js <yol>"
@@ -2188,7 +2458,7 @@
         "security-expert"
       ],
       "modules": [
-        "ai-reliability/SKILL.md"
+        "qa/ai-reliability/ai-reliability.md"
       ],
       "tools": [
         "node tools/reliability.js <yol>"
@@ -2231,7 +2501,7 @@
         "reliability-reviewer"
       ],
       "modules": [
-        "ui-ux/SKILL.md"
+        "design/ui-ux/SKILL.md"
       ],
       "tools": [
         "node tools/uiux.js <yol>",

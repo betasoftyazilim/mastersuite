@@ -149,7 +149,20 @@ const S = (props, required = []) => ({ type: 'object', properties: props, ...(re
 const str = (description) => ({ type: 'string', description });
 const RO = { readOnlyHint: true };
 const RW = { destructiveHint: true };
-const DOMAINS = ['php', 'python', 'typescript', 'net', 'mobile', 'backend', 'devops', 'html', 'seo', 'ui-ux', 'system', 'core'];
+const RULE_SUBDIRS = ['', 'code', 'design', 'devops', 'qa', 'project-manager'];
+function resolveRuleFile(domain) {
+  for (const sub of RULE_SUBDIRS) {
+    const f = sub ? path.join(ROOT_DIR, 'rules', sub, `${domain}.md`) : path.join(ROOT_DIR, 'rules', `${domain}.md`);
+    if (fs.existsSync(f)) return f;
+  }
+  return null;
+}
+const DOMAINS = [
+  'php', 'python', 'typescript', 'net', 'mobile', 'backend', 'devops', 'html', 'seo', 'ui-ux', 'system', 'core',
+  'react', 'nextjs', 'vue', 'angular', 'laravel', 'django', 'rails',
+  'docker', 'kubernetes', 'terraform', 'aws', 'graphql', 'rest',
+  'jest', 'cypress', 'playwright', 'pytest', 'github-actions', 'gitlab-ci', 'clean-code', 'solid',
+];
 
 const BUILTIN = [
   { name: 'route_task', description: 'FIRST CALL for any task: dispatch card (intent, agents, one rule file, tools, plan mode).', annotations: RO,
@@ -170,8 +183,8 @@ const BUILTIN = [
   { name: 'project_status', description: 'Compact status from docs/plan.md, docs/devir.md, directives and profile.', annotations: RO,
     inputSchema: S({ project: str('Project dir (default cwd)') }), run: (a) => P.status(projArg(a.project)) },
   { name: 'get_domain_guidance', description: 'Return one rulebook (rules/<domain>.md); "core" is already loaded.', annotations: RO,
-    inputSchema: S({ domain: { type: 'string', enum: DOMAINS } }, ['domain']),
-    run: (a) => { if (!DOMAINS.includes(a.domain)) throw new Error(`Geçersiz argüman: domain şunlardan biri olmalı: ${DOMAINS.join(', ')}`); const f = path.join(ROOT_DIR, 'rules', `${a.domain}.md`); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : `Kural dosyası yok: rules/${a.domain}.md`; } },
+    inputSchema: S({ domain: str('Rulebook id') }, ['domain']),
+    run: (a) => { if (!DOMAINS.includes(a.domain)) throw new Error(`Geçersiz argüman: domain şunlardan biri olmalı: ${DOMAINS.join(', ')}`); const f = resolveRuleFile(a.domain); return f ? fs.readFileSync(f, 'utf8') : `Kural dosyası yok: rules/${a.domain}.md`; } },
   { name: 'validate_agent_skill', description: 'Read-only Agent Skills reference validation; does not execute bundled scripts.', annotations: RO,
     inputSchema: S({ path: str('Skill directory or SKILL.md') }, ['path']), run: (a, signal) => runTool('agent-skills.js', ['validate', pathArg(a.path)], null, { signal, reportErrors: true }) },
   { name: 'verify_code', description: 'Compile/lint/type-check files (auto language) + BOM check; may build (bin/obj).', annotations: { destructiveHint: false, idempotentHint: true },
@@ -223,7 +236,7 @@ const BUILTIN = [
 const MODULE_HANDLERS = new Map();
 const MODULE_TOOLS = [];
 const CLEANUPS = [];
-for (const mod of ['fs_tools', 'shell_tools', 'web_tools', 'browser_tools', 'agent_browser_tools', 'dev_tools', 'learn_tools']) {
+for (const mod of ['fs_tools', 'shell_tools', 'web_tools', 'browser_tools', 'agent_browser_tools', 'dev_tools', 'integrations_tools', 'learn_tools']) {
   try {
     const m = require(path.join(TOOLS_DIR, 'mcp', mod));
     for (const t of m.tools) {

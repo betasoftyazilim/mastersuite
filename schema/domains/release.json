@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "release",
-  "skill": "skills/release/SKILL.md",
+  "skill": "skills/devops/SKILL.md",
   "description": "Release readiness, package integrity, SBOM/provenance, dependency risk and rollback evidence.",
   "layers": [
     { "id": "preflight", "responsibility": "Version, changelog, secrets and regression evidence", "owns": ["CHANGELOG*", "HISTORY*", "release/**", ".github/workflows/**"] },

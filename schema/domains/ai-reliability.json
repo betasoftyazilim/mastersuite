@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "ai-reliability",
-  "skill": "skills/ai-reliability/SKILL.md",
+  "skill": "skills/qa/SKILL.md",
   "description": "Evidence-first reasoning, uncertainty calibration, least privilege and prompt-injection resistance.",
   "layers": [
     { "id": "evidence", "responsibility": "Facts, assumptions, claims and verification scope", "owns": ["rules/**", "agents/**", "skills/**", "schema/**"] },

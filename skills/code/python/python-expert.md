@@ -1,6 +1,6 @@
 ---
 name: python-expert
-description: Deep, gotcha-specific correctness and safety rules for Python (3.12+ baseline, see rules/python.md) — mutable defaults, async/threading pitfalls, resource handling, typing, packaging. Use when writing, editing, or reviewing any .py file.
+description: Deep, gotcha-specific correctness and safety rules for Python (3.12+ baseline, see rules/code/python.md) — mutable defaults, async/threading pitfalls, resource handling, typing, packaging. Use when writing, editing, or reviewing any .py file.
 ---
 
 # Python Expert

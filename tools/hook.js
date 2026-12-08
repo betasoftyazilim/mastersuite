@@ -30,7 +30,7 @@ const ROOT = path.resolve(__dirname, '..');
 const MAX_TOTAL = 9000;
 const STATE_DIR = path.join(os.tmpdir(), 'master-suite');
 // rule files that apply to a subset of the domain's extensions (seo.md is for pages, not for .css/.vue/.svelte)
-const RULE_ONLY_FOR = { 'rules/seo.md': ['.html', '.htm', '.twig', '.blade.php'] };
+const RULE_ONLY_FOR = { 'rules/code/seo.md': ['.html', '.htm', '.twig', '.blade.php'], 'rules/code/html-templates.md': ['.html', '.htm', '.twig', '.blade.php'] };
 
 function readStdin() {
   try { return JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch { return {}; }
@@ -79,7 +79,7 @@ function rulesForFile(file, orch) {
 }
 
 // HTML written or emitted from any other language (PHP templates, JS/TS template strings, JSX/Vue, Python/Go/C# views ...):
-// when the touched file holds real HTML markup, rules/html.md applies there too. Two or more tags avoid generic-type false positives.
+// when the touched file holds real HTML markup, rules/code/html.md applies there too. Two or more tags avoid generic-type false positives.
 const HTML_TAG = /<\/?(?:html|head|body|div|span|p|a|ul|ol|li|table|thead|tbody|tr|td|th|form|input|label|select|option|textarea|button|h[1-6]|section|article|nav|header|footer|main|img|script|style|link|meta|iframe)(?=[\s>\/])/gi;
 function containsHtml(file) {
   try {
@@ -194,7 +194,7 @@ function post(input) {
   if (!isInside(abs, ROOT)) {
     const hit = rulesForFile(abs, loadOrchestration());
     if (hit) {
-      if (!hit.rules.includes('rules/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/html.md')) && containsHtml(abs)) hit.rules.push('rules/html.md');
+      if (!hit.rules.includes('rules/code/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/code/html.md')) && containsHtml(abs)) hit.rules.push('rules/code/html.md');
       const sid = input.session_id;
       for (const rel of hit.rules) {
         if (fs.existsSync(flagFile(sid, rel))) continue;
@@ -241,7 +241,7 @@ function graphifyBin() {
 
 function graphifyStart(cwd) {
   if (process.env.MASTER_SUITE_GRAPHIFY === '0') return '';
-  if (cwd === os.homedir() || cwd === path.parse(cwd).root) return '';
+  if (cwd === os.homedir() || cwd === path.parse(cwd).root || path.resolve(cwd).toLowerCase() === path.resolve(ROOT).toLowerCase()) return '';
   const bin = graphifyBin();
   if (!bin) return '';
   const graph = path.join(cwd, 'graphify-out', 'graph.json');

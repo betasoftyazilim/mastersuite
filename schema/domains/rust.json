@@ -46,17 +46,17 @@
       "agent": "rust-engineer",
       "responsibility": "Implements, fixes, refactors and ports Rust with layered reasoning and compiler-proven results.",
       "how": [
-        "Read rules/rust.md and code/rust/rust-expert.md only",
+        "Read rules/code/rust.md and code/rust/rust-expert.md only",
         "node tools/rust.js <yol> --cargo",
         "Report the literal output"
       ]
     },
     {
       "id": "rust-reviewer",
-      "agent": "rust-reviewer",
+      "agent": "rust-engineer",
       "responsibility": "Independent read-only audit of Rust changes and of the author's claims.",
       "how": [
-        "Read rules/rust.md and code/rust/review.md",
+        "Read rules/code/rust.md and code/rust/review.md",
         "Rebuild in a separate target dir",
         "node tools/rust.js <yol> --cargo",
         "Report verdict with file:line evidence"
@@ -64,17 +64,17 @@
     },
     {
       "id": "rust-build-resolver",
-      "agent": "rust-build-resolver",
+      "agent": "rust-engineer",
       "responsibility": "Fixes red cargo check/clippy/test with minimal one-error-at-a-time changes; stops after 3 failed attempts.",
       "how": [
-        "Read rules/rust.md and code/rust/build-fix.md only",
+        "Read rules/code/rust.md and code/rust/build-fix.md only",
         "cargo check -p <crate> --message-format=short",
         "Report the literal final command output"
       ]
     },
     {
       "id": "rust-researcher",
-      "agent": "rust-researcher",
+      "agent": "rust-engineer",
       "responsibility": "Read-only lookup of real crate/std APIs, versions, features and advisories before code uses them.",
       "how": [
         "Local registry source and Cargo.lock first, docs.rs/crates.io/rustsec second",

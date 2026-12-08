@@ -5,7 +5,7 @@ description: Prioritized Rust rule index (26 categories, impact-ordered) with th
 
 # Rust idioms index (impact-ordered)
 
-> Distilled (own words) from rust-skills (265 rules), rewrite-rs skills, Rust API Guidelines, Rust Performance Book, Effective Rust. Governed by `rules/rust.md`. Work top-down: a CRITICAL violation outranks any number of LOW ones. Each category ends in the command that checks it.
+> Distilled (own words) from rust-skills (265 rules), rewrite-rs skills, Rust API Guidelines, Rust Performance Book, Effective Rust. Governed by `rules/code/rust.md`. Work top-down: a CRITICAL violation outranks any number of LOW ones. Each category ends in the command that checks it.
 
 ## CRITICAL
 **1. Ownership** — borrow before clone; accept `&[T]`/`&str`/`&Path`, not `&Vec`/`&String`/`&PathBuf`; `Cow` for sometimes-owned; `Arc` across threads, `Rc` single-thread; `RefCell` only single-thread and never across a call that may re-enter; `Copy` only for small plain data; move big values or `Box` them; rely on lifetime elision, write explicit lifetimes only for 2+ references. *Check:* `cargo clippy` (`needless_pass_by_value`, `ptr_arg`, `redundant_clone`).

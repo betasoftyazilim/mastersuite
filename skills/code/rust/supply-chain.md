@@ -5,7 +5,7 @@ description: Audit and gate a Rust dependency tree — RustSec advisories, licen
 
 # Rust supply chain
 
-> Governed by `rules/rust.md`. Idea: an audit that ends in a list of advisory IDs did the easy half; every finding must end in a **decision** (upgrade · replace · vendor · accept with a written reason and an expiry date).
+> Governed by `rules/code/rust.md`. Idea: an audit that ends in a list of advisory IDs did the easy half; every finding must end in a **decision** (upgrade · replace · vendor · accept with a written reason and an expiry date).
 
 ## 1. Source of truth
 `Cargo.lock` is what is actually built (not the ranges in `Cargo.toml`). MSRV comes from `rust-version`; a "fix" that bumps a dependency past the MSRV is not a fix.

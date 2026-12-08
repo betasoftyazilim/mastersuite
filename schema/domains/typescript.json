@@ -26,7 +26,7 @@
       "agent": "developer",
       "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
       "how": [
-        "Read code/typescript/gotchas.md and rules/typescript.md only",
+        "Read code/typescript/gotchas.md and rules/code/typescript.md only",
         "npx tsc --noEmit",
         "node tools/verify.js <yol>",
         "node tools/lint.js <yol> --only=eslint,biome",

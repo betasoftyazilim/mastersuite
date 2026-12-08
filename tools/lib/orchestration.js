@@ -296,7 +296,7 @@ function route({ task = '', paths = [], project = null } = {}) {
   const taskText = fold(task);
   const metadataOnly = /\b(?:seo|meta|canonical|sitemap|robots|json-ld)[a-z]*\b/.test(taskText) && !/\b(?:tasarla|tasarim|yeniden|redesign|layout|stil|gorsel|theme|tema)[a-z]*\b/.test(taskText);
   if (webSurface && !metadataOnly && ['ui-build', 'new-feature'].includes(intent.id)) {
-    const artDirector = 'html/premium-web-art-director/SKILL.md';
+    const artDirector = 'code/html/premium-web-art-director/SKILL.md';
     if (!modules.includes(artDirector)) modules.unshift(artDirector);
   }
   if (intent.protocols) {
@@ -328,9 +328,9 @@ function route({ task = '', paths = [], project = null } = {}) {
   }
 
   // Shared design rules apply only to web design/review routes.
-  if (webSurface && !metadataOnly && modules.some(m => m === 'html/premium-web-art-director/SKILL.md' || m.startsWith('html/design/') || (intent.id === 'ui-ux-audit' && m === 'ui-ux/SKILL.md'))) {
-    if (!rules.includes('rules/design.md')) rules.push('rules/design.md');
-    if (intent.id === 'ui-ux-audit' && !modules.includes('html/design/review.md')) modules.push('html/design/review.md');
+  if (webSurface && !metadataOnly && modules.some(m => m === 'code/html/premium-web-art-director/SKILL.md' || m.startsWith('code/html/design/') || (intent.id === 'ui-ux-audit' && m === 'design/ui-ux/SKILL.md'))) {
+    if (!rules.includes('rules/design/design.md')) rules.push('rules/design/design.md');
+    if (intent.id === 'ui-ux-audit' && !modules.includes('code/html/design/review.md')) modules.push('code/html/design/review.md');
   }
 
   // tools and verification

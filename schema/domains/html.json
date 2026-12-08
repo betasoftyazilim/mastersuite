@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "html",
-  "skill": "skills/html/SKILL.md",
+  "skill": "skills/code/SKILL.md",
   "description": "HTML, Bootstrap 5.3, Alpine.js, WCAG 2.2 AA, SEO Engine V3.0, Schema.org.",
   "layers": [
     {
@@ -64,8 +64,8 @@
       "agent": "frontend-developer",
       "responsibility": "Semantic HTML5, Bootstrap 5.3 + Alpine.js, responsive UI, WCAG 2.2 AA, clean W3C export.",
       "how": [
-        "Read skills/html/design/workflow.md; use node tools/design.js brief/search for relevant local design decisions",
-        "Read the routed HTML module and rules/html.md; web page/component creation and redesign automatically load html/premium-web-art-director/SKILL.md without a command",
+        "Read skills/code/html/design/workflow.md; use node tools/design.js brief/search for relevant local design decisions",
+        "Read the routed HTML module and rules/code/html.md; web page/component creation and redesign automatically load html/premium-web-art-director/SKILL.md without a command",
         "node tools/ui.js <yol>",
         "node tools/uiux.js <yol>",
         "node tools/seo.js <dosya> --only headings,dom",

@@ -1,11 +1,16 @@
 ---
 name: qa
 description: Tests, verification, debugging, bug hunting, review, simplification, MCP/skill building; per-language test protocols.
-command: "/qa, /hunt, /mcp, /test, /verify"
+command: "/qa, /ai-reliability, /hunt, /mcp, /test, /verify"
 agents:
-  - "agents/qa-engineer.md"
-  - "agents/zero-error-verifier.md"
-  - "agents/polyglot-code-reviewer.md"
+  - "agents/qa/qa-engineer.md"
+  - "agents/qa/software-tester.md"
+  - "agents/qa/ux-researcher.md"
+  - "agents/qa/ui-tester.md"
+  - "agents/qa/seo-auditor.md"
+  - "agents/qa/zero-error-verifier.md"
+  - "agents/qa/polyglot-code-reviewer.md"
+  - "agents/qa/reliability-reviewer.md"
 schema: "schema/orchestration.json"
 ---
 
@@ -27,6 +32,7 @@ schema: "schema/orchestration.json"
 | Önemli karar / riskli değişiklik | Taze bağlamda karşı inceleme | [doubt-driven-development](discipline/doubt-driven-development.md) |
 | Çalışıyor ama karmaşık | Davranışı değiştirmeden sadeleştir | [code-simplification](discipline/code-simplification.md) |
 | MCP sunucusu / yeni skill yazmak | Rehbere uy | [mcp-builder](meta/mcp-builder.md), [skill-creator](meta/skill-creator.md) |
+| AI güvenilirlik & kanıt kapısı | Belirsizlik etiketi ve doğrulama disiplini | [ai-reliability](ai-reliability/ai-reliability.md), [verification-before-completion](verification-before-completion/verification-before-completion.md) |
 
 ## Temel kurallar (Iron Law)
 - **Kanıtsız tamamlandı yok:** test/derleme/çalıştırma çıktısı sunulmadan görev bitmiş sayılmaz; çıktı özetlenmez, aynen aktarılır.

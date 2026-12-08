@@ -4,6 +4,7 @@
  *  - repomix_pack: Repository packer for AI context (repomix)
  *  - context7_docs: Live, version-accurate library documentation (Context7 API)
  *  - skills_discover: Search reusable agent skills (vercel-labs/skills)
+ *  - rea_run: Reverse engineer binaries, JS/Electron apps, .NET assemblies, APKs, archives & websites (rea-agents)
  */
 
 'use strict';
@@ -53,6 +54,38 @@ async function execCli(binName, args, cwd) {
     const out = [err.stdout, err.stderr, err.message].filter((s) => s && String(s).trim()).join('\n').trim();
     return { ok: false, output: out || `${binName} çalıştırılamadı.` };
   }
+}
+
+function resolveReaEntry() {
+  const npmDir = process.env.APPDATA
+    ? path.join(process.env.APPDATA, 'npm')
+    : path.join(os.homedir(), 'AppData', 'Roaming', 'npm');
+  const candidates = [
+    path.join(npmDir, 'node_modules', 'rea-agents', 'scripts', 'rea.mjs'),
+    '/usr/local/lib/node_modules/rea-agents/scripts/rea.mjs',
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+async function execRea(cliArgs, cwd) {
+  const entry = resolveReaEntry();
+  if (entry) {
+    try {
+      const { stdout, stderr } = await execFileAsync(process.execPath, [entry, ...cliArgs.map(String)], {
+        cwd: cwd || process.cwd(),
+        encoding: 'utf8',
+        timeout: 120000,
+        maxBuffer: 16 * 1024 * 1024,
+        windowsHide: true,
+      });
+      const out = [stdout, stderr].filter((s) => s && s.trim()).join('\n').trim();
+      return { ok: true, output: out || '(çıktı yok)' };
+    } catch (err) {
+      const out = [err.stdout, err.stderr, err.message].filter((s) => s && String(s).trim()).join('\n').trim();
+      return { ok: false, output: out || 'rea çalıştırılamadı.' };
+    }
+  }
+  return execCli('rea', cliArgs, cwd);
 }
 
 const S = (properties, required = []) => ({ type: 'object', properties, ...(required.length ? { required } : {}) });
@@ -156,6 +189,35 @@ const tools = [
     inputSchema: S({ query: str('Keyword to search (e.g. "react", "seo", "testing")') }, ['query']),
     handler: async (a) => {
       const r = await execCli('skills', ['find', a.query]);
+      return r.ok ? text(truncate(r.output)) : fail(truncate(r.output));
+    },
+  },
+  {
+    name: 'rea_run',
+    description: 'Reverse engineer binaries, JS/Electron, .NET, APKs & archives via REA CLI.',
+    annotations: { readOnlyHint: true, openWorldHint: true },
+    inputSchema: S({
+      command: str('REA subcommand'),
+      target: str('File, dir, or URL'),
+      args: { type: 'array', items: { type: 'string' } },
+      cwd: str('Working dir'),
+    }, ['command']),
+    handler: async (a) => {
+      const cmd = String(a.command || '').trim();
+      if (!/^(?:[a-z0-9][a-z0-9-]*|--version|--help)$/i.test(cmd)) {
+        return fail(`Geçersiz REA komutu: ${cmd}`);
+      }
+      const cliArgs = [cmd];
+      if (a.target) {
+        const t = String(a.target).trim();
+        const isUrl = /^https?:\/\//i.test(t);
+        cliArgs.push(isUrl || t === '-' ? t : resolvePath(t));
+      }
+      if (Array.isArray(a.args)) {
+        for (const item of a.args) cliArgs.push(String(item));
+      }
+      const workDir = a.cwd ? resolvePath(a.cwd) : process.cwd();
+      const r = await execRea(cliArgs, workDir);
       return r.ok ? text(truncate(r.output)) : fail(truncate(r.output));
     },
   },

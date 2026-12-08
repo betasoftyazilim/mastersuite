@@ -26,7 +26,7 @@
       "agent": "backend-developer",
       "responsibility": "API/IPC contracts, service layer, 3NF schemas, indexes, two-step migrations, query tuning.",
       "how": [
-        "Read code/backend/backend-api-expert.md and rules/backend.md only",
+        "Read code/backend/backend-api-expert.md and rules/code/backend.md only",
         "node tools/audit.js <yol> --only=sql",
         "node tools/scan.js <yol>",
         "node tools/verify.js <yol>",

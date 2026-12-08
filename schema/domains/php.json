@@ -26,7 +26,7 @@
       "agent": "developer",
       "responsibility": "Implements and fixes PHP, Python, TypeScript/JS, C#/.NET and C++/Go/Java/Rust code; verifies with each language's own tools.",
       "how": [
-        "Read code/php/php-expert.md and rules/php.md only",
+        "Read code/php/php-expert.md and rules/code/php.md only",
         "node tools/bom.js --fix <dosya>",
         "php -l <dosya>",
         "node tools/verify.js <yol>",

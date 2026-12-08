@@ -5,7 +5,7 @@ description: Port C, C++, Python, Go or JavaScript/TypeScript code to idiomatic 
 
 # Rust Port
 
-> Rules: `rules/rust.md`. Goal: same observable behavior, idiomatic Rust, proof by shared tests. Never translate line by line.
+> Rules: `rules/code/rust.md`. Goal: same observable behavior, idiomatic Rust, proof by shared tests. Never translate line by line.
 
 ## Procedure
 1. **Inventory the source:** public surface (functions, CLI flags, protocols, file formats, env vars), side effects (IO, time, randomness, globals), error behavior (exit codes, messages), performance-critical paths, third-party deps (find the Rust equivalent, §Crate map).

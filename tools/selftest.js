@@ -72,22 +72,22 @@ function hookTests(check) {
 
   const SID = 'ht' + process.pid;
   let r = run('post', { session_id: SID, tool_name: 'Read', cwd: T, tool_input: { file_path: path.join(T, 'a.php') } });
-  check('Read .php -> PostToolUse + php.md yüklenir', r.event === 'PostToolUse' && r.ctx.includes('rules/php.md') && r.ctx.length > 1000, r.out.slice(0, 100));
+  check('Read .php -> PostToolUse + php.md yüklenir', r.event === 'PostToolUse' && r.ctx.includes('rules/code/php.md') && r.ctx.length > 1000, r.out.slice(0, 100));
   check('Read BOM silmez (yalnız Edit/Write)', fs.readFileSync(path.join(T, 'a.php'))[0] === 0xef);
-  check('php.md yalnız php (net/python karışmaz)', !r.ctx.includes('rules/net.md') && !r.ctx.includes('rules/python.md'));
+  check('php.md yalnız php (net/python karışmaz)', !r.ctx.includes('rules/code/net.md') && !r.ctx.includes('rules/code/python.md'));
 
   r = run('post', { session_id: SID, tool_name: 'Write', cwd: T, tool_input: { file_path: path.join(T, 'a.php') } });
   check('Write -> BOM silinir ve bildirilir', fs.readFileSync(path.join(T, 'a.php'))[0] === 0x3c && /BOM removed/.test(r.ctx), r.out.slice(0, 120));
   check('aynı oturumda php.md ikinci kez gelmez', !r.ctx.includes('loaded once'), r.ctx.slice(0, 120));
 
   r = run('post', { session_id: SID, tool_name: 'mcp__plugin_master-suite_master-suite__fs_read', tool_input: { path: path.join(T, 'b.cs') } });
-  check('MCP fs_read .cs -> net.md', r.ctx.includes('rules/net.md'), r.out.slice(0, 100));
+  check('MCP fs_read .cs -> net.md', r.ctx.includes('rules/code/net.md'), r.out.slice(0, 100));
 
   r = run('post', { session_id: SID, tool_name: 'Read', tool_input: { file_path: path.join(T, 'notes.txt') } });
   check('.txt -> sessiz', r.out === '' && r.code === 0);
 
   r = run('post', { session_id: 'baska' + process.pid, tool_name: 'Edit', tool_input: { file_path: path.join(T, 'c.php') } });
-  check('yeni oturum php.md yeniden yükler', r.ctx.includes('rules/php.md'), r.out.slice(0, 100));
+  check('yeni oturum php.md yeniden yükler', r.ctx.includes('rules/code/php.md'), r.out.slice(0, 100));
 
   r = run('post', null, 'garbage');
   check('bozuk stdin -> sessiz, çıkış 0', r.out === '' && r.code === 0);
@@ -188,7 +188,7 @@ const web = http.createServer((req, res) => {
   try {
   console.log('== yönlendirme ve proje hafızası ==');
   let r = await call('route_task', { task: 'PHP login sayfasındaki hatayı düzelt' });
-  check('route_task fix-bug + developer', r.txt.includes('intent=fix-bug') && /Lead: (master-suite:)?developer\b/.test(r.txt) && r.txt.includes('rules/php.md'), r.txt);
+  check('route_task fix-bug + developer', r.txt.includes('intent=fix-bug') && /Lead: (master-suite:)?developer\b/.test(r.txt) && r.txt.includes('rules/code/php.md'), r.txt);
   check('route_task kartı kısa (<= 22 satır, < 1800 karakter)', r.txt.split('\n').length <= 22 && r.txt.length < 1800, r.txt.length);
   r = await call('route_task', { task: 'seo taraması yap https://example.com' });
   check('route_task seo-audit + seo-expert, URL devops tetiklemez', r.txt.includes('intent=seo-audit') && r.txt.includes('seo-expert') && !r.txt.includes('devops'), r.txt);

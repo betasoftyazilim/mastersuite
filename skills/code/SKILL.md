@@ -1,37 +1,42 @@
 ---
 name: code
-description: "Coding hub: PHP, Python, TypeScript/JS, C#/.NET, C++/Go/Java/Rust plus API, database and security modules."
-command: "/code, /api, /backend, /db, /net, /php, /polyglot, /py, /python, /rust, /sec, /ts, /typescript"
+description: "Unified coding hub: PHP, Python, TypeScript/JS, C#/.NET, Go, Rust, C++/Java, Frontend (React/Next/Vue/Angular), Backend Frameworks (Laravel/Django/Rails), API (REST/GraphQL), Database, Security, Debugging, TDD, and Clean Code/SOLID."
+command: "/code, /html, /mobile, /seo, /schema, /profesyonel, /api, /backend, /db, /net, /php, /polyglot, /python, /rust, /sec, /ts, /typescript"
 agents:
-  - "agents/developer.md"
-  - "agents/backend-developer.md"
-  - "agents/security-expert.md"
+  - "agents/code/developer.md"
+  - "agents/code/backend-developer.md"
+  - "agents/code/security-expert.md"
 rules:
-  - "rules/php.md"
-  - "rules/net.md"
-  - "rules/backend.md"
-  - "rules/python.md"
-  - "rules/typescript.md"
+  - "rules/code/php.md"
+  - "rules/code/net.md"
+  - "rules/code/backend.md"
+  - "rules/code/python.md"
+  - "rules/code/typescript.md"
 schema: "schema/orchestration.json"
 ---
 
-# /code — coding hub (languages + backend)
+# /code — Unified Coding Hub (Folder-Structured)
 
-Do not read this index to start work: `route_task` names the exact module. Modules are plain files under `skills/code/`.
+Do not read every module up front: `route_task` selects the exact folder/module you need.
 
-| Area | Module | Use for |
+| Folder | Modules | Use for |
 |---|---|---|
-| PHP | code/php/php-expert.md | strict types, mini-MVC, PDO, PHP gotchas |
-| PHP | code/php/frameworks.md | Laravel, Symfony, CodeIgniter 4, Yii2, Slim 4 |
-| PHP | code/php/php-security.md | OWASP-mapped PHP audit checklist |
-| Backend | code/backend/backend-api-expert.md | REST/IPC contracts, auth, errors, PHP architecture conventions |
-| Backend | code/backend/database-dba.md | 3NF, indexes, migrations, PHP-MySQL (PDO) integration |
-| Backend | code/backend/sql-database-expert.md | SQL dialect details, tuning |
-| Backend | code/backend/security-expert.md | secrets, headers, crypto (tools: security.js, scan.js) |
-| .NET | code/net/csharp-expert.md (C#, WPF/MVVM, EF Core, MSBuild, XAML design) | C# 12-14, WPF/MVVM, EF Core |
-| Python | code/python/python-expert.md, code/python/standards.md | typing, async, packaging |
-| TypeScript | code/typescript/standards.md, code/typescript/gotchas.md | strict mode, event-loop and promise gotchas |
-| Polyglot | code/polyglot/cpp.md, go.md, java.md, rust.md | memory safety and concurrency per language |
-| Rust | code/rust/rust-expert.md (+ review.md, port.md, unsafe-ffi.md, async-web.md, domains.md, lints/) | advanced Rust: layered reasoning, async/unsafe discipline, clippy policy; tool `tools/rust.js` |
+| `api/` | `api-design.md` | REST & GraphQL contracts (`rules/code/rest.md`, `rules/code/graphql.md`) |
+| `backend/` | `backend-api-expert.md`, `database-dba.md`, `sql-database-expert.md`, `security-expert.md` | API architecture, 3NF/indexes/migrations, SQL tuning, secrets |
+| `debugging/` | `systematic-debugging.md` | Root-cause isolation and reproducible bug fixing |
+| `frameworks/` | `backend-frameworks.md` | Laravel, Django, Rails (`rules/code/laravel.md`, `django.md`, `rails.md`) |
+| `frontend/` | `react-nextjs.md`, `vue-angular.md` | React 19, Next.js App Router, Vue 3, Angular (`rules/code/react.md`, `nextjs.md`, `vue.md`, `angular.md`) |
+| `go/` | `go-expert.md` | Go 1.22+ concurrency, `context.Context`, race safety |
+| `html/` | `SKILL.md`, `bootstrap.md`, `accessibility.md`, `seo/` (5 folders), `design/`, `premium-web-art-director/` | Semantic HTML5, Bootstrap 5.3, SEO/Schema, `/profesyonel` web engineering |
+| `mobile/` | `SKILL.md`, `android-apk.md`, `mobile-optimization-expert.md`, `references/` | Android (Kotlin/Compose), iOS (SwiftUI), Flutter, APK build & optimization |
+| `net/` | `csharp-expert.md` | C# 12–14, WPF/MVVM, EF Core, MSBuild, XAML |
+| `php/` | `php-expert.md`, `frameworks.md`, `php-security.md` | Strict PHP 8.3/8.4, mini-MVC, PDO, OWASP security |
+| `polyglot/` | `cpp.md`, `go.md`, `java.md`, `rust.md` | Cross-language memory safety and concurrency |
+| `python/` | `python-expert.md`, `standards.md` | Typing, async, packaging, `uv`/venv discipline |
+| `quality/` | `clean-code-solid.md` | Clean Code & SOLID principles (`rules/code/clean-code.md`, `rules/code/solid.md`) |
+| `rust/` | `rust-expert.md`, `review.md`, `build-fix.md`, `async-web.md`, `unsafe-ffi.md`, `lints/` | Layered Rust engineering, clippy policy (`tools/rust.js`) |
+| `security/` | `security-audit.md` | OWASP 2025, injection, auth/session & secrets audits |
+| `testing/` | `tdd.md` | Test-driven development workflow (`rules/qa/jest.md`, `pytest.md`, `cypress.md`, `playwright.md`) |
+| `typescript/` | `standards.md`, `gotchas.md` | Strict TS, event-loop and promise gotchas |
 
-Short commands: `/php` `/python` `/typescript` `/net` `/polyglot` `/backend` `/api` `/db` `/sec` `/py` `/ts` (hidden aliases that point at the modules above).
+Short commands: `/php` `/python` `/typescript` `/net` `/polyglot` `/backend` `/api` `/db` `/sec` `/ts` `/rust` (aliases pointing to the folders above).

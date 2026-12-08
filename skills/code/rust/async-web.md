@@ -5,7 +5,7 @@ description: Async Rust with tokio and network servers/proxies — cancellation,
 
 # Rust async & web servers
 
-> Rules: `rules/rust.md` §1.5–1.7. A server is a set of **bounded, cancellable, observable** tasks.
+> Rules: `rules/code/rust.md` §1.5–1.7. A server is a set of **bounded, cancellable, observable** tasks.
 
 ## Async mechanics that bite
 - A future does nothing until polled; dropping it cancels it at the **next `.await`** — everything between awaits must be cancellation-safe (no half-written state). `select!` branches drop the losers: do not put non-cancel-safe futures (`read_exact`, `lock().await` side effects) in it; keep them in a persistent pinned future or use `tokio_util::sync::CancellationToken`.

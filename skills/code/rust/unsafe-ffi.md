@@ -5,7 +5,7 @@ description: Writing and reviewing unsafe Rust, raw pointers, FFI (C ABI), libc/
 
 # Rust unsafe & FFI
 
-> Rules: `rules/rust.md` §1.2, §1.10. `unsafe` does not turn off checks; it moves the proof obligation to you. Default answer: find a safe API first.
+> Rules: `rules/code/rust.md` §1.2, §1.10. `unsafe` does not turn off checks; it moves the proof obligation to you. Default answer: find a safe API first.
 
 ## Before writing `unsafe`
 1. Is there a safe std/crate API (`bytemuck`, `zerocopy`, `nix`/`rustix`, `socket2`, `memmap2`, `crossbeam`, `parking_lot`, `once_cell`)? Use it.

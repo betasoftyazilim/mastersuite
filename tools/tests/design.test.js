@@ -18,7 +18,7 @@ test('CSV handles quoted commas, multiline fields, escaped quotes and malformed 
   assert.throws(()=>D.csv('a,b\none'));
 });
 test('all licensed datasets parse and match recorded installed snapshots', () => {
-  const integrity = JSON.parse(fs.readFileSync(path.join(root,'skills/html/design/data-integrity.json'),'utf8'));
+  const integrity = JSON.parse(fs.readFileSync(path.join(root,'skills/code/html/design/data-integrity.json'),'utf8'));
   assert.equal(reg.sources.length,11);
   for(const dataset of reg.datasets){
     const buffer=fs.readFileSync(path.join(root,dataset.file));
@@ -85,23 +85,23 @@ test('read-only audit preserves input and propagates real scanner failures', () 
 test('web creation loads unified entry once; unrelated jobs keep their scope', () => {
   for(const task of ['HTML sayfasını yeniden tasarla','CSS buton tasarımını geliştir','web sitesi için landing page oluştur']){
     const card=O.route({task});
-    assert.equal(card.modules.filter(m=>m==='html/premium-web-art-director/SKILL.md').length,1);
-    assert(card.rules.includes('rules/design.md'));
+    assert.equal(card.modules.filter(m=>m==='code/html/premium-web-art-director/SKILL.md').length,1);
+    assert(card.rules.includes('rules/design/design.md'));
     assert(!card.verify.some(v=>/design\.js\s+<yol>/.test(v)));
   }
   for(const task of ['API endpoint oluştur','Python hata düzelt','HTML sayfasının SEO metasını incele','WPF ekran tasarımı','Android ekran tasarımı']){
     const card=O.route({task});
-    assert(!card.modules.includes('html/design/workflow.md'),task);
-    assert(!card.modules.includes('html/premium-web-art-director/SKILL.md'),task);
+    assert(!card.modules.includes('code/html/design/workflow.md'),task);
+    assert(!card.modules.includes('code/html/premium-web-art-director/SKILL.md'),task);
   }
 });
 test('six source methods remain modules under one workflow, not new global skills', () => {
   for(const name of ['impeccable','ui-ux-pro-max','taste-skill','baseline-ui']){
     assert(!fs.existsSync(path.join(root,'skills',name,'SKILL.md')),name);
   }
-  const workflow=fs.readFileSync(path.join(root,'skills/html/design/workflow.md'),'utf8');
+  const workflow=fs.readFileSync(path.join(root,'skills/code/html/design/workflow.md'),'utf8');
   assert(workflow.length<12000);
-  assert(fs.existsSync(path.join(root,'rules/design.md')));
+  assert(fs.existsSync(path.join(root,'rules/design/design.md')));
 });
 
 test('MCP discovers design guidance, runs local search and reports invalid arguments', {timeout: 15000}, async () => {

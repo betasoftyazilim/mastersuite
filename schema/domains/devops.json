@@ -26,7 +26,7 @@
       "agent": "devops-engineer",
       "responsibility": "Docker, Nginx/Apache, SSL/TLS, CI/CD, secrets, zero-downtime deployment and rollback.",
       "how": [
-        "Read devops/standards.md and rules/devops.md only",
+        "Read devops/standards.md and rules/devops/devops.md only",
         "node tools/security.js --url=<https://...>",
         "node tools/scan.js <yol>",
         "node tools/lint.js <yol> --only=actionlint,hadolint,kubeconform,tflint",

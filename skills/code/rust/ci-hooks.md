@@ -5,10 +5,10 @@ description: Put the Rust gate where errors are cheapest to catch — editor/age
 
 # Rust CI, pre-commit and edit-time hooks
 
-> Governed by `rules/rust.md` §3. One rule: **the lint level the repo already configured wins** (`clippy.toml`, `[lints]`); `-D warnings` is only the fallback when the repo has none. Never silently weaken or override it. Do not install tools or edit user settings/hooks without the owner's OK; present the recipe.
+> Governed by `rules/code/rust.md` §3. One rule: **the lint level the repo already configured wins** (`clippy.toml`, `[lints]`); `-D warnings` is only the fallback when the repo has none. Never silently weaken or override it. Do not install tools or edit user settings/hooks without the owner's OK; present the recipe.
 
 ## 1. Edit-time (seconds): after every `.rs` edit
-`cargo check -p <crate> --message-format=short` (and `cargo fmt -- --check <file>`). In Claude Code this is a `PostToolUse` hook on `Edit|Write` for `*.rs` — offered as a proposal, not installed automatically. The master-suite hook already loads `rules/rust.md` the first time a `.rs` file is touched.
+`cargo check -p <crate> --message-format=short` (and `cargo fmt -- --check <file>`). In Claude Code this is a `PostToolUse` hook on `Edit|Write` for `*.rs` — offered as a proposal, not installed automatically. The master-suite hook already loads `rules/code/rust.md` the first time a `.rs` file is touched.
 
 ## 2. Pre-commit (under ~1 min)
 ```

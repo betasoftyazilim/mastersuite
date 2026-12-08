@@ -24,14 +24,41 @@
     {
       "id": "project-manager",
       "agent": "project-manager",
-      "responsibility": "Builds docs/plan.md from plan templates, slices atomic tasks with owners and verification, enforces the 4 quality gates.",
+      "responsibility": "Master orchestrator for the 4-stage pipeline (PM -> Coder -> Tester -> Security Expert), docs/plan.md, and duzeltme.md closure.",
       "how": [
-        "Read project-manager/standards.md and rules/system.md only",
+        "Read project-manager/standards.md and rules/project-manager/system.md only",
         "plan_task (MCP) | node tools/project.js plan \"<task>\" --project=<proje> --write",
-        "node tools/project.js status",
+        "Dispatch Technical/Software/Web PM -> Coder -> Tester -> Security Expert",
         "Report the literal output"
+      ]
+    },
+    {
+      "id": "technical-project-manager",
+      "agent": "technical-project-manager",
+      "responsibility": "Owns architecture, API/microservices, DB, DevOps, CI/CD, cloud, and observability delivery.",
+      "how": [
+        "Slice infra/API tasks in docs/plan.md",
+        "Dispatch backend/devops coders -> qa-engineer -> security-expert"
+      ]
+    },
+    {
+      "id": "software-project-manager",
+      "agent": "software-project-manager",
+      "responsibility": "Owns .NET/WPF/ERP, Rust, Python, Go, C++/Java, and mobile software delivery.",
+      "how": [
+        "Slice software/mobile tasks in docs/plan.md",
+        "Dispatch dotnet/rust/mobile/developer coders -> qa-engineer -> security-expert"
+      ]
+    },
+    {
+      "id": "web-project-manager",
+      "agent": "web-project-manager",
+      "responsibility": "Owns semantic HTML5, Bootstrap 5.3, React/Next/Vue/Angular, PHP/Laravel, SEO/Schema, and UI/UX delivery.",
+      "how": [
+        "Lock design/header/footer contracts and slice web tasks in docs/plan.md",
+        "Dispatch frontend/php/seo coders -> qa-engineer + audit_ui/audit_seo -> security-expert"
       ]
     }
   ],
-  "verification": ["plan.md adımları güncel", "devir.md son işlemi içeriyor", "4/4 kalite kapısı kanıtlı"]
+  "verification": ["plan.md adımları güncel", "devir.md son işlemi içeriyor", "duzeltme.md açık madde = 0", "4/4 aşama (PM -> Coder -> Tester -> Security) kanıtlı"]
 }

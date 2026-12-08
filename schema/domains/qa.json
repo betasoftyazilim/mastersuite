@@ -36,7 +36,7 @@
       "agent": "qa-engineer",
       "responsibility": "Unit/integration/E2E tests and bug hunting: logic flaws, edge cases, races, leaks, regressions.",
       "how": [
-        "Read qa/discipline/zero-error-doctrine.md and rules/qa.md only",
+        "Read qa/discipline/zero-error-doctrine.md and rules/qa/qa.md only",
         "node tools/test.js <dil> <yol> --mode=normal|full",
         "node tools/scan.js <yol>",
         "node tools/verify.js <yol>",

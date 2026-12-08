@@ -84,9 +84,12 @@ function validateOrchestration() {
     for (const t of d.tools) if (!exists(t)) r.fail('orch.domain.tools', `${d.id}: missing ${t}`);
     for (const c of d.commands) {
       const name = c.slice(1);
-      const f = `skills/${name}/SKILL.md`;
-      if (!exists(f)) r.fail('orch.domain.commands', `${d.id}: command ${c} has no skills/${name}/SKILL.md`);
-      else if (frontmatterName(path.join(ROOT, f)) !== name) r.fail('orch.domain.commands', `${f} name != ${name}`);
+      const standalone = `skills/${name}/SKILL.md`;
+      if (exists(standalone)) {
+        if (frontmatterName(path.join(ROOT, standalone)) !== name) r.fail('orch.domain.commands', `${standalone} name != ${name}`);
+      } else if (!exists(d.skill)) {
+        r.fail('orch.domain.commands', `${d.id}: command ${c} has neither ${standalone} nor hub ${d.skill}`);
+      }
     }
     if (!exists(d.detail)) { r.fail('orch.domain.detail', `${d.id}: missing ${d.detail}`); continue; }
     const det = readJson(d.detail);
@@ -127,7 +130,8 @@ function validateOrchestration() {
 
   // 7) rules directory: every rule file is referenced by a domain or is core/system/README/AGENTS
   const known = new Set([...o.rules, ...o.domains.flatMap((d) => d.rules), 'rules/README.md', 'rules/AGENTS.md']);
-  for (const f of fs.readdirSync(path.join(ROOT, 'rules'))) if (!known.has('rules/' + f)) r.warn('orch.rules.unreferenced', `rules/${f} is not referenced by any domain`);
+  const walkRules = (rel) => fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walkRules(rel + '/' + e.name) : [rel + '/' + e.name]);
+  for (const f of walkRules('rules')) if (f.endsWith('.md') && !known.has(f)) r.warn('orch.rules.unreferenced', `${f} is not referenced by any domain`);
 
   if (!r.rows().some((x) => x.status === 'FAIL')) r.pass('orch.all', 'orchestration is complete and internally consistent');
   return r;

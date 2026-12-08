@@ -5,7 +5,7 @@ description: Fast, low-error Rust loop — compile-error resolution workflow (mi
 
 # Rust build-fix and fast loop
 
-> Rules: `rules/rust.md`. Ideas distilled from public agent-skill repos (build-resolver agents, rust-lsp hooks, testing skills) and this project's audits. Goal: fewer red rounds, shorter cycles.
+> Rules: `rules/code/rust.md`. Ideas distilled from public agent-skill repos (build-resolver agents, rust-lsp hooks, testing skills) and this project's audits. Goal: fewer red rounds, shorter cycles.
 
 ## 1. The loop (cheap first, expensive last)
 After EVERY edit, in this order; stop at the first failure and fix it before going on:

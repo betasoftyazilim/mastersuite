@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 let checks=0, failures=0;
 const check=(ok,label)=>{checks++;if(!ok){failures++;console.error('FAIL '+label);}};
-const aliasMap={py:'python',ts:'typescript',pm:'project-manager',ui:'html'};
+const aliasMap={};
 for(const [alias,target] of Object.entries(aliasMap)){
  const file=path.join(root,'skills',alias,'SKILL.md');
  const text=fs.readFileSync(file,'utf8');

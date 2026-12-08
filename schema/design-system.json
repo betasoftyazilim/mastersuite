@@ -47,102 +47,102 @@
       "id": "hallmark",
       "url": "https://github.com/nutlope/hallmark",
       "license": "MIT",
-      "integration": "Original synthesis in skills/html/design/slop-gates.md; no upstream code vendored or installed."
+      "integration": "Original synthesis in skills/code/html/design/slop-gates.md; no upstream code vendored or installed."
     },
     {
       "id": "unslop",
       "url": "https://github.com/heydamir/unslop",
       "license": "CC-BY-4.0",
-      "integration": "Original synthesis in skills/html/design/slop-gates.md; no upstream code vendored or installed."
+      "integration": "Original synthesis in skills/code/html/design/slop-gates.md; no upstream code vendored or installed."
     },
     {
       "id": "astryx",
       "url": "https://github.com/meta/astryx",
       "license": "MIT",
-      "integration": "Original synthesis in skills/html/design/slop-gates.md; no upstream code vendored or installed."
+      "integration": "Original synthesis in skills/code/html/design/slop-gates.md; no upstream code vendored or installed."
     },
     {
       "id": "hairline",
       "url": "https://github.com/lucasmarkes/hairline",
       "license": "MIT",
-      "integration": "Original synthesis in skills/html/design/slop-gates.md; no upstream code vendored or installed."
+      "integration": "Original synthesis in skills/code/html/design/slop-gates.md; no upstream code vendored or installed."
     },
     {
       "id": "21st-magic-mcp",
       "url": "https://github.com/21st-dev/magic-mcp",
       "license": "ISC",
-      "integration": "Original synthesis in skills/html/design/slop-gates.md; no upstream code vendored or installed."
+      "integration": "Original synthesis in skills/code/html/design/slop-gates.md; no upstream code vendored or installed."
     }
   ],
   "datasets": [
     {
       "id": "colors",
-      "file": "skills/html/design/data/colors.csv",
+      "file": "skills/code/html/design/data/colors.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/colors.csv",
       "upstreamBlob": "5d2bf7389105f8a824b504b57cc93c00dc1d7e0a",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "typography",
-      "file": "skills/html/design/data/typography.csv",
+      "file": "skills/code/html/design/data/typography.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/typography.csv",
       "upstreamBlob": "70d107d107de30150863c965767320ec33ef29ad",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "ux",
-      "file": "skills/html/design/data/ux-guidelines.csv",
+      "file": "skills/code/html/design/data/ux-guidelines.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv",
       "upstreamBlob": "4e7d52b296537a03513b18b2c3f2b946cc802051",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "styles",
-      "file": "skills/html/design/data/styles.csv",
+      "file": "skills/code/html/design/data/styles.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv",
       "upstreamBlob": "d1eb2c216e453005ffa8232ffb94491c183afe3c",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "landing",
-      "file": "skills/html/design/data/landing.csv",
+      "file": "skills/code/html/design/data/landing.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/landing.csv",
       "upstreamBlob": "34858160aa2789c49dca274d48bb116d51dd3f0a",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "products",
-      "file": "skills/html/design/data/products.csv",
+      "file": "skills/code/html/design/data/products.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/products.csv",
       "upstreamBlob": "9f40f1d1f9743c4a81603076dfbfd115bbb55246",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "charts",
-      "file": "skills/html/design/data/charts.csv",
+      "file": "skills/code/html/design/data/charts.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/charts.csv",
       "upstreamBlob": "c6f4f875fd5b34379f24dbb541539492366a1058",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "app",
-      "file": "skills/html/design/data/app-interface.csv",
+      "file": "skills/code/html/design/data/app-interface.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/app-interface.csv",
       "upstreamBlob": "95e328c807a23be02c9c32c736d0fa19109c6076",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     },
     {
       "id": "motion",
-      "file": "skills/html/design/data/motion.csv",
+      "file": "skills/code/html/design/data/motion.csv",
       "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/motion.csv",
       "upstreamBlob": "8e0ca9ceb0e4cd4832aee60ac74713e1e1830de8",
-      "license": "skills/html/design/LICENSE-PRO-MAX.txt"
+      "license": "skills/code/html/design/LICENSE-PRO-MAX.txt"
     }
   ],
   "surfaces": {
     "general": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Identify actual page type and user task before selecting a pattern",
@@ -151,7 +151,7 @@
     },
     "landing": {
       "modules": [
-        "html/design/art-direction.md"
+        "code/html/design/art-direction.md"
       ],
       "decisions": [
         "Content-led composition and primary action",
@@ -161,7 +161,7 @@
     },
     "directory": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Search, category and location hierarchy",
@@ -171,7 +171,7 @@
     },
     "commerce": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Product variants, stock, price/currency and image hierarchy",
@@ -180,7 +180,7 @@
     },
     "editorial": {
       "modules": [
-        "html/design/art-direction.md"
+        "code/html/design/art-direction.md"
       ],
       "decisions": [
         "Reading rhythm, article metadata and content hierarchy",
@@ -189,7 +189,7 @@
     },
     "dashboard": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Task density, tables, filters, chart accessibility and drilldown",
@@ -198,7 +198,7 @@
     },
     "forms": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Visible labels, autocomplete, validation and error summary",
@@ -207,7 +207,7 @@
     },
     "portfolio": {
       "modules": [
-        "html/design/art-direction.md"
+        "code/html/design/art-direction.md"
       ],
       "decisions": [
         "Work evidence, image treatment and project narrative",
@@ -216,7 +216,7 @@
     },
     "docs": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Information architecture, readable code and anchor navigation",
@@ -225,7 +225,7 @@
     },
     "ai": {
       "modules": [
-        "html/design/components.md"
+        "code/html/design/components.md"
       ],
       "decisions": [
         "Streaming, cancellation, retry and source clarity",

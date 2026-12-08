@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "performance",
-  "skill": "skills/performance/SKILL.md",
+  "skill": "skills/devops/SKILL.md",
   "description": "Numeric performance budgets, authorized load-test assets and measured regressions.",
   "layers": [
     { "id": "budgets", "responsibility": "Latency, error, throughput, memory and bundle budgets", "owns": ["performance.config.json", ".performance.json", "**/*budget*"] },

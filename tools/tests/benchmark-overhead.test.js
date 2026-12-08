@@ -37,7 +37,7 @@ test('Scenario B1: MASTER_SUITE_LITE=1 reduces schema payload by >= 80% with 10 
   const liteChars = JSON.stringify(liteTools).length;
   const reductionPct = ((fullChars - liteChars) / fullChars) * 100;
 
-  assert.equal(fullTools.length, 63);
+  assert.equal(fullTools.length, 70);
   assert.equal(liteTools.length, 10);
   assert.ok(reductionPct >= 80, `Expected >= 80% reduction, got ${reductionPct.toFixed(1)}% (${fullChars} -> ${liteChars})`);
   console.log(`  MEASURE LITE_REDUCTION: ${fullTools.length} tools (${fullChars} chars) -> ${liteTools.length} tools (${liteChars} chars), -${reductionPct.toFixed(1)}%`);

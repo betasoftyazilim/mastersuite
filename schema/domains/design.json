@@ -26,7 +26,7 @@
       "agent": "frontend-developer",
       "responsibility": "Görsel tasarım standartlarını, renk dengesini ve mikro etkileşimleri arayüze kusursuz uygular.",
       "how": [
-        "rules/design.md ve rules/html.md oku",
+        "rules/design/design.md ve rules/code/html.md oku",
         "Anti-slop kurallarını uygula (generic gradyan ve kart yığılması yasağı)",
         "8-point grid aralıklarını doğrula",
         "node tools/ui.js <dosya>",

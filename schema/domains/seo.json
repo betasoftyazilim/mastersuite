@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "seo",
-  "skill": "skills/seotools/SKILL.md",
+  "skill": "skills/code/SKILL.md",
   "description": "Enterprise Technical SEO, Core Web Vitals, Schema.org JSON-LD, Robots/Sitemap, Log Crawl Budget, SERP Domination, Fast Ping, Featured Snippet Bait, Low-Hanging Fruits, Entity Graph & 28-Module SEOTools Suite.",
   "layers": [
     {

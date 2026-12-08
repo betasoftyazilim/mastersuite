@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.47 — 2026-12-08
+- Updated GEMINI.md, agents/code/backend-developer.md, agents/code/developer.md, agents/code/dotnet-architect.md, agents/code/frontend-developer.md (+489 more)
+
 ## 3.2.46 — 2026-12-08
 - Updated README.md, skills/code/backend/backend-api-expert.md, skills/code/backend/security-expert.md, skills/code/backend/sql-database-expert.md, skills/code/polyglot/go.md (+3 more)
 

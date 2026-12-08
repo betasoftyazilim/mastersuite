@@ -1,7 +1,7 @@
 {
   "$schema": "../domain-detail.schema.json",
   "domain": "architecture",
-  "skill": "skills/architecture/SKILL.md",
+  "skill": "skills/devops/SKILL.md",
   "description": "Dependency direction, layer boundaries, circular dependency detection and executable architecture rules.",
   "layers": [
     { "id": "boundaries", "responsibility": "Declared layers and forbidden dependency edges", "owns": [".master-suite-architecture.json", "architecture.config.json", "src/**", "app/**"] },

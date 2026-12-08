@@ -5,7 +5,7 @@ description: Prioritized review of existing Rust (file, crate, diff or PR). Ever
 
 # Rust Review
 
-> Rules: `rules/rust.md`. Method: tool first, then read the risky parts, then report. Never report a finding you did not locate in the code.
+> Rules: `rules/code/rust.md`. Method: tool first, then read the risky parts, then report. Never report a finding you did not locate in the code.
 
 ## Procedure
 1. **Scope:** `git diff --stat <base>` or the named files/crates. Note crate type (lib/bin/server/FFI/embedded) — it changes severity.

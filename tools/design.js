@@ -90,7 +90,7 @@ function brief(query, surface = 'general', stack = 'existing') {
   return {
     task: query, surface, stack,
     preserve: 'Use the current stack, tokens, product facts and user instructions before catalog suggestions.',
-    modules: [...new Set(['html/design/workflow.md', ...profile.modules])],
+    modules: [...new Set(['code/html/design/workflow.md', ...profile.modules])],
     decisions: profile.decisions,
     candidates: {
       colors: search(query, 'colors', 2).results,
