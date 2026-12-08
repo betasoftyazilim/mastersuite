@@ -1,6 +1,6 @@
 {
   "name": "master-suite",
-  "version": "3.2.59",
+  "version": "3.2.60",
   "description": "Minimum-token AI coding plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex): 70 MCP tools, -82.4% LITE mode, 36 agents, OWASP 2025, SEO/PageSpeed & self-learning memory.",
   "bin": {
     "master-suite": "./install.js"

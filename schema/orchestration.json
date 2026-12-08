@@ -1336,7 +1336,8 @@
         "rules/qa/jest.md",
         "rules/qa/cypress.md",
         "rules/qa/playwright.md",
-        "rules/qa/pytest.md"
+        "rules/qa/pytest.md",
+        "rules/qa/mutation-testing.md"
       ],
       "tools": [
         "tools/verify.js",
@@ -1380,7 +1381,8 @@
       "module": "project-manager/standards.md",
       "rules": [
         "rules/project-manager/system.md",
-        "rules/project-manager/context-handoff.md"
+        "rules/project-manager/context-handoff.md",
+        "rules/project-manager/sdd.md"
       ],
       "tools": [
         "tools/project.js"

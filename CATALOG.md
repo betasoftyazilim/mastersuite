@@ -17,8 +17,8 @@
 | **polyglot** | `developer` | `/polyglot` | `rules/code/polyglot.md`, `rules/code/rails.md`, `rules/code/clean-code.md`, `rules/code/solid.md` |
 | **rust** | `rust-engineer` | `/rust` | `rules/code/rust.md` |
 | **devops** | `devops-engineer` | `/devops` | `rules/devops/devops.md`, `rules/devops/docker.md`, `rules/devops/kubernetes.md`, `rules/devops/terraform.md`, `rules/devops/aws.md`, `rules/devops/github-actions.md`, `rules/devops/gitlab-ci.md` |
-| **qa** | `qa-engineer` | `/qa`, `/hunt`, `/mcp`, `/test`, `/verify` | `rules/qa/qa.md`, `rules/qa/jest.md`, `rules/qa/cypress.md`, `rules/qa/playwright.md`, `rules/qa/pytest.md` |
-| **project-manager** | `project-manager` | `/project-manager`, `/auto`, `/safe`, `/suite` | `rules/project-manager/system.md`, `rules/project-manager/context-handoff.md` |
+| **qa** | `qa-engineer` | `/qa`, `/hunt`, `/mcp`, `/test`, `/verify` | `rules/qa/qa.md`, `rules/qa/jest.md`, `rules/qa/cypress.md`, `rules/qa/playwright.md`, `rules/qa/pytest.md`, `rules/qa/mutation-testing.md` |
+| **project-manager** | `project-manager` | `/project-manager`, `/auto`, `/safe`, `/suite` | `rules/project-manager/system.md`, `rules/project-manager/context-handoff.md`, `rules/project-manager/sdd.md` |
 | **architecture** | `architecture-reviewer` | `/architecture` | `rules/devops/architecture.md` |
 | **release** | `release-engineer` | `/release` | `rules/devops/release.md` |
 | **observability** | `observability-engineer` | `/observability` | `rules/devops/observability.md` |

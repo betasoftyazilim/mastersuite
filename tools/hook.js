@@ -274,11 +274,35 @@ function sessionStart(input) {
   out('SessionStart', notes.join('\n\n'));
 }
 
+const PRE_SECRET_PATTERNS = [
+  { name: 'Private Key', re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
+  { name: 'GitHub PAT', re: /\b(?:ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,})\b/ },
+  { name: 'AWS Access Key', re: /\bAKIA[0-9A-Z]{16}\b/ },
+  { name: 'OpenAI Key', re: /\bsk-proj-[A-Za-z0-9_-]{30,}\b/ },
+  { name: 'Slack Token', re: /\bxox[baprs]-[0-9A-Za-z-]{20,}\b/ },
+];
+
+function pre(input) {
+  const ti = input.tool_input || {};
+  const filePath = String(ti.file_path || ti.path || '');
+  const base = path.basename(filePath).toLowerCase();
+  if (/\.test\.|\.spec\.|fixture|example|default/i.test(filePath)) return;
+  const payload = [ti.content, ti.new_string, ti.replacement].filter((x) => typeof x === 'string').join('\n');
+  if (!payload) return;
+  for (const p of PRE_SECRET_PATTERNS) {
+    if (p.re.test(payload) && base !== '.env') {
+      process.stderr.write(`[master-suite PreToolUse] ENGELLENDİ: ${filePath || 'dosya'} içine ${p.name} yazımı engellendi. Sırları yalnız .env dosyasına koyun.\n`);
+      process.exit(2);
+    }
+  }
+}
+
 function main() {
   const mode = process.argv[2];
   const input = readStdin();
   try {
-    if (mode === 'post') post(input);
+    if (mode === 'pre') pre(input);
+    else if (mode === 'post') post(input);
     else if (mode === 'session-start') sessionStart(input);
   } catch { /* hooks must never break the session */ }
 }

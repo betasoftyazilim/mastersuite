@@ -34,6 +34,7 @@ schema: "schema/orchestration.json"
 | MCP sunucusu / yeni skill yazmak | Rehbere uy | [mcp-builder](meta/mcp-builder.md), [skill-creator](meta/skill-creator.md) |
 | AI güvenilirlik & kanıt kapısı | Belirsizlik etiketi ve doğrulama disiplini | [ai-reliability](ai-reliability/ai-reliability.md), [verification-before-completion](verification-before-completion/verification-before-completion.md) |
 | AI Eval, E2E & Sürekli İyileştirme | Halüsinasyon/doğruluk testi + Skill Yöneticisine geri bildirim | `tools/tests/llm-evals/run_evals.js` · `tools/tests/e2e/smoke.e2e.js` · `skills/qa/bug-reports/feedback-queue.md` → `skill-manager` |
+| Zayıf / sahte-yeşil test kontrolü | Kritik koşullarda mutasyon kapısı | [mutation-gate](discipline/mutation-gate.md) · `rules/qa/mutation-testing.md` |
 
 ## Temel kurallar (Iron Law)
 - **Kanıtsız tamamlandı yok:** test/derleme/çalıştırma çıktısı sunulmadan görev bitmiş sayılmaz; çıktı özetlenmez, aynen aktarılır.

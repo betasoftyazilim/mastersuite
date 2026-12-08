@@ -161,7 +161,7 @@ const DOMAINS = [
   'php', 'python', 'typescript', 'net', 'mobile', 'backend', 'devops', 'html', 'seo', 'ui-ux', 'system', 'core',
   'react', 'nextjs', 'vue', 'angular', 'laravel', 'django', 'rails',
   'docker', 'kubernetes', 'terraform', 'aws', 'graphql', 'rest',
-  'jest', 'cypress', 'playwright', 'pytest', 'github-actions', 'gitlab-ci', 'clean-code', 'solid', 'supply-chain',
+  'jest', 'cypress', 'playwright', 'pytest', 'github-actions', 'gitlab-ci', 'clean-code', 'solid', 'supply-chain', 'sdd', 'mutation-testing',
 ];
 
 const BUILTIN = [
