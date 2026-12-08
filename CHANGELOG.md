@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.40 — 2026-12-08
+- Automated release update
+
 ## 3.2.39 — 2026-12-08
 - Automated release update
 

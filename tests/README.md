@@ -42,13 +42,16 @@ This directory documents the automated verification suite and latest measured te
 - **SQL & PHP:** T-SQL `#temp` tables, `GO` batch splitting, `UPDATE`/`DELETE` without `WHERE`, `SELECT *`, PHP migration string SQL audits, implicit nullable parameters, `json_encode` charset checks.
 - **External Linter Adapters (`lint.js`):** Windows `.cmd` vs extensionless `sh` shim resolution preserving `PATH` order, `golangci-lint` v2/v1 fallback, `gitleaks` `dir --redact` + `detect` fallback with plaintext report deletion, `spectral`, `kubeconform`, `tflint`, `eslint`, `sqlfluff`, `squawk`, `clippy` (temp target dir), and grandchild timeout cleanup.
 
-### 3. Unit, Hygiene, Overhead, Security & Routing Suites — 33 PASS, 0 FAIL
+### 3. Unit, Hygiene, Overhead & Security Suites — 26 PASS, 0 FAIL
 - **Hygiene (`hygiene.test.js`):** Scanned **1,145+ files** across the plugin; verifies zero broken internal references, clean manifests, and absence of stray artifacts.
 - **Design (`design.test.js` — `10/10 PASS`):** CSV parsing, licensed dataset integrity, Turkish domain search relevance, deprecated style filtering, surface briefs, and MCP `design_guidance` parity.
-- **Overhead & Claims (`benchmark-overhead.test.js` — `6/6 PASS`):** Verifies `MASTER_SUITE_LITE=1` (**-80.4%** schema reduction), `tool_search`/`tool_exec`, `record_lesson`/`recall_lessons`, compact `session-start` hook (`301` chars), and adversarial bypasses.
+- **Overhead & Claims (`benchmark-overhead.test.js` — `6/6 PASS`):** Verifies `MASTER_SUITE_LITE=1` (**24,700 → 4,842 chars, -80.4%** schema reduction), `tool_search`/`tool_exec`, `record_lesson`/`recall_lessons`, compact `session-start` hook (`301` chars), and adversarial bypasses.
 - **Security, Rollback & Hybrid Memory (`security-adversarial.test.js` — `7/7 PASS`):** Verifies `bump_version.js --check`, project/global hybrid memory priority, shell/SSRF/path evasions, `MASTER_SUITE_ALLOWED_ROOTS` shell path guard, and `auto_update.js` rollback on failed verification.
-- **Premium Routing & Skill Regression (`premium-routing.test.js` + `skill-routing-regression.js` — `8/8 PASS`):** Verifies `route_task` dispatches web, mobile, and native workflows accurately without false triggers on small content edits.
-- **UI/UX Gate (`uiux.test.js`):** Verifies static HTML/CSS/JS fixture detection for inline styles/scripts and Semantic HTML5 rules.
+- **Premium Routing (`premium-routing.test.js` — `1/1 PASS`):** Verifies `route_task` dispatches web and native workflows accurately without false triggers.
+- **UI/UX Gate (`uiux.test.js` — `1/1 PASS`):** Verifies static HTML/CSS/JS fixture detection for inline styles/scripts and Semantic HTML5 rules.
+
+### 4. Skill Routing Regression (`tools/tests/skill-routing-regression.js`) — 7 PASS, 0 FAIL
+- Language aliases (`py`, `ts`, `pm`), platform isolation (HTML vs Android), and small-edit scope preservation.
 
 ---
 

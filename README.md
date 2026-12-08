@@ -7,7 +7,7 @@
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md) & [Claude](tests/claudetest.md)
 
-**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 63 tools (24,380 chars) → 10 tools (4,842 chars) = **-80.1% schema overhead**
+**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 63 tools (24,700 chars) → 10 tools (4,842 chars) = **-80.4% schema overhead**
 
 Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **63 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
 
@@ -18,7 +18,7 @@ git clone https://github.com/betasoftyazilim/mastersuite.git
 cd mastersuite
 node tools/validate.js orchestration   # SONUÇ: PASS=5 FAIL=0
 node tools/tests/benchmark-overhead.test.js
-# MEASURE LITE_REDUCTION: 63 tools (24380 chars) -> 10 tools (4842 chars), -80.1%
+# MEASURE LITE_REDUCTION: 63 tools (24700 chars) -> 10 tools (4842 chars), -80.4%
 # MEASURE SESSION_START_HOOK: 301 chars
 ```
 
@@ -151,7 +151,7 @@ pip install ruff sqlfluff
 All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**290 assertions, 0 failed, 0 skipped**):
 
 - **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
-  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,380 chars)** to **10 core tools (4,842 chars)** (**-80.1%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
+  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **63 tools (24,700 chars)** to **10 core tools (4,842 chars)** (**-80.4%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
   - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection (**301 chars**) are verified in isolated sessions.
 - **Adversarial & Sandbox Tests (`tools/tests/benchmark-overhead.test.js` & `tools/tests/mcp.test.js` — Scenario C):**
   - **Shell Command Guard (Heuristic, not OS-level isolation):** Blocks **42/42** destructive commands, **10/10** chained/encoded evasion payloads (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`), and out-of-root paths in `shell_run` commands (with default `cwd` enforced via `resolvePath`).
