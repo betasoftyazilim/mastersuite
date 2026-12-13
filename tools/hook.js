@@ -231,20 +231,41 @@ function post(input) {
   out('PostToolUse', notes.join('\n\n'));
 }
 
-function findLatestTranscript(explicitPath) {
-  if (explicitPath && fs.existsSync(explicitPath)) return explicitPath;
-  const brainDir = path.join(os.homedir(), '.gemini', 'antigravity', 'brain');
-  if (!fs.existsSync(brainDir)) return null;
-  let best = null;
-  let bestMtime = 0;
+function walkJsonl(dir, depth, maxDepth, outList) {
+  if (depth > maxDepth || !fs.existsSync(dir)) return;
   try {
-    for (const entry of fs.readdirSync(brainDir)) {
-      const p = path.join(brainDir, entry, '.system_generated', 'logs', 'transcript.jsonl');
-      if (!fs.existsSync(p)) continue;
-      const m = fs.statSync(p).mtimeMs;
-      if (m > bestMtime) { bestMtime = m; best = p; }
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkJsonl(p, depth + 1, maxDepth, outList);
+      else if (ent.isFile() && ent.name.endsWith('.jsonl')) outList.push(p);
     }
   } catch { /* ignore */ }
+}
+
+function findLatestTranscript(explicitPath) {
+  if (explicitPath && fs.existsSync(explicitPath)) return explicitPath;
+  const candidates = [];
+  const home = os.homedir();
+  const agyBrain = path.join(home, '.gemini', 'antigravity', 'brain');
+  if (fs.existsSync(agyBrain)) {
+    try {
+      for (const entry of fs.readdirSync(agyBrain)) {
+        const p = path.join(agyBrain, entry, '.system_generated', 'logs', 'transcript.jsonl');
+        if (fs.existsSync(p)) candidates.push(p);
+      }
+    } catch { /* ignore */ }
+  }
+  walkJsonl(path.join(home, '.claude', 'projects'), 0, 2, candidates);
+  walkJsonl(path.join(home, '.codex', 'sessions'), 0, 4, candidates);
+
+  let best = null;
+  let bestMtime = 0;
+  for (const p of candidates) {
+    try {
+      const m = fs.statSync(p).mtimeMs;
+      if (m > bestMtime) { bestMtime = m; best = p; }
+    } catch { /* ignore */ }
+  }
   return best;
 }
 
@@ -252,28 +273,49 @@ function summarizeTranscript(transcriptPath) {
   const raw = fs.readFileSync(transcriptPath, 'utf8').split(/\r?\n/).filter(Boolean);
   let ctx = 0;
   let lastStep = 0;
+  let provider = 'gemini';
   const userMsgs = [];
   const touched = new Set();
   for (const line of raw) {
     let d;
     try { d = JSON.parse(line); } catch { continue; }
     if (d.type === 'PLANNER_RESPONSE') {
-      const inp = Number(d.input_tokens) || 0;
-      const cr = Number(d.cache_read_tokens) || 0;
-      if (inp + cr > 0) ctx = inp + cr;
+      provider = 'gemini';
+      const total = (Number(d.input_tokens) || 0) + (Number(d.cache_read_tokens) || 0);
+      if (total > 0) ctx = total;
       if (d.step_index) lastStep = d.step_index;
-    } else if (d.type === 'USER_INPUT' && typeof d.content === 'string') {
+    } else if (d.type === 'assistant' && d.message && d.message.usage) {
+      provider = 'claude';
+      const u = d.message.usage;
+      const total = (Number(u.input_tokens) || 0) + (Number(u.cache_read_input_tokens) || 0) + (Number(u.cache_creation_input_tokens) || 0);
+      if (total > 0) ctx = total;
+      lastStep++;
+    } else if (d.payload && d.payload.type === 'token_count' && d.payload.info && d.payload.info.last_token_usage) {
+      provider = 'codex';
+      const u = d.payload.info.last_token_usage;
+      const total = (Number(u.input_tokens) || 0) + (Number(u.cached_input_tokens) || 0);
+      if (total > 0) ctx = total;
+      lastStep++;
+    }
+    if (d.type === 'USER_INPUT' && typeof d.content === 'string') {
       const m = d.content.match(/<USER_REQUEST>\s*([\s\S]*?)\s*<\/USER_REQUEST>/i);
       const txt = (m ? m[1] : d.content).replace(/\s+/g, ' ').trim();
       if (txt) userMsgs.push(txt.slice(0, 140));
+    } else if ((d.type === 'user' || d.role === 'user') && (typeof d.content === 'string' || (d.message && typeof d.message.content === 'string'))) {
+      const rawTxt = typeof d.content === 'string' ? d.content : d.message.content;
+      const txt = rawTxt.replace(/\s+/g, ' ').trim();
+      if (txt) userMsgs.push(txt.slice(0, 140));
     }
-    const content = typeof d.content === 'string' ? d.content : '';
+    const content = typeof d.content === 'string' ? d.content : JSON.stringify(d);
     const fileHits = content.match(/[A-Za-z]:[\\/][^\s"'<>()]+?\.(?:php|js|ts|html|css|json|md|sql|py|cs)/g);
     if (fileHits) for (const f of fileHits) touched.add(f);
   }
+  const maxWindow = provider === 'codex' ? 200000 : 1000000;
   return {
+    provider,
     ctx,
-    pct: Math.round((ctx / 1000000) * 1000) / 10,
+    maxWindow,
+    pct: Math.round((ctx / maxWindow) * 1000) / 10,
     lastStep,
     userMsgs: userMsgs.slice(-6),
     touched: [...touched].slice(-12),
@@ -294,7 +336,7 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   const stamp = `${datePart}-${timePart}`;
   const md = [
     `# Oturum Bağlam Özeti (${stamp})`,
-    `- **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / 1M)`,
+    `- **Sağlayıcı:** ${info.provider} | **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / ${Math.round(info.maxWindow / 1000)}K)`,
     `- **Transcript:** ${tp}`,
     '',
     '## Son Kullanıcı İstekleri',

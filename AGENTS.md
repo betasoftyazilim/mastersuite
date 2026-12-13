@@ -5,3 +5,4 @@
 3. **Self-Learning Memory:** Call `recall_lessons` before debugging and `record_lesson` after fixing verified bugs.
 4. **Frontend, SEO & Security:** Enforce Semantic HTML5, zero inline CSS/JS (`style=""`, `<style>`, `on*=`, inline `<script>`), Meta/OG/Twitter/JSON-LD (`rules/html.md`), Core Web Vitals, and OWASP Top 10:2025 (`rules/security.md`).
 5. **MCP Server:** `node tools/mcp_server.js` (supports `MASTER_SUITE_MAX_CHARS=4000`, `MASTER_SUITE_LITE=1`).
+6. **Auto Context Summary & Resume (`docs/messages/`):** At session start, read the latest `docs/messages/summary-*.md` (or `son-ozet.md`) if present and continue from it. Before compaction or when context passes `~60%`, silently write `docs/messages/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` without asking.

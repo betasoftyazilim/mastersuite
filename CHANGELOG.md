@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.66 — 2026-12-13
+- Updated .cursor/rules/master-suite.mdc, .windsurfrules, AGENTS.md, GEMINI.md, tools/hook.js
+
 ## 3.2.65 — 2026-12-13
 - Updated tools/hook.js
 
