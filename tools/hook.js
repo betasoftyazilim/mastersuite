@@ -430,7 +430,7 @@ function sessionStart(input) {
   const latestMsg = findLatestSummaryFile(docs);
   if (latestMsg) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
-    if (summary) notes.push(`[master-suite auto-loaded summary: ${path.basename(latestMsg)} — projeye dönüşte buradan devam et]\n${summary}`);
+    if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
   }
   try { const g = graphifyStart(cwd); if (g) notes.push(g); } catch { /* optional integration */ }
   out('SessionStart', notes.join('\n\n'));
