@@ -268,7 +268,7 @@ function summarizeTranscript(transcriptPath) {
       if (txt) userMsgs.push(txt.slice(0, 140));
     }
     const content = typeof d.content === 'string' ? d.content : '';
-    const fileHits = content.match(/[A-Za-z]:[\\/][^\s"'<>]+?\.(?:php|js|ts|html|css|json|md|sql|py|cs)/g);
+    const fileHits = content.match(/[A-Za-z]:[\\/][^\s"'<>()]+?\.(?:php|js|ts|html|css|json|md|sql|py|cs)/g);
     if (fileHits) for (const f of fileHits) touched.add(f);
   }
   return {
@@ -289,7 +289,9 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   fs.mkdirSync(msgDir, { recursive: true });
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
-  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const datePart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const timePart = `${pad(now.getHours())}-${pad(now.getMinutes())}`;
+  const stamp = `${datePart}-${timePart}`;
   const md = [
     `# Oturum Bağlam Özeti (${stamp})`,
     `- **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / 1M)`,
@@ -303,10 +305,10 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
     '',
   ].join('\n');
   const latestFile = path.join(msgDir, 'son-ozet.md');
-  const archiveFile = path.join(msgDir, `ozet-${stamp}.md`);
+  const archiveFile = path.join(msgDir, `summary-${stamp}.md`);
   fs.writeFileSync(latestFile, md, 'utf8');
   fs.writeFileSync(archiveFile, md, 'utf8');
-  return latestFile;
+  return archiveFile;
 }
 
 function checkThresholdArchive(cwd, sid, transcriptPath) {

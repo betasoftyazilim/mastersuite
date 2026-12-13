@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.64 — 2026-12-13
+- Updated tools/hook.js
+
 ## 3.2.63 — 2026-12-13
 - Updated hooks/hooks.json, tools/hook.js
 
