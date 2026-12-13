@@ -432,7 +432,7 @@ function sessionStart(input) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
     if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
   }
-  try { const g = graphifyStart(cwd); if (g) notes.push(g); } catch { /* optional integration */ }
+  // graphify oturum açılışında devre dışı (sahip emri 2026-12-11: her yerde graphify-out klasörü açıyordu)
   out('SessionStart', notes.join('\n\n'));
 }
 
