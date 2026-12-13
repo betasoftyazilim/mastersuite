@@ -9,4 +9,4 @@ alwaysApply: true
 - Enforce Semantic HTML5, zero inline CSS/JS, Meta/OG/Twitter/Schema JSON-LD (`rules/html.md`), Core Web Vitals, and OWASP Top 10:2025 (`rules/security.md`).
 - Run `node tools/verify.js`, `node tools/bom.js --fix`, and relevant tests before claiming completion.
 - Use `master-suite` MCP (`tools/mcp_server.js`) for `recall_lessons`, `ast_grep_search`, `context7_docs`, `agent_browser_smoke`, and `record_lesson`.
-- At session start, silently read the latest `docs/messages/summary-*.md` (or `son-ozet.md`) if present without printing it to chat, and continue directly; before compaction or at `~60%` context, silently write `docs/messages/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` without asking.
+- At session start, silently read the latest `~/.cursor/messages/<project-name>/summary-*.md` (or `son-ozet.md`) if present without printing it to chat, and continue directly; before compaction or at `~60%` context, silently write `~/.cursor/messages/<project-name>/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` without asking.

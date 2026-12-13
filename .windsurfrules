@@ -3,4 +3,4 @@
 - Enforce Semantic HTML5, zero inline CSS/JS, Meta/OG/Twitter/Schema JSON-LD (rules/html.md), Core Web Vitals, and OWASP Top 10:2025 (rules/security.md).
 - Verify all edits with `master-suite` MCP (`tools/mcp_server.js`) or `node tools/verify.js` + `node tools/bom.js --fix`.
 - Call `recall_lessons` before debugging and `record_lesson` after fixing verified bugs.
-- At session start, silently read the latest `docs/messages/summary-*.md` (or `son-ozet.md`) if present without printing it to chat, and continue directly; before compaction or at `~60%` context, silently write `docs/messages/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` without asking.
+- At session start, silently read the latest `~/.windsurf/messages/<project-name>/summary-*.md` (or `son-ozet.md`) if present without printing it to chat, and continue directly; before compaction or at `~60%` context, silently write `~/.windsurf/messages/<project-name>/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` without asking.

@@ -327,25 +327,83 @@ function summarizeTranscript(transcriptPath) {
   };
 }
 
+function detectProvider(explicitPath, info) {
+  if (info && info.provider) return info.provider;
+  if (process.env.CURSOR_TRACE_ID || process.env.CURSOR_SESSION_ID) return 'cursor';
+  if (process.env.WINDSURF_SESSION_ID || process.env.CODEIUM_API_KEY) return 'windsurf';
+  if (process.env.CODEX_HOME || process.env.CODEX_THREAD_ID) return 'codex';
+  if (process.env.CLAUDECODE || process.env.CLAUDE_CODE_ENTRYPOINT || (explicitPath && /\.claude/i.test(explicitPath))) return 'claude';
+  return 'gemini';
+}
+
+function projectSlug(cwd) {
+  const base = path.basename(path.resolve(cwd || process.cwd())) || 'workspace';
+  return base.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'workspace';
+}
+
+function messagesDirFor(provider, cwd) {
+  const map = {
+    gemini: '.gemini',
+    claude: '.claude',
+    codex: '.codex',
+    cursor: '.cursor',
+    windsurf: '.windsurf',
+  };
+  const rootDot = map[provider] || '.gemini';
+  return path.join(os.homedir(), rootDot, 'messages', projectSlug(cwd));
+}
+
+function pruneOldSummaries(msgDir, keep = 10) {
+  try {
+    const items = fs.readdirSync(msgDir)
+      .filter((f) => /^summary-.*\.md$/i.test(f))
+      .map((f) => ({ f, p: path.join(msgDir, f), m: fs.statSync(path.join(msgDir, f)).mtimeMs }))
+      .sort((a, b) => b.m - a.m);
+    for (const old of items.slice(keep)) {
+      try { fs.unlinkSync(old.p); } catch { /* ignore */ }
+    }
+  } catch { /* ignore */ }
+}
+
+function collectOpenTasks(cwd) {
+  const open = [];
+  for (const rel of ['duzeltme.md', path.join('docs', 'duzeltme.md'), path.join('docs', 'biten.md')]) {
+    const p = path.join(cwd, rel);
+    if (!fs.existsSync(p)) continue;
+    try {
+      for (const line of noBom(fs.readFileSync(p, 'utf8')).split(/\r?\n/)) {
+        if (/^\s*-\s*\[\s\]\s+/.test(line)) {
+          open.push(line.replace(/^\s*-\s*\[\s\]\s+/, '').trim().slice(0, 120));
+          if (open.length >= 5) return open;
+        }
+      }
+    } catch { /* ignore */ }
+  }
+  return open;
+}
+
 function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   if (!cwd || path.resolve(cwd) === os.homedir() || path.resolve(cwd).toLowerCase() === path.resolve(ROOT).toLowerCase()) return null;
   const tp = findLatestTranscript(transcriptPath);
   if (!tp) return null;
   const info = summarizeTranscript(tp);
-  const msgDir = messagesDir(cwd);
+  const provider = detectProvider(tp, info);
+  const msgDir = messagesDirFor(provider, cwd);
   fs.mkdirSync(msgDir, { recursive: true });
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const datePart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const timePart = `${pad(now.getHours())}-${pad(now.getMinutes())}`;
   const stamp = `${datePart}-${timePart}`;
+  const openTasks = collectOpenTasks(cwd);
   const md = [
     `# Oturum Bağlam Özeti (${stamp})`,
-    `- **Sağlayıcı:** ${info.provider} | **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / ${Math.round(info.maxWindow / 1000)}K)`,
+    `- **Sağlayıcı:** ${provider} | **Proje:** ${projectSlug(cwd)} | **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / ${Math.round(info.maxWindow / 1000)}K)`,
     `- **Transcript:** ${tp}`,
     '',
     '## Son Kullanıcı İstekleri',
     ...(info.userMsgs.length ? info.userMsgs.map((m) => `- ${m}`) : ['- (yok)']),
+    ...(openTasks.length ? ['', '## Açık Kalan Maddeler', ...openTasks.map((t) => `- [ ] ${t}`)] : []),
     '',
     '## Son Çalışılan Dosyalar',
     ...(info.touched.length ? info.touched.map((f) => `- ${f}`) : ['- (yok)']),
@@ -355,6 +413,7 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   const archiveFile = path.join(msgDir, `summary-${stamp}.md`);
   fs.writeFileSync(latestFile, md, 'utf8');
   fs.writeFileSync(archiveFile, md, 'utf8');
+  pruneOldSummaries(msgDir, 10);
   return archiveFile;
 }
 
@@ -406,21 +465,34 @@ function graphifyStart(cwd) {
     : '[graphify] First code graph is building in the background (graphify-out/); use `graphify query` once it exists.';
 }
 
-function findLatestSummaryFile(msgDir) {
-  if (!fs.existsSync(msgDir)) return null;
+function findLatestSummaryFile(cwd, explicitPath) {
+  const activeProv = detectProvider(explicitPath, null);
+  const providers = [activeProv, 'gemini', 'claude', 'codex', 'cursor', 'windsurf'];
+  const seen = new Set();
   let best = null;
   let bestMtime = 0;
-  try {
-    for (const f of fs.readdirSync(msgDir)) {
-      if (!/^summary-.*\.md$/i.test(f)) continue;
-      const p = path.join(msgDir, f);
-      const m = fs.statSync(p).mtimeMs;
-      if (m > bestMtime) { bestMtime = m; best = p; }
-    }
-  } catch { /* ignore */ }
-  if (best) return best;
-  const fallback = path.join(msgDir, 'son-ozet.md');
-  return fs.existsSync(fallback) ? fallback : null;
+  for (const prov of providers) {
+    if (seen.has(prov)) continue;
+    seen.add(prov);
+    const msgDir = messagesDirFor(prov, cwd);
+    if (!fs.existsSync(msgDir)) continue;
+    try {
+      for (const f of fs.readdirSync(msgDir)) {
+        if (!/^summary-.*\.md$/i.test(f)) continue;
+        const p = path.join(msgDir, f);
+        const m = fs.statSync(p).mtimeMs;
+        if (m > bestMtime) { bestMtime = m; best = p; }
+      }
+      if (!best) {
+        const fb = path.join(msgDir, 'son-ozet.md');
+        if (fs.existsSync(fb)) {
+          const m = fs.statSync(fb).mtimeMs;
+          if (m > bestMtime) { bestMtime = m; best = fb; }
+        }
+      }
+    } catch { /* ignore */ }
+  }
+  return best;
 }
 
 function sessionStart(input) {
@@ -431,8 +503,7 @@ function sessionStart(input) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
   }
-  let latestMsg = null;
-  try { latestMsg = findLatestSummaryFile(messagesDir(cwd)); } catch { /* ignore */ }
+  const latestMsg = findLatestSummaryFile(cwd, input.transcript_path);
   if (latestMsg) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
     if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
