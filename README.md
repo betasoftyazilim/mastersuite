@@ -51,7 +51,8 @@ node tools/tests/benchmark-overhead.test.js
 - **Developer Power Tools, Ecosystem MCP & Self-Improving Memory:**
   - `ast_grep_search` (`@ast-grep/cli`), `repomix_pack` (`repomix`), `context7_docs` (live library docs), `skills_discover` (`skills.sh`), `rea_run` (`morluto/rea` reverse engineering CLI).
   - Built-in ecosystem MCP tools ([`tools/mcp/integrations_tools.js`](./tools/mcp/integrations_tools.js)): `db_query` (read-only SQLite/MySQL/PostgreSQL/Supabase/MSSQL/MongoDB), `web_search` (Brave Search/Tavily/DuckDuckGo), `github_ops` (GitHub REST v3), `workspace_ops` (Slack & Notion), `cloud_ops` (Cloudflare v4 & AWS CLI), `openrouter_route` (OpenRouter multi-LLM).
-  - Hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) + **Project lessons** (`.master-suite/lessons.json`) with **project-first recall priority**, plus continuous QA feedback (`skills/qa/bug-reports/feedback-queue.md` → `skill-manager`).
+  - Adaptive hybrid memory (`record_lesson` & `recall_lessons`): **Global lessons** (`~/.master-suite/lessons.json`) + **Project lessons** (`.master-suite/lessons.json`) with **project-first recall priority**, 3-gram semantic similarity + Turkish-folded field-weighted scoring, and continuous QA feedback (`skills/qa/bug-reports/feedback-queue.md` → `skill-manager`).
+  - Complexity-aware Swarm Routing (`route_task` / `tools/lib/orchestration.js`): Automatic complexity scoring (1–10) and parallel swarm role recommendations (`Swarm: recommended`).
 
 ---
 
@@ -201,6 +202,7 @@ node tools/bom.js tools rules agents README.md package.json
 
 Full history: [`CHANGELOG.md`](./CHANGELOG.md).
 
+- **2026-12 — Adaptive Memory, Swarm Complexity & Design Presets:** Added Ruflo-inspired zero-dependency 3-gram semantic lesson scoring (`learn_tools.js`), complexity-based swarm role recommendations (`orchestration.js`), and curated design system presets (`companents/presets/`, `DESIGN.md.template`).
 - **2026-12 — Architecture & Ecosystem Maturity:** Symmetric 6-domain `skills/` + `rules/` + `agents/` layout, standalone `mcp/` hub (12 folders), 7 new MCP tools (`rea_run`, `db_query`, `web_search`, `github_ops`, `workspace_ops`, `cloud_ops`, `openrouter_route` → **70 MCP tools**, **-82.4%** LITE mode), 21 new framework/DevOps/QA/SOLID rules, 36 specialized agents (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), `tools/tests/llm-evals/` + `tools/tests/e2e/`, auto-generated [`CATALOG.md`](./CATALOG.md), MCP doc-tool cross-validation (`orch.mcp.sync`), rate-limit/retry/audit/prompt-injection guards, and real transcript-based [`tools/token_telemetry.js`](./tools/token_telemetry.js).
 
 ---

@@ -6,10 +6,11 @@ For explicit inspection produce findings before fixes unless fixes were requeste
 
 1. Product/task fit and truthful content.
 2. Main action, hierarchy, reading order and navigation.
-3. Real keyboard/focus/overlay/form behavior and relevant states.
+3. Real keyboard/focus/overlay/form behavior, visible `:focus-visible` states and WCAG contrast (`>= 4.5:1` body text, `>= 3:1` large text/UI controls).
 4. Responsive reflow, Turkish/long content, text zoom, images and motion.
-5. Tokens, typography, spacing, alignment and visual coherence.
-6. Applicable static/build/performance checks.
+5. Tokens (`DESIGN.md` contract alignment), typography, spacing, alignment and visual coherence.
+6. Interaction opportunities (state transitions on tabs, modals, toasts, collapsibles), motion easing, `prefers-reduced-motion`, `>= 44px` hit-areas and UX click budget (`<= 3` clicks for primary flow).
+7. Applicable static/build/performance checks and dual-viewport (`1440px` desktop + `375px` mobile) screenshot verification via `agent_browser_*` / `audit_ui`.
 
 Use the existing visual gate at ../premium-web-art-director/references/visual-quality-gate.md for viewport and before/after requirements. Use an available authorized browser; no assumption that an upstream CLI, Chrome debugger or browser extension is installed.
 

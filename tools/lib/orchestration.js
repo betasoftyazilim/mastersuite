@@ -378,6 +378,15 @@ function route({ task = '', paths = [], project = null } = {}) {
     crossRules = crossRules.slice(0, 2);
   }
 
+  const complexityScore = Math.min(10,
+    (nonMeta.length * 2) +
+    (paths.length >= 4 ? 2 : paths.length >= 2 ? 1 : 0) +
+    (['new-feature', 'refactor', 'security-audit', 'ui-ux-audit'].includes(intent.id) ? 2 : 1) +
+    (task.length > 120 ? 1 : 0)
+  );
+  const swarmRecommended = complexityScore >= 5 || nonMeta.length >= 2 || paths.length >= 4;
+  const parallelRoles = [...new Set([leadId, ...supportIds].filter(Boolean))];
+
   return {
     task: task.trim().slice(0, 160),
     intent: { id: intent.id, title: intent.title, hits: top.score > 0 ? top.hits : [], confidence },
@@ -387,6 +396,12 @@ function route({ task = '', paths = [], project = null } = {}) {
     stack: profile && profile.stack ? profile.stack : null,
     lead: leadId ? { id: leadId, type: agentRef(leadId, o), model: modelFor(leadId), tier: o.agentById.get(leadId).tier } : null,
     support: supportIds.map((id) => ({ id, type: agentRef(id, o), model: modelFor(id) })),
+    complexity: {
+      score: complexityScore,
+      level: complexityScore >= 7 ? 'high' : complexityScore >= 4 ? 'medium' : 'low',
+      swarmRecommended,
+      parallelRoles
+    },
     skill: primary ? `${pluginId()}:${primary}` : null,
     modules,
     rules,
@@ -420,6 +435,7 @@ function renderCard(c) {
   else L.push(`Plan: PM [${c.plan.template}] - dispatch project-manager: plan_task {write:true} -> docs/plan.md, then follow it.`);
   for (const r of c.crossRules) L.push(`Cross: ${r.action.length > 170 ? r.action.slice(0, r.action.lastIndexOf(';', 170) > 60 ? r.action.lastIndexOf(';', 170) : 170) + ' ...' : r.action}`);
   L.push(`Gates: ${c.gates.join(', ')} | mode=${c.tokenMode}`);
+  if (c.complexity && c.complexity.swarmRecommended) L.push(`Swarm: recommended (score=${c.complexity.score}/10, roles=${c.complexity.parallelRoles.join('+') || 'lead'})`);
   if (c.intent.confidence === 'low') L.push('Note: low confidence - state the intent in one line and proceed with the lead above.');
   return L.slice(0, o.tokenPolicy.caps.cardLines).join('\n');
 }

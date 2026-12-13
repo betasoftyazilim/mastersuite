@@ -1,0 +1,15 @@
+/* Master Suite Sektörel Preset: SaaS & Yönetim Paneli (BS5 Uyumlu) */
+:root {
+  --ms-bg: #f4f6fa;
+  --ms-surface: #ffffff;
+  --ms-text: #111827;
+  --ms-muted: #64748b;
+  --ms-accent: #f26522;
+  --ms-border: rgba(15, 23, 42, 0.08);
+  --ms-radius: 12px;
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+

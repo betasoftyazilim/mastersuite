@@ -1,0 +1,15 @@
+/* Master Suite Sektörel Preset: E-Ticaret (BS5 Uyumlu) */
+:root {
+  --ms-bg: #ffffff;
+  --ms-surface: #fafafa;
+  --ms-text: #18181b;
+  --ms-muted: #52525b;
+  --ms-accent: #059669;
+  --ms-border: rgba(24, 24, 27, 0.09);
+  --ms-radius: 10px;
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+

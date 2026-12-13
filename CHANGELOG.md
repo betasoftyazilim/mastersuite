@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.62 — 2026-12-13
+- Updated README.md, companents/libs/choices/choices.min.css, companents/libs/choices/choices.min.js, companents/presets/corporate-showcase.css, companents/presets/ecommerce-clean.css (+9 more)
+
 ## 3.2.61 — 2026-12-08
 - Updated CATALOG.md, README.md, agents/project-manager/product-researcher.md, agents/project-manager/project-manager.md, agents/project-manager/software-project-manager.md (+17 more)
 

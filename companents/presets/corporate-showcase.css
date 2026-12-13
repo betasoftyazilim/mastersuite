@@ -1,0 +1,15 @@
+/* Master Suite Sektörel Preset: Kurumsal Vitrin (BS5 Uyumlu) */
+:root {
+  --ms-bg: #ffffff;
+  --ms-surface: #f1f5f9;
+  --ms-text: #0f172a;
+  --ms-muted: #475569;
+  --ms-accent: #2563eb;
+  --ms-border: rgba(15, 23, 42, 0.08);
+  --ms-radius: 10px;
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+

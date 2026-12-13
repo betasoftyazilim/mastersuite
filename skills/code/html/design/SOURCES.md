@@ -15,6 +15,10 @@ Reviewed 2026-10-22. This is one Master Suite workflow with selected source cont
 | [Astryx](https://github.com/meta/astryx) | Token/theme-by-CSS-variables idea; React-only components | slop-gates.md | MIT. Not installed; used only in React projects |
 | [Hairline](https://github.com/lucasmarkes/hairline) | Optional pointer-reactive hero figures | slop-gates.md | MIT. Not bundled; opt-in per page |
 | [21st MCP](https://github.com/21st-dev/magic-mcp) | Optional component search/inspiration | slop-gates.md | ISC. Needs owner's API key; not configured |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | Root `DESIGN.md` token contract template | DESIGN.md.template, workflow.md | Original synthesis; no upstream repo bundled |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Micro-interaction easing, hit-areas and reduced-motion discipline | components.md, review.md | Original synthesis |
+| [gstack / oil-ui / fireworks](https://github.com/garrytan/gstack) | Multi-direction explore, dual-viewport (`1440px`/`375px`) browser QA gate | workflow.md, review.md | Original synthesis using local `agent_browser_*` |
+| [ux-pilot / find-animation-opportunities](https://github.com/Sakaax/ux-pilot) | 3-point quick discovery, WCAG contrast/focus gates & state-transition polish | workflow.md, review.md | Original lightweight synthesis; no external plugin installed |
 
 ## Provenance and updates
 

@@ -1,0 +1,15 @@
+/* Master Suite Sektörel Preset: Haber & Editoryal (BS5 Uyumlu) */
+:root {
+  --ms-bg: #ffffff;
+  --ms-surface: #f8fafc;
+  --ms-text: #0f172a;
+  --ms-muted: #475569;
+  --ms-accent: #dc2626;
+  --ms-border: rgba(15, 23, 42, 0.1);
+  --ms-radius: 8px;
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+

@@ -38,4 +38,11 @@ Use the existing framework's component, hydration and state conventions. On Reac
 
 Measure performance before optimization claims. Reserve media layout, avoid unnecessary client JavaScript and preserve useful loading/error behavior. Use existing qa/performance tools instead of introducing another general scanner.
 
+## Motion, micro-interactions and UX budget
+- Use responsive easing (`150ms–240ms cubic-bezier(0.22, 1, 0.36, 1)`) and interruptible transitions; avoid bouncy/overshoot gimmicks on enterprise controls.
+- Prefer subtle semi-transparent borders (`rgba(..., 0.08–0.14)`) and layered elevation over harsh solid borders.
+- Keep interactive touch/click targets at least `44x44px` (or equivalent hit-area padding).
+- Respect `@media (prefers-reduced-motion: reduce)` and ensure scroll-triggered reveals never cause layout shift (`CLS = 0`).
+- Enforce a primary task UX click budget: core actions must complete in `<= 3` clicks without redundant confirmation modals.
+
 Zorunlu kapı (Floor + semantik HTML 1A): [slop-gates.md](slop-gates.md)

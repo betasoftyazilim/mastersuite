@@ -1,0 +1,36 @@
+# DESIGN.md — Proje Tasarım Sözleşmesi
+
+> Bu dosya ajanın bileşenler arası renk, tipografi, boşluk ve etkileşim tutarlılığını kilitleyen tek doğruluk kaynağıdır.
+
+## 1. Marka & Atmosfer
+- **Sektör / Yüzey:** (Örn: SaaS Dashboard / Haber Portalı / Kurumsal Vitrin / E-Ticaret)
+- **Görsel Yön:** (Örn: Quiet Chrome, Editoryal, Endüstriyel Monokrom)
+
+## 2. Renk Token'ları
+- `--surface-bg`: `#ffffff`
+- `--surface-muted`: `#f8fafc`
+- `--text-primary`: `#0f172a`
+- `--text-muted`: `#64748b`
+- `--accent`: `#f26522`
+- `--border-subtle`: `rgba(15, 23, 42, 0.08)`
+
+## 3. Tipografi & Ölçek
+- **Başlık Fontu:** (Örn: Barlow / Inter / Plus Jakarta Sans)
+- **Gövde Fontu:** (Örn: Inter / system-ui)
+- **Ölçek:** H1 `clamp(1.75rem, 2.5vw, 2.5rem)`, Body `1rem` (`line-height: 1.6`), Small `0.875rem`
+
+## 4. Yerleşim & Boşluk
+- **Maksimum Genişlik:** `1280px`
+- **Bölüm Aralığı:** `60px` (`padding: 60px 0;`)
+- **Kart Yarıçapı & Gölge:** `12px`, `0 1px 3px rgba(15, 23, 42, 0.06)`
+
+## 5. Etkileşim & Hareket (Motion)
+- **Geçiş Süresi:** `150ms–240ms cubic-bezier(0.22, 1, 0.36, 1)`
+- **Azaltılmış Hareket:** `@media (prefers-reduced-motion: reduce)` zorunlu
+- **Minimum Tıklama Alanı:** `44x44px`
+
+## 6. Anti-Pattern Yasakları
+- Rastgele mor/neon gradient veya görsel ağırlığı olmayan yüzen rozet yığını yok.
+- Saf `#000000` zemin/metin veya inline `style=""` / inline `<script>` yok.
+- Birincil kullanıcı akışı 3 tıklamayı aşmamalı.
+
