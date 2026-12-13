@@ -210,7 +210,7 @@ const tools = [
         .sort((x, y) => y.score - x.score || (y.l.hits || 0) - (x.l.hits || 0))
         .slice(0, 5);
       if (!scored.length) return text('Eşleşen geçmiş ders yok.');
-      return text(scored.map(({ l, score }) => `[${l.category}${l._scope === 'project' ? ' · project' : ''} | skor=${score.toFixed(2)} | tekrar=${l.hits || 1}] ${l.symptom}\n  Neden: ${l.root_cause}\n  Çözüm: ${l.fix}`).join('\n\n'));
+      return text(scored.map(({ l, score }) => `[${l.category}${l._scope === 'project' ? ' · project' : ''}] ${l.symptom} (skor=${score.toFixed(2)}, tekrar=${l.hits || 1})\n  Neden: ${l.root_cause}\n  Çözüm: ${l.fix}`).join('\n\n'));
     },
   },
 ];
