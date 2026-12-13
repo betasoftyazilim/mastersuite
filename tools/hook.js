@@ -359,6 +359,24 @@ function graphifyStart(cwd) {
     : '[graphify] First code graph is building in the background (graphify-out/); use `graphify query` once it exists.';
 }
 
+function findLatestSummaryFile(docsDir) {
+  const msgDir = path.join(docsDir, 'messages');
+  if (!fs.existsSync(msgDir)) return null;
+  let best = null;
+  let bestMtime = 0;
+  try {
+    for (const f of fs.readdirSync(msgDir)) {
+      if (!/^summary-.*\.md$/i.test(f)) continue;
+      const p = path.join(msgDir, f);
+      const m = fs.statSync(p).mtimeMs;
+      if (m > bestMtime) { bestMtime = m; best = p; }
+    }
+  } catch { /* ignore */ }
+  if (best) return best;
+  const fallback = path.join(msgDir, 'son-ozet.md');
+  return fs.existsSync(fallback) ? fallback : null;
+}
+
 function sessionStart(input) {
   const cwd = path.resolve(input.cwd || process.cwd());
   const docs = path.join(cwd, 'docs');
@@ -367,10 +385,10 @@ function sessionStart(input) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
   }
-  const latestMsg = path.join(docs, 'messages', 'son-ozet.md');
-  if (fs.existsSync(latestMsg)) {
+  const latestMsg = findLatestSummaryFile(docs);
+  if (latestMsg) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
-    if (summary) notes.push(`[master-suite auto-archived context summary]\n${summary}`);
+    if (summary) notes.push(`[master-suite auto-loaded summary: ${path.basename(latestMsg)} — projeye dönüşte buradan devam et]\n${summary}`);
   }
   try { const g = graphifyStart(cwd); if (g) notes.push(g); } catch { /* optional integration */ }
   out('SessionStart', notes.join('\n\n'));
