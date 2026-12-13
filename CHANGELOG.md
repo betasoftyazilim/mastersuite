@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.71 — 2026-12-13
+- Updated skills/code/html/design/components.md, skills/code/html/design/review.md, tools/hook.js, tools/lib/output-filter.js, tools/mcp_server.js (+1 more)
+
 ## 3.2.70 — 2026-12-13
 - Updated README.md
 

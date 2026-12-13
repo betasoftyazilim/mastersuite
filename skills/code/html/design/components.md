@@ -22,6 +22,12 @@ Commerce surfaces need price/currency, variants, stock and cart/checkout states 
 
 Prioritize tasks, useful density, headings, filters and data relationships. Distinguish loading, empty, stale, permission-denied and failure. Provide a usable narrow-screen table strategy; do not silently hide essential columns. Sorting/filtering must have visible and accessible state.
 
+Apply a **Modern B2B SaaS Dashboard UI** (**Card-Based Elevated UI / Bento Grid**) structure without adding extra framework dependencies:
+- **Balanced Bento Density (Zero Dead Space):** Keep asymmetric/balanced grid proportions (e.g., 4-col KPI row above an 8/4 or 7/5 main chart + summary stack). Never leave large empty cards or half-empty side panels; pair primary metrics with compact secondary breakdowns or actionable lists.
+- **Data-Rich KPI Cards:** Structure KPI cards with clear visual hierarchy: saturated icon badge + metric label, high-contrast primary value, and a bottom row pairing a **Status Badge / Pill** (trend, health or percentage) with an inline **Sparkline** or compact micro-indicator.
+- **Top Control & Navigation Bar:** Combine global search, live status pills (e.g., online nodes, mode) and quick actions in the top header; place a **Segmented Tab Bar / Pill Tabs** strip for sub-views and keep scope filters (time range, node selector, refresh, primary CTA) aligned in the overview header.
+- **Visual Contrast & Elevation:** Use crisp active sidebar states (filled pill or strong left/tint contrast), subtle `1px` borders (`rgba(..., 0.08–0.14)`), consistent `12px` card radius, and soft layered elevation instead of flat washed-out boxes.
+
 Choose chart type from the analytical question, not appearance. Provide labels, units, legends and an equivalent text/table path; do not rely on color alone. Charts data search is a starting point, not accessibility proof.
 
 ## Content, documentation and portfolios

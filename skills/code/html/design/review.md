@@ -8,7 +8,7 @@ For explicit inspection produce findings before fixes unless fixes were requeste
 2. Main action, hierarchy, reading order and navigation.
 3. Real keyboard/focus/overlay/form behavior, visible `:focus-visible` states and WCAG contrast (`>= 4.5:1` body text, `>= 3:1` large text/UI controls).
 4. Responsive reflow, Turkish/long content, text zoom, images and motion.
-5. Tokens (`DESIGN.md` contract alignment), typography, spacing, alignment and visual coherence.
+5. Tokens (`DESIGN.md` contract alignment), typography, spacing, alignment, visual coherence and **SaaS Dashboard density** (no dead/empty card halves; KPI cards pair value + Status Badge/Pill + Sparkline/micro-visual; Segmented Tab Bar / Pill Tabs and elevated card contrast are crisp).
 6. Interaction opportunities (state transitions on tabs, modals, toasts, collapsibles), motion easing, `prefers-reduced-motion`, `>= 44px` hit-areas and UX click budget (`<= 3` clicks for primary flow).
 7. Applicable static/build/performance checks and dual-viewport (`1440px` desktop + `375px` mobile) screenshot verification via `agent_browser_*` / `audit_ui`.
 

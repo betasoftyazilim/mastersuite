@@ -175,57 +175,104 @@ function quickSyntaxCheck(file) {
   return null;
 }
 
+function extractErrorSignal(input, syntaxError) {
+  if (syntaxError) return `syntax:${syntaxError.slice(0, 80)}`;
+  if (input.error) return String(input.error).slice(0, 80);
+  const tr = input.tool_response;
+  if (!tr) return '';
+  if (typeof tr === 'object') {
+    if (tr.isError || tr.is_error) return JSON.stringify(tr).slice(0, 80);
+    const txt = String(tr.output || tr.stderr || tr.content || '');
+    const m = txt.match(/(?:Command exited with code [1-9]\d*|Syntax error in [^\n]+|ERR_[A-Z_]+)/);
+    return m ? m[0].slice(0, 80) : '';
+  }
+  const s = String(tr);
+  const m = s.match(/(?:Command exited with code [1-9]\d*|Syntax error in [^\n]+)/);
+  return m ? m[0].slice(0, 80) : '';
+}
+
+function trackFailureLoop(sid, key, errSignal) {
+  try {
+    fs.mkdirSync(STATE_DIR, { recursive: true });
+    const f = path.join(STATE_DIR, `loop_${safeId(sid)}.json`);
+    let state = { key: '', count: 0 };
+    if (fs.existsSync(f)) {
+      try { state = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { state = { key: '', count: 0 }; }
+    }
+    if (!errSignal) {
+      if (state.key === key && state.count > 0) fs.writeFileSync(f, JSON.stringify({ key: '', count: 0 }));
+      return null;
+    }
+    const nextCount = state.key === key ? (Number(state.count) || 0) + 1 : 1;
+    fs.writeFileSync(f, JSON.stringify({ key, count: nextCount, signal: errSignal }));
+    if (nextCount >= 3) {
+      return `[LOOP GUARD] Aynı hedef/komut art arda ${nextCount} kez başarısız oldu (${errSignal}). Aynı adımı yineleme; kök nedeni incele veya yaklaşımı değiştir.`;
+    }
+  } catch { /* ignore */ }
+  return null;
+}
+
 function post(input) {
   const ti = input.tool_input || {};
-  const file = ti.file_path || ti.path || ti.notebook_path;
-  if (!file || typeof file !== 'string') return;
-  const abs = path.resolve(input.cwd || process.cwd(), file);
-  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return;
   const tool = String(input.tool_name || '');
+  const file = ti.file_path || ti.path || ti.notebook_path;
   const notes = [];
+  let syntaxError = null;
+  let abs = null;
 
-  if (/Edit|Write|fs_write|fs_edit/i.test(tool)) {
-    if (stripBom(abs)) notes.push(`BOM removed from ${path.basename(abs)} (UTF-8 without BOM is mandatory for this file type).`);
-    const syntaxError = quickSyntaxCheck(abs);
-    if (syntaxError) notes.push(`Syntax error in ${path.basename(abs)}: ${syntaxError}`);
-  }
-
-  if (!isInside(abs, ROOT)) {
-    const hit = rulesForFile(abs, loadOrchestration());
-    if (hit) {
-      if (!hit.rules.includes('rules/code/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/code/html.md')) && containsHtml(abs)) hit.rules.push('rules/code/html.md');
-      const sid = input.session_id;
-      for (const rel of hit.rules) {
-        if (fs.existsSync(flagFile(sid, rel))) continue;
-        const f = path.join(ROOT, rel);
-        if (!fs.existsSync(f)) continue;
-        let block = `[master-suite ${rel} - loaded once for this session because you touched ${path.basename(abs)}]\n${noBom(fs.readFileSync(f, 'utf8')).trim()}`;
-        const room = MAX_TOTAL - (notes.length ? notes.join('\n\n').length + 2 : 0);
-        if (block.length > room) {
-          if (notes.length) continue; // does not fit next to what is queued: arrives on the next touch (not claimed)
-          block = `${block.slice(0, room - 60)}\n...(cut; full file: ${rel})`;
-        }
-        if (claim(sid, rel)) notes.push(block);
+  if (file && typeof file === 'string') {
+    const candidate = path.resolve(input.cwd || process.cwd(), file);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      abs = candidate;
+      if (/Edit|Write|fs_write|fs_edit/i.test(tool)) {
+        if (stripBom(abs)) notes.push(`BOM removed from ${path.basename(abs)} (UTF-8 without BOM is mandatory for this file type).`);
+        syntaxError = quickSyntaxCheck(abs);
+        if (syntaxError) notes.push(`Syntax error in ${path.basename(abs)}: ${syntaxError}`);
       }
-      const lessonKey = 'lessons-' + hit.domain;
-      if (!fs.existsSync(flagFile(sid, lessonKey)) && claim(sid, lessonKey)) {
-        const lf = path.join(os.homedir(), '.master-suite', 'lessons.json');
-        if (fs.existsSync(lf)) {
-          try {
-            const all = JSON.parse(noBom(fs.readFileSync(lf, 'utf8')));
-            const matched = (Array.isArray(all) ? all : [])
-              .filter((l) => String(l.category || '').toLowerCase() === hit.domain.toLowerCase())
-              .sort((a, b) => (b.hits || 0) - (a.hits || 0))
-              .slice(0, 3);
-            if (matched.length) {
-              notes.push(`[master-suite learned lessons for ${hit.domain} — avoid repeating]\n` + matched.map((l) => `- ${l.symptom} -> ${l.fix}`).join('\n'));
+
+      if (!isInside(abs, ROOT)) {
+        const hit = rulesForFile(abs, loadOrchestration());
+        if (hit) {
+          if (!hit.rules.includes('rules/code/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/code/html.md')) && containsHtml(abs)) hit.rules.push('rules/code/html.md');
+          const sid = input.session_id;
+          for (const rel of hit.rules) {
+            if (fs.existsSync(flagFile(sid, rel))) continue;
+            const f = path.join(ROOT, rel);
+            if (!fs.existsSync(f)) continue;
+            let block = `[master-suite ${rel} - loaded once for this session because you touched ${path.basename(abs)}]\n${noBom(fs.readFileSync(f, 'utf8')).trim()}`;
+            const room = MAX_TOTAL - (notes.length ? notes.join('\n\n').length + 2 : 0);
+            if (block.length > room) {
+              if (notes.length) continue; // does not fit next to what is queued: arrives on the next touch (not claimed)
+              block = `${block.slice(0, room - 60)}\n...(cut; full file: ${rel})`;
             }
-          } catch { /* ignore */ }
+            if (claim(sid, rel)) notes.push(block);
+          }
+          const lessonKey = 'lessons-' + hit.domain;
+          if (!fs.existsSync(flagFile(sid, lessonKey)) && claim(sid, lessonKey)) {
+            const lf = path.join(os.homedir(), '.master-suite', 'lessons.json');
+            if (fs.existsSync(lf)) {
+              try {
+                const all = JSON.parse(noBom(fs.readFileSync(lf, 'utf8')));
+                const matched = (Array.isArray(all) ? all : [])
+                  .filter((l) => String(l.category || '').toLowerCase() === hit.domain.toLowerCase())
+                  .sort((a, b) => (b.hits || 0) - (a.hits || 0))
+                  .slice(0, 3);
+                if (matched.length) {
+                  notes.push(`[master-suite learned lessons for ${hit.domain} — avoid repeating]\n` + matched.map((l) => `- ${l.symptom} -> ${l.fix}`).join('\n'));
+                }
+              } catch { /* ignore */ }
+            }
+          }
+          pruneOldState();
         }
       }
-      pruneOldState();
     }
   }
+
+  const loopTarget = abs || String(ti.command || ti.CommandLine || ti.query || '').slice(0, 80);
+  const loopNote = trackFailureLoop(input.session_id, `${tool}:${loopTarget}`, extractErrorSignal(input, syntaxError));
+  if (loopNote) notes.push(loopNote);
+
   try { checkThresholdArchive(input.cwd || process.cwd(), input.session_id, input.transcript_path); } catch { /* ignore */ }
   out('PostToolUse', notes.join('\n\n'));
 }

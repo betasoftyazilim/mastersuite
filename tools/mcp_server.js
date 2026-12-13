@@ -43,6 +43,7 @@ const DRAIN_MS = 5000;
 
 const O = require('./lib/orchestration');
 const P = require('./lib/project');
+const { stripOutputNoise } = require('./lib/output-filter');
 const { spill, fail, guardPath, guardTarget, allowedRoots, stripBom, runProcess } = require('./mcp/common');
 
 function readVersion() {
@@ -69,13 +70,14 @@ async function runTool(script, args = [], stdinInput = null, opts = {}) {
   return out || (r.error ? `Hata: ${r.error}` : r.code ? `çıkış kodu: ${r.code}` : '');
 }
 
-/** Cut long text to head + tail; the full text goes to a spill file. */
+/** Cut long text to head + tail after stripping ANSI/progress noise; raw full text goes to a spill file. */
 function compact(text, label) {
-  if (text.length <= MAX_CHARS) return text;
+  const cleaned = stripOutputNoise(text);
+  if (cleaned.length <= MAX_CHARS) return cleaned;
   const file = spill(label, text);
   const head = Math.floor(MAX_CHARS * 0.4);
   const tail = MAX_CHARS - head;
-  return `${text.slice(0, head)}\n[... ${text.length - MAX_CHARS} chars cut; full text: ${file} (read it with fs_read offset/limit) ...]\n${text.slice(text.length - tail)}`;
+  return `${cleaned.slice(0, head)}\n[... ${cleaned.length - MAX_CHARS} chars cut; full text: ${file} (read it with fs_read offset/limit) ...]\n${cleaned.slice(cleaned.length - tail)}`;
 }
 
 const cut = (s, n) => {
