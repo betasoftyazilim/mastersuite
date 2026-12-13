@@ -231,6 +231,11 @@ function post(input) {
   out('PostToolUse', notes.join('\n\n'));
 }
 
+function messagesDir(cwd) {
+  const name = path.basename(path.resolve(cwd)).replace(/[^\p{L}\p{N}._-]+/gu, '_') || 'proje';
+  return path.join(os.homedir(), '.claude', 'messages', name);
+}
+
 function walkJsonl(dir, depth, maxDepth, outList) {
   if (depth > maxDepth || !fs.existsSync(dir)) return;
   try {
@@ -327,7 +332,7 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   const tp = findLatestTranscript(transcriptPath);
   if (!tp) return null;
   const info = summarizeTranscript(tp);
-  const msgDir = path.join(cwd, 'docs', 'messages');
+  const msgDir = messagesDir(cwd);
   fs.mkdirSync(msgDir, { recursive: true });
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
@@ -401,8 +406,7 @@ function graphifyStart(cwd) {
     : '[graphify] First code graph is building in the background (graphify-out/); use `graphify query` once it exists.';
 }
 
-function findLatestSummaryFile(docsDir) {
-  const msgDir = path.join(docsDir, 'messages');
+function findLatestSummaryFile(msgDir) {
   if (!fs.existsSync(msgDir)) return null;
   let best = null;
   let bestMtime = 0;
@@ -427,7 +431,8 @@ function sessionStart(input) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
   }
-  const latestMsg = findLatestSummaryFile(docs);
+  let latestMsg = null;
+  try { latestMsg = findLatestSummaryFile(messagesDir(cwd)); } catch { /* ignore */ }
   if (latestMsg) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
     if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
