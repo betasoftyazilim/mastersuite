@@ -4,8 +4,7 @@
 /**
  * Claude Code plugin hook (stdin JSON in, optional JSON out). Never blocks: every failure exits 0 silently.
  *
- *   hook.js session-start   injects a 3-5 line project memory (plan progress, last devir rows, stack) when docs/ exists,
- *                           and starts a background offline Graphify code-graph rebuild (graphify update .)
+ *   hook.js session-start   injects a 3-5 line project memory (plan progress, last devir rows, stack) when docs/ exists.
  *   hook.js post            PostToolUse for Read/Edit/Write/fs_*:
  *                             1. strips a UTF-8 BOM from the file just written (Edit/Write) - only for file types where a BOM is a
  *                                defect (PHP, JSON, JS, HTML, CSS, SQL, YAML, TXT, MD, .htaccess, .env: tools/lib/encoding.js
@@ -433,38 +432,6 @@ function preCompact(input) {
   autoArchiveContextSummary(cwd, 'pre-compact', input.transcript_path);
 }
 
-// Graphify (https://github.com/Graphify-Labs/graphify): code knowledge graph, rebuilt in the background at session start.
-// Offline AST only (no LLM, nothing leaves the machine). Off with MASTER_SUITE_GRAPHIFY=0. Fails silently if the CLI is missing.
-function graphifyBin() {
-  const exe = process.platform === 'win32' ? 'graphify.exe' : 'graphify';
-  const dirs = (process.env.PATH || '').split(path.delimiter).concat(path.join(os.homedir(), '.local', 'bin'));
-  for (const d of dirs) { if (d && fs.existsSync(path.join(d, exe))) return path.join(d, exe); }
-  return null;
-}
-
-function graphifyStart(cwd) {
-  if (process.env.MASTER_SUITE_GRAPHIFY === '0') return '';
-  if (cwd === os.homedir() || cwd === path.parse(cwd).root || path.resolve(cwd).toLowerCase() === path.resolve(ROOT).toLowerCase()) return '';
-  const bin = graphifyBin();
-  if (!bin) return '';
-  const graph = path.join(cwd, 'graphify-out', 'graph.json');
-  let age = Infinity;
-  try { age = Date.now() - fs.statSync(graph).mtimeMs; } catch { /* no graph yet */ }
-  if (age > 5 * 60 * 1000) {
-    fs.mkdirSync(STATE_DIR, { recursive: true });
-    const log = fs.openSync(path.join(STATE_DIR, 'graphify.log'), 'a');
-    const child = require('child_process').spawn(bin, ['update', '.'], {
-      cwd, detached: true, stdio: ['ignore', log, log], windowsHide: true,
-      env: { ...process.env, GRAPHIFY_BACKEND: 'none' },
-    });
-    child.on('error', () => {});
-    child.unref();
-  }
-  return fs.existsSync(graph)
-    ? '[graphify] Code graph: graphify-out/GRAPH_REPORT.md. For structure/dependency questions try `graphify query "<question>"`, `graphify path A B`, `graphify explain X` before grepping. Rebuilt in the background each session.'
-    : '[graphify] First code graph is building in the background (graphify-out/); use `graphify query` once it exists.';
-}
-
 function findLatestSummaryFile(cwd, explicitPath) {
   const activeProv = detectProvider(explicitPath, null);
   const providers = [activeProv, 'gemini', 'claude', 'codex', 'cursor', 'windsurf'];
@@ -508,7 +475,6 @@ function sessionStart(input) {
     const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
     if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
   }
-  // graphify oturum açılışında devre dışı (sahip emri 2026-12-11: her yerde graphify-out klasörü açıyordu)
   out('SessionStart', notes.join('\n\n'));
 }
 
