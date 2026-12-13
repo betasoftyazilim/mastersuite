@@ -88,8 +88,8 @@ master-suite/
 ├── rules/                       core.md + AGENTS.md + 44 domain rules in 5 folders (code, design, devops, project-manager, qa)
 ├── mcp/                         12 standalone MCP integration skill folders
 ├── schema/                      orchestration.json, design-system.json & domain schemas
-├── hooks/hooks.json             SessionStart memory + PostToolUse quality/BOM/security gates
-├── companents/                  Local shared runtime bins (bin/), package caches (cache/), and libs (libs/)
+├── hooks/hooks.json             PreToolUse secret guard, SessionStart silent resume, PostToolUse quality/threshold gates & PreCompact auto-summary
+├── companents/                  Local shared runtime bins (bin/), package caches (cache/), libs (libs/choices/), and CSS presets (presets/)
 └── tools/                       mcp_server.js (70 tools), CLI auditors, and tests/ (unit, mcp, llm-evals/, e2e/)
 ```
 
@@ -202,6 +202,7 @@ node tools/bom.js tools rules agents README.md package.json
 
 Full history: [`CHANGELOG.md`](./CHANGELOG.md).
 
+- **2026-12 — Multi-Provider Auto Summary & Silent Resume (`v3.2.63–3.2.69`):** Added silent background context archiving (`PreCompact` + `60% / 75% / 90%` thresholds) to `~/.<provider>/messages/<project>/summary-YYYY-MM-DD-HH-MM.md` + `son-ozet.md` with 10-file rotation across Gemini/Antigravity, Claude Code, Codex, Cursor, and Windsurf, silent `SessionStart` auto-resume (without printing to chat), and preserved `[category · project]` tags in `recall_lessons`.
 - **2026-12 — Adaptive Memory, Swarm Complexity & Design Presets:** Added Ruflo-inspired zero-dependency 3-gram semantic lesson scoring (`learn_tools.js`), complexity-based swarm role recommendations (`orchestration.js`), and curated design system presets (`companents/presets/`, `DESIGN.md.template`).
 - **2026-12 — Architecture & Ecosystem Maturity:** Symmetric 6-domain `skills/` + `rules/` + `agents/` layout, standalone `mcp/` hub (12 folders), 7 new MCP tools (`rea_run`, `db_query`, `web_search`, `github_ops`, `workspace_ops`, `cloud_ops`, `openrouter_route` → **70 MCP tools**, **-82.4%** LITE mode), 21 new framework/DevOps/QA/SOLID rules, 36 specialized agents (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), `tools/tests/llm-evals/` + `tools/tests/e2e/`, auto-generated [`CATALOG.md`](./CATALOG.md), MCP doc-tool cross-validation (`orch.mcp.sync`), rate-limit/retry/audit/prompt-injection guards, and real transcript-based [`tools/token_telemetry.js`](./tools/token_telemetry.js).
 
