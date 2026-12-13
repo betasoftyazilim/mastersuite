@@ -227,7 +227,102 @@ function post(input) {
       pruneOldState();
     }
   }
+  try { checkThresholdArchive(input.cwd || process.cwd(), input.session_id, input.transcript_path); } catch { /* ignore */ }
   out('PostToolUse', notes.join('\n\n'));
+}
+
+function findLatestTranscript(explicitPath) {
+  if (explicitPath && fs.existsSync(explicitPath)) return explicitPath;
+  const brainDir = path.join(os.homedir(), '.gemini', 'antigravity', 'brain');
+  if (!fs.existsSync(brainDir)) return null;
+  let best = null;
+  let bestMtime = 0;
+  try {
+    for (const entry of fs.readdirSync(brainDir)) {
+      const p = path.join(brainDir, entry, '.system_generated', 'logs', 'transcript.jsonl');
+      if (!fs.existsSync(p)) continue;
+      const m = fs.statSync(p).mtimeMs;
+      if (m > bestMtime) { bestMtime = m; best = p; }
+    }
+  } catch { /* ignore */ }
+  return best;
+}
+
+function summarizeTranscript(transcriptPath) {
+  const raw = fs.readFileSync(transcriptPath, 'utf8').split(/\r?\n/).filter(Boolean);
+  let ctx = 0;
+  let lastStep = 0;
+  const userMsgs = [];
+  const touched = new Set();
+  for (const line of raw) {
+    let d;
+    try { d = JSON.parse(line); } catch { continue; }
+    if (d.type === 'PLANNER_RESPONSE') {
+      const inp = Number(d.input_tokens) || 0;
+      const cr = Number(d.cache_read_tokens) || 0;
+      if (inp + cr > 0) ctx = inp + cr;
+      if (d.step_index) lastStep = d.step_index;
+    } else if (d.type === 'USER_INPUT' && typeof d.content === 'string') {
+      const m = d.content.match(/<USER_REQUEST>\s*([\s\S]*?)\s*<\/USER_REQUEST>/i);
+      const txt = (m ? m[1] : d.content).replace(/\s+/g, ' ').trim();
+      if (txt) userMsgs.push(txt.slice(0, 140));
+    }
+    const content = typeof d.content === 'string' ? d.content : '';
+    const fileHits = content.match(/[A-Za-z]:[\\/][^\s"'<>]+?\.(?:php|js|ts|html|css|json|md|sql|py|cs)/g);
+    if (fileHits) for (const f of fileHits) touched.add(f);
+  }
+  return {
+    ctx,
+    pct: Math.round((ctx / 1000000) * 1000) / 10,
+    lastStep,
+    userMsgs: userMsgs.slice(-6),
+    touched: [...touched].slice(-12),
+  };
+}
+
+function autoArchiveContextSummary(cwd, reason, transcriptPath) {
+  if (!cwd || path.resolve(cwd) === os.homedir() || path.resolve(cwd).toLowerCase() === path.resolve(ROOT).toLowerCase()) return null;
+  const tp = findLatestTranscript(transcriptPath);
+  if (!tp) return null;
+  const info = summarizeTranscript(tp);
+  const msgDir = path.join(cwd, 'docs', 'messages');
+  fs.mkdirSync(msgDir, { recursive: true });
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const md = [
+    `# Oturum Bağlam Özeti (${stamp})`,
+    `- **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / 1M)`,
+    `- **Transcript:** ${tp}`,
+    '',
+    '## Son Kullanıcı İstekleri',
+    ...(info.userMsgs.length ? info.userMsgs.map((m) => `- ${m}`) : ['- (yok)']),
+    '',
+    '## Son Çalışılan Dosyalar',
+    ...(info.touched.length ? info.touched.map((f) => `- ${f}`) : ['- (yok)']),
+    '',
+  ].join('\n');
+  const latestFile = path.join(msgDir, 'son-ozet.md');
+  const archiveFile = path.join(msgDir, `ozet-${stamp}.md`);
+  fs.writeFileSync(latestFile, md, 'utf8');
+  fs.writeFileSync(archiveFile, md, 'utf8');
+  return latestFile;
+}
+
+function checkThresholdArchive(cwd, sid, transcriptPath) {
+  const tp = findLatestTranscript(transcriptPath);
+  if (!tp) return;
+  const info = summarizeTranscript(tp);
+  const bucket = info.pct >= 90 ? '90' : info.pct >= 75 ? '75' : info.pct >= 60 ? '60' : '';
+  if (!bucket) return;
+  const key = `auto-msg-${bucket}`;
+  if (fs.existsSync(flagFile(sid, key)) || !claim(sid, key)) return;
+  autoArchiveContextSummary(cwd, `esik-%${bucket}`, tp);
+}
+
+function preCompact(input) {
+  const cwd = path.resolve(input.cwd || process.cwd());
+  autoArchiveContextSummary(cwd, 'pre-compact', input.transcript_path);
 }
 
 // Graphify (https://github.com/Graphify-Labs/graphify): code knowledge graph, rebuilt in the background at session start.
@@ -270,6 +365,11 @@ function sessionStart(input) {
     const P = require('./lib/project');
     notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
   }
+  const latestMsg = path.join(docs, 'messages', 'son-ozet.md');
+  if (fs.existsSync(latestMsg)) {
+    const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
+    if (summary) notes.push(`[master-suite auto-archived context summary]\n${summary}`);
+  }
   try { const g = graphifyStart(cwd); if (g) notes.push(g); } catch { /* optional integration */ }
   out('SessionStart', notes.join('\n\n'));
 }
@@ -304,6 +404,7 @@ function main() {
     if (mode === 'pre') pre(input);
     else if (mode === 'post') post(input);
     else if (mode === 'session-start') sessionStart(input);
+    else if (mode === 'pre-compact') preCompact(input);
   } catch { /* hooks must never break the session */ }
 }
 

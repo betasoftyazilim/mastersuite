@@ -23,6 +23,13 @@
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/hook.js\" post", "timeout": 10 }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/hook.js\" pre-compact", "timeout": 10 }
+        ]
+      }
     ]
   }
 }

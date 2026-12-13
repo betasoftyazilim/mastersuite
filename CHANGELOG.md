@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.63 — 2026-12-13
+- Updated hooks/hooks.json, tools/hook.js
+
 ## 3.2.62 — 2026-12-13
 - Updated README.md, companents/libs/choices/choices.min.css, companents/libs/choices/choices.min.js, companents/presets/corporate-showcase.css, companents/presets/ecommerce-clean.css (+9 more)
 
