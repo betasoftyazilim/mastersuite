@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.73 — 2026-12-24
+- Updated README.md
+
 ## 3.2.72 — 2026-12-24
 - Updated skills/code/html/design/archetypes/archetypes.json, skills/code/html/design/components.md, skills/code/html/design/elements/registry.json, skills/code/html/design/elements/tokens-presets.css, skills/code/html/design/references/github-150-sources.json (+7 more)
 
