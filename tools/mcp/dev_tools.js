@@ -258,13 +258,42 @@ const tools = [
           .reduce((acc, m) => { acc['--' + m[1]] = m[2].trim(); return acc; }, {});
         const fonts = [...new Set([...allCss.matchAll(/font-family\s*:\s*([^;}{]{1,80})/gi)].map((m) => m[1].trim()))].slice(0, 8);
         const themeColor = (html.match(/<meta\b[^>]+name=["']theme-color["'][^>]+content=["']([^"']+)["']/i) || [])[1] || null;
+        const colors = freq(/#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b/gi, 12);
+        const radii = freq(/border-radius\s*:\s*[^;}{]{1,30}/gi, 8);
+        const dtcgTokens = {
+          $schema: 'https://tr.designtokens.org/format/',
+          color: colors.reduce((acc, hex, idx) => { acc[`palette-${idx + 1}`] = { $type: 'color', $value: hex }; return acc; }, {}),
+          fontFamily: fonts.reduce((acc, f, idx) => { acc[`font-${idx + 1}`] = { $type: 'fontFamily', $value: f }; return acc; }, {}),
+          radius: radii.reduce((acc, r, idx) => { acc[`radius-${idx + 1}`] = { $type: 'dimension', $value: r.split(':').slice(1).join(':').trim() }; return acc; }, {}),
+        };
+        const cssLines = [
+          ':root {',
+          ...colors.slice(0, 6).map((c, i) => `  --ms-dna-color-${i + 1}: ${c};`),
+          ...(fonts[0] ? [`  --ms-dna-font-display: ${fonts[0]};`] : []),
+          ...(fonts[1] ? [`  --ms-dna-font-body: ${fonts[1]};`] : []),
+          ...Object.entries(cssVars).slice(0, 8).map(([k, v]) => `  ${k}: ${v};`),
+          '}',
+        ];
+        const tokensCss = cssLines.join('\n');
+        const designMdDraft = [
+          `# DESIGN.md (Extracted from ${base.hostname})`,
+          '',
+          `- **Source:** ${base.href}`,
+          `- **Theme Color:** ${themeColor || colors[0] || 'unspecified'}`,
+          `- **Fonts:** ${fonts.slice(0, 3).join(' | ') || 'unspecified'}`,
+          `- **Top Palette:** ${colors.slice(0, 6).join(', ') || 'unspecified'}`,
+          `- **Radii:** ${radii.slice(0, 4).join(', ') || 'unspecified'}`,
+        ].join('\n');
         const dna = {
           url: base.href,
           themeColor,
-          colors: freq(/#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b/gi, 12),
+          colors,
           fonts,
-          radii: freq(/border-radius\s*:\s*[^;}{]{1,30}/gi, 8),
+          radii,
           cssVars,
+          dtcgTokens,
+          tokensCss,
+          designMdDraft,
         };
         return text(truncate(JSON.stringify(dna, null, 2)));
       } catch (err) {

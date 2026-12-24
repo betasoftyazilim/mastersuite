@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.72 — 2026-12-24
+- Updated skills/code/html/design/archetypes/archetypes.json, skills/code/html/design/components.md, skills/code/html/design/elements/registry.json, skills/code/html/design/elements/tokens-presets.css, skills/code/html/design/references/github-150-sources.json (+7 more)
+
 ## 3.2.71 — 2026-12-13
 - Updated skills/code/html/design/components.md, skills/code/html/design/review.md, tools/hook.js, tools/lib/output-filter.js, tools/mcp_server.js (+1 more)
 

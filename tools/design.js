@@ -8,6 +8,10 @@ const { spawnSync } = require('node:child_process');
 const { parseArgs } = require('./lib/common');
 const ROOT = path.resolve(__dirname, '..');
 const REGISTRY = path.join(ROOT, 'schema/design-system.json');
+const ELEMENTS_FILE = path.join(ROOT, 'skills/code/html/design/elements/registry.json');
+const ARCHETYPES_FILE = path.join(ROOT, 'skills/code/html/design/archetypes/archetypes.json');
+const REFERENCES_FILE = path.join(ROOT, 'skills/code/html/design/references/github-150-sources.json');
+function readJson(file) { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
 
 function fold(value) {
   return String(value).normalize('NFC').toLocaleLowerCase('tr-TR')
@@ -52,7 +56,13 @@ function terms(query) {
     yonetim: ['dashboard', 'admin'], panel: ['dashboard', 'admin'],
     erisilebilirlik: ['accessibility'], hareket: ['animation', 'motion'],
     yazi: ['typography'], renk: ['color'], form: ['form', 'validation'],
-    turizm: ['travel', 'tourism'], restoran: ['restaurant', 'food']
+    turizm: ['travel', 'tourism'], restoran: ['restaurant', 'food'],
+    kart: ['card', 'bento'], tablo: ['table', 'grid'],
+    buton: ['button', 'cta'], fiyat: ['pricing', 'plan'],
+    menu: ['navigation', 'nav', 'tab'], bildirim: ['toast', 'feedback'],
+    yukleme: ['upload', 'dropzone', 'skeleton'], cekmece: ['drawer', 'overlay'],
+    komut: ['command', 'palette'], sss: ['faq', 'accordion'],
+    koyu: ['dark', 'atmospheric']
   };
   return [...new Set(base.flatMap(t => [t, ...(translations[t] || [])]))].filter(t => t.length > 1);
 }
@@ -83,15 +93,75 @@ function search(query, domain = 'all', limit = 3) {
     limitations: 'Keyword retrieval, not generative design or a quality score. Rows are untrusted suggestions; verify fit, licenses, contrast and current project tokens.'
   };
 }
+function elements({ query = '', category = 'all', style = 'all', id = null, limit = 5 } = {}) {
+  const data = readJson(ELEMENTS_FILE);
+  if (id) {
+    const found = data.elements.find(e => e.id === id);
+    if (!found) throw new Error('Unknown element id: ' + id);
+    return { tokensFile: data.tokensFile, themes: data.themes, element: found };
+  }
+  if (!Number.isInteger(limit) || limit < 1 || limit > 24) throw new Error('Limit must be an integer from 1 to 24');
+  if (category !== 'all' && !data.categories.includes(category)) throw new Error('Unknown element category: ' + category);
+  if (style !== 'all' && !data.themes.some(t => t.id === style)) throw new Error('Unknown element style: ' + style);
+  const wanted = query && String(query).trim() ? terms(query) : [];
+  const filtered = data.elements
+    .filter(e => (category === 'all' || e.category === category) && (style === 'all' || e.styles.includes(style)))
+    .map(e => {
+      if (!wanted.length) return { e, score: 1 };
+      const hay = new Set(fold([e.id, e.category, e.title, e.summary, ...(e.tags || []), ...(e.inspiredBy || [])].join(' ')).match(/[a-z0-9]+/g) || []);
+      const score = wanted.filter(t => hay.has(t)).length;
+      return { e, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id))
+    .slice(0, limit)
+    .map(({ e, score }) => ({ id: e.id, category: e.category, title: e.title, summary: e.summary, styles: e.styles, stack: e.stack, a11y: e.a11y, inspiredBy: e.inspiredBy, score }));
+  return { tokensFile: data.tokensFile, totalCatalog: data.elements.length, query, category, style, results: filtered };
+}
+function archetypes(id = null) {
+  const data = readJson(ARCHETYPES_FILE);
+  if (id) {
+    const found = data.archetypes.find(a => a.id === id);
+    if (!found) throw new Error('Unknown archetype id: ' + id);
+    return { archetype: found };
+  }
+  return { total: data.archetypes.length, archetypes: data.archetypes.map(a => ({ id: a.id, name: a.name, theme: a.theme, surfaces: a.surfaces, bestFor: a.bestFor, motionCharacter: a.motionCharacter, recommendedElements: a.recommendedElements })) };
+}
+function references({ query = '', category = 'all', limit = 10 } = {}) {
+  const data = readJson(REFERENCES_FILE);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 30) throw new Error('Limit must be an integer from 1 to 30');
+  const wanted = query && String(query).trim() ? terms(query) : [];
+  const catFilter = category === 'all' ? null : fold(category);
+  const repos = data.repos
+    .filter(r => !catFilter || fold(r.category_name).includes(catFilter) || String(r.category_id) === String(category))
+    .map(r => {
+      if (!wanted.length) return { r, score: 1 };
+      const hay = fold([r.full_name, r.category_name, r.tr_summary, r.description, ...(r.topics || [])].join(' '));
+      const score = wanted.filter(t => hay.includes(t)).length;
+      return { r, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.r.stargazers_count - a.r.stargazers_count)
+    .slice(0, limit)
+    .map(({ r }) => ({ no: r.no, repo: r.full_name, url: r.html_url, stars: r.stargazers_count, language: r.language, license: r.license, category: r.category_name, summary: r.tr_summary }));
+  const portals = (wanted.length ? data.portals.filter(p => wanted.some(t => fold(p.name + ' ' + p.category + ' ' + p.note).includes(t))) : data.portals).slice(0, Math.min(limit, 10));
+  return { totalRepos: data.total_repos, totalPortals: data.total_portals, query, category, repos, portals };
+}
 function brief(query, surface = 'general', stack = 'existing') {
   const reg = registry();
   if (!reg.surfaces[surface]) throw new Error('Unknown surface: ' + surface);
   const profile = reg.surfaces[surface];
+  const archData = readJson(ARCHETYPES_FILE).archetypes;
+  const matchedArch = archData.find(a => a.surfaces.includes(surface)) || archData[0];
+  const recEl = elements({ query, limit: 4 }).results;
+  const fallbackEl = recEl.length ? recEl : elements({ style: matchedArch.theme, limit: 4 }).results;
   return {
     task: query, surface, stack,
     preserve: 'Use the current stack, tokens, product facts and user instructions before catalog suggestions.',
     modules: [...new Set(['code/html/design/workflow.md', ...profile.modules])],
     decisions: profile.decisions,
+    suggestedArchetype: { id: matchedArch.id, name: matchedArch.name, theme: matchedArch.theme },
+    recommendedElements: fallbackEl,
     candidates: {
       colors: search(query, 'colors', 2).results,
       typography: search(query, 'typography', 2).results
@@ -123,15 +193,18 @@ function audit(target) {
   };
 }
 function main(argv = process.argv.slice(2)) {
-  const args = parseArgs(argv, ['domain', 'limit', 'surface', 'stack']);
+  const args = parseArgs(argv, ['domain', 'limit', 'surface', 'stack', 'category', 'style', 'id']);
   const [command, ...rest] = args._;
   if (!command || command === 'help') {
-    console.log('design search "<query>" [--domain=colors|typography|ux|styles|landing|products|charts|app|motion] [--limit=3] [--json]\ndesign brief "<query>" [--surface=general|landing|directory|commerce|editorial|dashboard|forms|portfolio|docs|ai] [--stack=existing] [--json]\ndesign audit <local-target> [--json]\ndesign sources [--json]');
+    console.log('design search "<query>" [--domain=colors|typography|ux|styles|landing|products|charts|app|motion] [--limit=3] [--json]\ndesign elements ["<query>"] [--category=all|hero|card|grid|pricing|navigation|table|form|overlay|feedback|section|motion|tokens] [--style=all|editorial|minimal-saas|enterprise-dense|atmospheric-dark|modern-showcase] [--id=<element-id>] [--limit=5] [--json]\ndesign archetypes [--id=<archetype-id>] [--json]\ndesign references ["<query>"] [--category=all|<1..10|name>] [--limit=10] [--json]\ndesign brief "<query>" [--surface=general|landing|directory|commerce|editorial|dashboard|forms|portfolio|docs|ai] [--stack=existing] [--json]\ndesign audit <local-target> [--json]\ndesign sources [--json]');
     return 0;
   }
   try {
     let result;
     if (command === 'search') result = search(rest.join(' '), args.domain || 'all', args.limit === undefined ? 3 : Number(args.limit));
+    else if (command === 'elements') result = elements({ query: rest.join(' '), category: args.category || 'all', style: args.style || 'all', id: args.id || null, limit: args.limit === undefined ? 5 : Number(args.limit) });
+    else if (command === 'archetypes') result = archetypes(args.id || null);
+    else if (command === 'references') result = references({ query: rest.join(' '), category: args.category || 'all', limit: args.limit === undefined ? 10 : Number(args.limit) });
     else if (command === 'brief') {
       if (!rest.join(' ').trim()) throw new Error('Brief query required');
       result = brief(rest.join(' '), args.surface || 'general', args.stack || 'existing');
@@ -148,5 +221,5 @@ function main(argv = process.argv.slice(2)) {
   }
 }
 if (require.main === module) process.exitCode = main();
-module.exports = { csv, fold, terms, search, brief, audit, main };
+module.exports = { csv, fold, terms, search, elements, archetypes, references, brief, audit, main };
 

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "archetypes": [
+    {
+      "id": "editorial-magazine",
+      "name": "Editoryal Dergi / Gazete",
+      "theme": "editorial",
+      "bestFor": ["haber", "blog", "dergi", "kurumsal hikaye", "dokuman", "editorial", "magazine", "content", "docs", "portfolio"],
+      "surfaces": ["editorial", "docs", "portfolio"],
+      "antiSlopRules": [
+        "Mor/pembe gradyan hero ve agir drop-shadow yasak; ince 1px ayiricilar ve tipografi hiyerarsisi kullan.",
+        "Tum bloklari kart icine hapsetme; okuma sutunu genisligi 62ch-70ch araliginda kalsin.",
+        "Baslikta serif display, govdede yuksek okunabilirlikli sans kullan; satir arasi 1.55+."
+      ],
+      "typography": {
+        "display": "Instrument Serif / Fraunces (Fontshare veya Google Fonts)",
+        "body": "Source Sans 3 / Inter",
+        "mono": "JetBrains Mono",
+        "scaleRatio": "1.333 (Perfect Fourth)"
+      },
+      "paletteOklch": {
+        "paper": "oklch(0.972 0.012 85)",
+        "surface": "oklch(0.992 0.006 85)",
+        "ink": "oklch(0.18 0.015 55)",
+        "accent": "oklch(0.48 0.16 28)"
+      },
+      "motionCharacter": "calm (180ms-260ms, sadece opacity/transform, sicrama yok)",
+      "recommendedElements": [
+        "hero-editorial-split",
+        "card-editorial-article",
+        "section-timeline-process",
+        "section-faq-accordion",
+        "tokens-open-props-base"
+      ],
+      "designMdTemplate": "# DESIGN.md — Editorial Magazine\n\n- **Theme:** `editorial` (`data-ms-theme=\"editorial\"`)\n- **Typography:** Display `Instrument Serif` (LH 1.08), Body `Source Sans 3` (LH 1.6, max 68ch)\n- **Colors:** Paper `oklch(0.972 0.012 85)` · Ink `oklch(0.18 0.015 55)` · Accent `oklch(0.48 0.16 28)`\n- **Layout:** 60px section padding, 1px hairline rules, asymmetric 7/5 editorial split\n- **Motion:** calm, `cubic-bezier(0.22, 1, 0.36, 1)`, reduced-motion safe\n- **Anti-Slop:** No nested shadowed card boxes, no generic stock 3D hero badges\n"
+    },
+    {
+      "id": "minimal-saas-precision",
+      "name": "Minimal SaaS & Urun Hassasiyeti",
+      "theme": "minimal-saas",
+      "bestFor": ["saas", "yazilim", "urun", "landing", "b2b", "dashboard", "analitik", "api", "startup", "ai"],
+      "surfaces": ["landing", "dashboard", "ai", "general"],
+      "antiSlopRules": [
+        "Tekduze 3-esit ozellik karti yerine asimetrik bento grid (8/4 veya 7/5) kullan.",
+        "Kart kenarliklari 1px yari-saydam (rgba 0.09) olsun; asiri bulanik renkli golgelerden kacin.",
+        "Her KPI kartinda ikon rozeti, ana rakam, trend rozeti ve kisa mikro-aciklama birlikte bulunsun."
+      ],
+      "typography": {
+        "display": "Plus Jakarta Sans / Geist",
+        "body": "Inter",
+        "mono": "JetBrains Mono",
+        "scaleRatio": "1.25 (Major Third)"
+      },
+      "paletteOklch": {
+        "paper": "oklch(0.985 0.003 260)",
+        "surface": "oklch(1 0 0)",
+        "ink": "oklch(0.17 0.018 265)",
+        "accent": "oklch(0.50 0.21 264)"
+      },
+      "motionCharacter": "brisk (150ms-220ms, kesilebilir gecisler, tabular-nums)",
+      "recommendedElements": [
+        "hero-editorial-split",
+        "grid-bento-asymmetric",
+        "card-elevated-kpi",
+        "pricing-tiered-toggle",
+        "nav-pill-segmented",
+        "nav-command-palette",
+        "feedback-toast-stack"
+      ],
+      "designMdTemplate": "# DESIGN.md — Minimal SaaS Precision\n\n- **Theme:** `minimal-saas` (`data-ms-theme=\"minimal-saas\"`)\n- **Typography:** Display `Plus Jakarta Sans` (tight -0.025em), Body `Inter`, Numeric `tabular-nums`\n- **Colors:** Paper `oklch(0.985 0.003 260)` · Surface `oklch(1 0 0)` · Accent `oklch(0.50 0.21 264)`\n- **Layout:** 60px section rhythm, 12px card radius, balanced bento grid (zero dead space)\n- **Motion:** brisk `180ms cubic-bezier(0.22, 1, 0.36, 1)`, subtle scale(0.98) press\n- **Anti-Slop:** Real data density, crisp active tab pills, no fake social proof counters\n"
+    },
+    {
+      "id": "enterprise-erp-dense",
+      "name": "Kurumsal ERP / Yogun Veri Paneli",
+      "theme": "enterprise-dense",
+      "bestFor": ["erp", "crm", "muhasebe", "admin", "yonetim", "rapor", "tablo", "form", "barkod", "depo", "kasa", "directory"],
+      "surfaces": ["dashboard", "forms", "directory"],
+      "antiSlopRules": [
+        "Yonetim ve ERP ekranlarina pazarlama hero banner'i veya buyuk bosluklu kartlar ekleme.",
+        "Tablolarda sticky baslik, `tabular-nums`, sag-hizali para sutunu ve dar ekran tasmama stratejisi zorunlu.",
+        "Formlarda gorunur label, alan bazli hata mesaji ve onayli yikici islem akisi kullan."
+      ],
+      "typography": {
+        "display": "IBM Plex Sans",
+        "body": "IBM Plex Sans",
+        "mono": "IBM Plex Mono / JetBrains Mono",
+        "scaleRatio": "1.125 (Major Second)"
+      },
+      "paletteOklch": {
+        "paper": "oklch(0.968 0.004 250)",
+        "surface": "oklch(1 0 0)",
+        "ink": "oklch(0.16 0.016 255)",
+        "accent": "oklch(0.47 0.14 235)"
+      },
+      "motionCharacter": "severe (100ms-160ms, sifir yay/sekme, aninda net durum geri bildirimi)",
+      "recommendedElements": [
+        "card-elevated-kpi",
+        "table-enterprise-dense",
+        "nav-pill-segmented",
+        "form-floating-validated",
+        "form-dropzone-upload",
+        "overlay-drawer-sheet",
+        "feedback-empty-state"
+      ],
+      "designMdTemplate": "# DESIGN.md — Enterprise ERP Dense\n\n- **Theme:** `enterprise-dense` (`data-ms-theme=\"enterprise-dense\"`)\n- **Typography:** `IBM Plex Sans` + `tabular-nums` for amounts/codes\n- **Colors:** Paper `oklch(0.968 0.004 250)` · Border `rgba(15,23,42,0.14)` · Accent `oklch(0.47 0.14 235)`\n- **Layout:** Compact 4px-8px control padding, 6px radius, sticky headers, zero dead space\n- **Motion:** severe (`120ms`), instant feedback on row select and save\n- **Anti-Slop:** No marketing hero, no decorative gradients, explicit loading/empty/error states\n"
+    },
+    {
+      "id": "atmospheric-dark-studio",
+      "name": "Atmosferik Koyu Studyo / AI Vitrini",
+      "theme": "atmospheric-dark",
+      "bestFor": ["koyu", "dark", "studyo", "ai", "developer", "oyun", "muzik", "video", "showcase", "portfoy", "creative"],
+      "surfaces": ["portfolio", "landing", "ai"],
+      "antiSlopRules": [
+        "Koyu zeminde saf #000 ve saf #fff yerine katmanli koyu yuzeyler (`0.15 -> 0.195 -> 0.24`) kullan.",
+        "Koyu tab ve buton ustu yazilarda APCA/WCAG yuksek kontrast (`>= 4.5:1`) koru; soluk gri metin yasak.",
+        "Tek bir kontrollu vurgu rengi ve isikli kenar (spotlight hairline) efekti yeterli; neon gokkusagi yasak."
+      ],
+      "typography": {
+        "display": "Space Grotesk / Clash Display",
+        "body": "Inter",
+        "mono": "JetBrains Mono",
+        "scaleRatio": "1.333 (Perfect Fourth)"
+      },
+      "paletteOklch": {
+        "paper": "oklch(0.15 0.015 260)",
+        "surface": "oklch(0.195 0.016 260)",
+        "ink": "oklch(0.96 0.006 260)",
+        "accent": "oklch(0.72 0.16 175)"
+      },
+      "motionCharacter": "calm-atmospheric (220ms-360ms, spotlight ve yumusak yuzey gecisleri)",
+      "recommendedElements": [
+        "hero-atmospheric-bento",
+        "card-bento-spotlight",
+        "card-interactive-feature",
+        "nav-command-palette",
+        "motion-micro-tokens"
+      ],
+      "designMdTemplate": "# DESIGN.md — Atmospheric Dark Studio\n\n- **Theme:** `atmospheric-dark` (`data-ms-theme=\"atmospheric-dark\"`)\n- **Typography:** Display `Space Grotesk`, Body `Inter`, Code `JetBrains Mono`\n- **Colors:** Paper `oklch(0.15 0.015 260)` · Surface `oklch(0.195 0.016 260)` · Accent `oklch(0.72 0.16 175)`\n- **Layout:** Layered hairline cards, 60px section rhythm, pointer-subtle spotlight accents\n- **Motion:** 220ms-360ms calm easing, honors `prefers-reduced-motion`\n- **Anti-Slop:** No rainbow neon glow, no low-contrast dark-on-dark tab labels\n"
+    },
+    {
+      "id": "modern-commerce-trust",
+      "name": "Modern E-Ticaret & Guven Vitrini",
+      "theme": "modern-showcase",
+      "bestFor": ["eticaret", "magaza", "urun", "sepet", "katalog", "ilan", "rehber", "commerce", "retail", "store"],
+      "surfaces": ["commerce", "directory", "landing"],
+      "antiSlopRules": [
+        "Sahte aciliyet sayaci, uydurma stok/degerlendirme ve abartili indirim rozetleri kesinlikle yasak.",
+        "Urun kartinda net gorsel orani (`aspect-ratio: 4/3`), birim/fiyat/para birimi ve net CTA hiyerarsisi kullan.",
+        "Guven unsurlarini gercek politika, teslimat ve musteri kanitiyla destekle."
+      ],
+      "typography": {
+        "display": "Satoshi / Plus Jakarta Sans (Fontshare)",
+        "body": "Satoshi / Inter",
+        "mono": "JetBrains Mono",
+        "scaleRatio": "1.25 (Major Third)"
+      },
+      "paletteOklch": {
+        "paper": "oklch(0.985 0.006 165)",
+        "surface": "oklch(1 0 0)",
+        "ink": "oklch(0.16 0.025 180)",
+        "accent": "oklch(0.50 0.15 162)"
+      },
+      "motionCharacter": "brisk (160ms-240ms, urun karti hover elevasyon ve net sepet geri bildirimi)",
+      "recommendedElements": [
+        "hero-editorial-split",
+        "card-commerce-product",
+        "card-testimonial-proof",
+        "section-comparison-matrix",
+        "overlay-drawer-sheet",
+        "feedback-skeleton-shimmer"
+      ],
+      "designMdTemplate": "# DESIGN.md — Modern Commerce Trust\n\n- **Theme:** `modern-showcase` (`data-ms-theme=\"modern-showcase\"`)\n- **Typography:** Display `Satoshi` / `Plus Jakarta Sans`, Prices `tabular-nums`\n- **Colors:** Paper `oklch(0.985 0.006 165)` · Surface `oklch(1 0 0)` · Accent `oklch(0.50 0.15 162)`\n- **Layout:** Clean 4/3 media frames, 60px section spacing, responsive 2-4 col product grid\n- **Motion:** brisk 180ms card lift + toast feedback on cart actions\n- **Anti-Slop:** No fake countdowns, no unverified star ratings, transparent pricing\n"
+    }
+  ]
+}

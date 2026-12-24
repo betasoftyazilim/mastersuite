@@ -75,5 +75,9 @@ Kod yazmaya başlamadan ve arayüz tasarlarken şu sıra takip edilir:
 - [critique-polish/critique-polish.md](critique-polish/critique-polish.md) — `/critique`, `/polish` ve `375px/768px/1280px` görsel doğrulama
 - [hallmark/SKILL.md](hallmark/SKILL.md) — Hallmark (`Nutlope/hallmark`) tema, anatomi ve `sloplint` modülleri
 - [ui-ux/SKILL.md](ui-ux/SKILL.md) — Platform bazlı UI/UX sözleşmeleri (`web.md`, `mobile.md`, `net-xaml.md`, `design-system.md`)
+- [../code/html/design/elements/registry.json](../code/html/design/elements/registry.json) — 24 adet 1. sınıf semantik HTML/CSS/Bootstrap 5 element & kart kayıt defteri (sıfır inline CSS/JS)
+- [../code/html/design/elements/tokens-presets.css](../code/html/design/elements/tokens-presets.css) — 5 temalı OKLCH token çekirdeği (`editorial`, `minimal-saas`, `enterprise-dense`, `atmospheric-dark`, `modern-showcase`)
+- [../code/html/design/archetypes/archetypes.json](../code/html/design/archetypes/archetypes.json) — 5 standart dışı `DESIGN.md` arketip paketi
+- [../code/html/design/references/github-150-sources.md](../code/html/design/references/github-150-sources.md) — 150 canlı doğrulanmış GitHub tasarım kaynağı + 20 görsel referans portalı
 
 

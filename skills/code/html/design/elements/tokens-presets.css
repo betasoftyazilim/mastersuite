@@ -1,0 +1,158 @@
+/* Master Suite — 1. Sinif HTML/CSS Tema Token Presets (OKLCH + 8pt Grid + 60px Section) */
+/* Harici dosya olarak baglanir; sifir inline CSS. */
+
+:root {
+  --ms-font-display: "Fraunces", "Plus Jakarta Sans", Georgia, serif;
+  --ms-font-body: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --ms-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ms-space-1: 4px;
+  --ms-space-2: 8px;
+  --ms-space-3: 12px;
+  --ms-space-4: 16px;
+  --ms-space-5: 24px;
+  --ms-space-6: 32px;
+  --ms-space-7: 48px;
+  --ms-section-py: 60px;
+
+  --ms-radius-xs: 4px;
+  --ms-radius-sm: 8px;
+  --ms-radius-md: 12px;
+  --ms-radius-lg: 16px;
+  --ms-radius-pill: 999px;
+
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-duration-fast: 150ms;
+  --ms-duration: 220ms;
+  --ms-duration-slow: 360ms;
+
+  --ms-paper: oklch(0.985 0.004 250);
+  --ms-surface: oklch(1 0 0);
+  --ms-surface-2: oklch(0.962 0.008 250);
+  --ms-ink: oklch(0.19 0.02 255);
+  --ms-ink-2: oklch(0.36 0.02 255);
+  --ms-muted: oklch(0.50 0.018 255);
+  --ms-border: rgba(15, 23, 42, 0.10);
+  --ms-border-strong: rgba(15, 23, 42, 0.18);
+  --ms-accent: oklch(0.52 0.19 258);
+  --ms-accent-soft: oklch(0.94 0.04 258);
+  --ms-accent-ink: oklch(0.99 0 0);
+  --ms-success: oklch(0.54 0.15 155);
+  --ms-warning: oklch(0.68 0.15 70);
+  --ms-danger: oklch(0.56 0.20 25);
+
+  --ms-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ms-shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --ms-shadow-lg: 0 20px 44px -16px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+[data-ms-theme="editorial"] {
+  --ms-font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --ms-font-body: "Source Sans 3", "Inter", system-ui, sans-serif;
+  --ms-paper: oklch(0.972 0.012 85);
+  --ms-surface: oklch(0.992 0.006 85);
+  --ms-surface-2: oklch(0.942 0.016 82);
+  --ms-ink: oklch(0.18 0.015 55);
+  --ms-ink-2: oklch(0.36 0.018 55);
+  --ms-muted: oklch(0.49 0.015 55);
+  --ms-border: rgba(41, 37, 36, 0.14);
+  --ms-accent: oklch(0.48 0.16 28);
+  --ms-accent-soft: oklch(0.94 0.035 28);
+  --ms-accent-ink: oklch(0.99 0.005 85);
+  --ms-radius-md: 6px;
+  --ms-radius-lg: 10px;
+  --ms-shadow-md: 0 4px 16px -8px rgba(41, 37, 36, 0.12);
+}
+
+[data-ms-theme="minimal-saas"] {
+  --ms-font-display: "Plus Jakarta Sans", "Geist", system-ui, sans-serif;
+  --ms-font-body: "Inter", system-ui, sans-serif;
+  --ms-paper: oklch(0.985 0.003 260);
+  --ms-surface: oklch(1 0 0);
+  --ms-surface-2: oklch(0.965 0.006 260);
+  --ms-ink: oklch(0.17 0.018 265);
+  --ms-ink-2: oklch(0.38 0.02 265);
+  --ms-muted: oklch(0.51 0.016 265);
+  --ms-border: rgba(15, 23, 42, 0.09);
+  --ms-accent: oklch(0.50 0.21 264);
+  --ms-accent-soft: oklch(0.94 0.04 264);
+  --ms-accent-ink: oklch(0.99 0 0);
+  --ms-radius-md: 12px;
+  --ms-radius-lg: 16px;
+}
+
+[data-ms-theme="enterprise-dense"] {
+  --ms-font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --ms-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --ms-paper: oklch(0.968 0.004 250);
+  --ms-surface: oklch(1 0 0);
+  --ms-surface-2: oklch(0.948 0.006 250);
+  --ms-ink: oklch(0.16 0.016 255);
+  --ms-ink-2: oklch(0.32 0.018 255);
+  --ms-muted: oklch(0.46 0.015 255);
+  --ms-border: rgba(15, 23, 42, 0.14);
+  --ms-accent: oklch(0.47 0.14 235);
+  --ms-accent-soft: oklch(0.93 0.035 235);
+  --ms-accent-ink: oklch(0.99 0 0);
+  --ms-radius-sm: 4px;
+  --ms-radius-md: 6px;
+  --ms-radius-lg: 8px;
+  --ms-shadow-md: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+[data-ms-theme="atmospheric-dark"] {
+  --ms-font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --ms-font-body: "Inter", system-ui, sans-serif;
+  --ms-paper: oklch(0.15 0.015 260);
+  --ms-surface: oklch(0.195 0.016 260);
+  --ms-surface-2: oklch(0.24 0.018 260);
+  --ms-ink: oklch(0.96 0.006 260);
+  --ms-ink-2: oklch(0.82 0.012 260);
+  --ms-muted: oklch(0.68 0.015 260);
+  --ms-border: rgba(255, 255, 255, 0.12);
+  --ms-border-strong: rgba(255, 255, 255, 0.22);
+  --ms-accent: oklch(0.72 0.16 175);
+  --ms-accent-soft: rgba(45, 212, 191, 0.14);
+  --ms-accent-ink: oklch(0.13 0.02 180);
+  --ms-shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-ms-theme="modern-showcase"] {
+  --ms-font-display: "Clash Display", "Satoshi", "Plus Jakarta Sans", system-ui, sans-serif;
+  --ms-font-body: "Satoshi", "Inter", system-ui, sans-serif;
+  --ms-paper: oklch(0.985 0.006 165);
+  --ms-surface: oklch(1 0 0);
+  --ms-surface-2: oklch(0.955 0.012 165);
+  --ms-ink: oklch(0.16 0.025 180);
+  --ms-ink-2: oklch(0.35 0.02 180);
+  --ms-muted: oklch(0.49 0.018 180);
+  --ms-border: rgba(17, 24, 39, 0.10);
+  --ms-accent: oklch(0.50 0.15 162);
+  --ms-accent-soft: oklch(0.93 0.045 162);
+  --ms-accent-ink: oklch(0.99 0 0);
+  --ms-radius-md: 16px;
+  --ms-radius-lg: 22px;
+}
+
+.ms-section {
+  padding: var(--ms-section-py) 0;
+}
+
+.ms-focus:focus-visible,
+[data-ms-theme] a:focus-visible,
+[data-ms-theme] button:focus-visible,
+[data-ms-theme] input:focus-visible,
+[data-ms-theme] select:focus-visible,
+[data-ms-theme] textarea:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

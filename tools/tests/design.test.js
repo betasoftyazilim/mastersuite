@@ -104,6 +104,47 @@ test('six source methods remain modules under one workflow, not new global skill
   assert(fs.existsSync(path.join(root,'rules/design/design.md')));
 });
 
+test('elements registry, 5 theme tokens, 5 archetypes and 150 GitHub references are valid', () => {
+  const elPath=path.join(root,'skills/code/html/design/elements/registry.json');
+  const cssPath=path.join(root,'skills/code/html/design/elements/tokens-presets.css');
+  const archPath=path.join(root,'skills/code/html/design/archetypes/archetypes.json');
+  const refPath=path.join(root,'skills/code/html/design/references/github-150-sources.json');
+  const elData=JSON.parse(fs.readFileSync(elPath,'utf8'));
+  const cssText=fs.readFileSync(cssPath,'utf8');
+  const archData=JSON.parse(fs.readFileSync(archPath,'utf8'));
+  const refData=JSON.parse(fs.readFileSync(refPath,'utf8'));
+  assert.equal(elData.themes.length,5);
+  assert.equal(elData.elements.length,24);
+  const elIds=new Set();
+  for(const e of elData.elements){
+    assert(!elIds.has(e.id),e.id);
+    elIds.add(e.id);
+    assert(!/\bstyle\s*=/i.test(e.html),`inline style in ${e.id}`);
+    assert(!/\bon[a-z]+\s*=/i.test(e.html),`inline event in ${e.id}`);
+    assert(!/<script\b/i.test(e.html),`inline script in ${e.id}`);
+  }
+  for(const t of elData.themes) assert(cssText.includes(`[data-ms-theme="${t.id}"]`),t.id);
+  assert.equal(archData.archetypes.length,5);
+  for(const a of archData.archetypes){
+    assert(a.designMdTemplate&&a.designMdTemplate.includes('DESIGN.md'),a.id);
+    assert(a.recommendedElements.every(id=>elIds.has(id)),a.id);
+  }
+  assert.equal(refData.total_repos,150);
+  assert.equal(refData.repos.length,150);
+  assert.equal(new Set(refData.repos.map(r=>r.full_name.toLowerCase())).size,150);
+  assert.equal(refData.portals.length,20);
+  const foundCard=D.elements({query:'kart',style:'minimal-saas',limit:4});
+  assert(foundCard.results.length>0);
+  const single=D.elements({id:'card-elevated-kpi'});
+  assert.equal(single.element.id,'card-elevated-kpi');
+  assert(single.element.html.includes('ms-kpi-card'));
+  assert(D.archetypes('enterprise-erp-dense').archetype.theme==='enterprise-dense');
+  assert(D.references({query:'bento',limit:5}).repos.length>0);
+  const br=D.brief('admin panel','dashboard','bootstrap');
+  assert(br.suggestedArchetype&&br.suggestedArchetype.id);
+  assert(Array.isArray(br.recommendedElements)&&br.recommendedElements.length>0);
+});
+
 test('MCP discovers design guidance, runs local search and reports invalid arguments', {timeout: 15000}, async () => {
   const server=spawn(process.execPath,[path.join(root,'tools/mcp_server.js')],{cwd:root,stdio:['pipe','pipe','pipe'],windowsHide:true});
   const pending=new Map();let next=0,buffer='';
@@ -137,6 +178,15 @@ test('MCP discovers design guidance, runs local search and reports invalid argum
     assert(invalid.error||invalid.result.isError);
     const missing=await rpc('tools/call',{name:'design_guidance',arguments:{mode:'search'}});
     assert(missing.error||missing.result.isError);
+    const els=await rpc('tools/call',{name:'design_guidance',arguments:{mode:'elements',query:'kart',limit:3}});
+    assert(!els.result.isError);
+    assert(JSON.parse(els.result.content[0].text).results.length>0);
+    const archs=await rpc('tools/call',{name:'design_guidance',arguments:{mode:'archetypes'}});
+    assert(!archs.result.isError);
+    assert.equal(JSON.parse(archs.result.content[0].text).total,5);
+    const refs=await rpc('tools/call',{name:'design_guidance',arguments:{mode:'references',query:'bento',limit:3}});
+    assert(!refs.result.isError);
+    assert(JSON.parse(refs.result.content[0].text).repos.length>0);
   }finally{
     for(const handler of pending.values())clearTimeout(handler.timer);
     server.stdin.end();

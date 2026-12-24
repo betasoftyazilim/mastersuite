@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "note": "Master Suite 1. sinif HTML/CSS/Bootstrap 5 element kayit defteri. Sifir inline CSS/JS; harici tokens-presets.css ile kullanilir.",
+  "tokensFile": "skills/code/html/design/elements/tokens-presets.css",
+  "themes": [
+    {
+      "id": "editorial",
+      "name": "Editoryal Dergi",
+      "attr": "data-ms-theme=\"editorial\""
+    },
+    {
+      "id": "minimal-saas",
+      "name": "Minimal SaaS",
+      "attr": "data-ms-theme=\"minimal-saas\""
+    },
+    {
+      "id": "enterprise-dense",
+      "name": "Kurumsal ERP / Yoğun",
+      "attr": "data-ms-theme=\"enterprise-dense\""
+    },
+    {
+      "id": "atmospheric-dark",
+      "name": "Atmosferik Koyu",
+      "attr": "data-ms-theme=\"atmospheric-dark\""
+    },
+    {
+      "id": "modern-showcase",
+      "name": "Modern Vitrin / Ticaret",
+      "attr": "data-ms-theme=\"modern-showcase\""
+    }
+  ],
+  "categories": [
+    "hero",
+    "card",
+    "grid",
+    "pricing",
+    "navigation",
+    "table",
+    "form",
+    "overlay",
+    "feedback",
+    "section",
+    "motion",
+    "tokens"
+  ],
+  "elements": [
+    {
+      "id": "hero-editorial-split",
+      "category": "hero",
+      "title": "Asimetrik Editoryal Split Hero",
+      "summary": "Standart ortalanmış hero yerine 7/5 asimetrik tipografi + görsel/önizleme bölünmesi. Tek bir net CTA ve kanıt satırı içerir.",
+      "tags": [
+        "hero",
+        "banner",
+        "split",
+        "editorial",
+        "landing",
+        "acilis",
+        "vitrin",
+        "asimetrik"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<section class=\"ms-section ms-hero-split\" aria-labelledby=\"ms-hero-title\">\n  <div class=\"container\">\n    <div class=\"row align-items-center g-4 g-lg-5\">\n      <div class=\"col-lg-7\">\n        <p class=\"ms-kicker\">Yeni Sürüm</p>\n        <h1 id=\"ms-hero-title\" class=\"ms-hero-title\">Başlık yerine net değer önerisi ve güçlü tipografi.</h1>\n        <p class=\"ms-hero-lead\">İki kısa satırda kime ne kazandırdığınızı anlatın. Soyut slogan yerine somut sonuç verin.</p>\n        <div class=\"d-flex flex-wrap gap-3 mt-4\">\n          <a href=\"#basla\" class=\"btn ms-btn-primary\">Hemen Başla</a>\n          <a href=\"#incele\" class=\"btn ms-btn-ghost\">Örnekleri İncele</a>\n        </div>\n      </div>\n      <div class=\"col-lg-5\">\n        <figure class=\"ms-hero-frame mb-0\">\n          <img src=\"/assets/preview.webp\" alt=\"Ürün arayüz önizlemesi\" class=\"img-fluid ms-hero-media\" width=\"640\" height=\"480\" loading=\"eager\">\n          <figcaption class=\"ms-hero-caption\">Gerçek ekran önizlemesi · Ölçülmüş düzen</figcaption>\n        </figure>\n      </div>\n    </div>\n  </div>\n</section>",
+      "css": ".ms-hero-split { background: var(--ms-paper); color: var(--ms-ink); }\n.ms-kicker { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ms-accent); margin-bottom: var(--ms-space-3); }\n.ms-hero-title { font-family: var(--ms-font-display); font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: var(--ms-space-4); }\n.ms-hero-lead { color: var(--ms-ink-2); font-size: 1.08rem; line-height: 1.6; max-width: 58ch; }\n.ms-btn-primary { background: var(--ms-accent); color: var(--ms-accent-ink); border: 1px solid transparent; padding: 12px 22px; border-radius: var(--ms-radius-sm); font-weight: 600; transition: transform var(--ms-duration-fast) var(--ms-ease), opacity var(--ms-duration-fast) var(--ms-ease); }\n.ms-btn-primary:hover { opacity: .92; transform: translateY(-1px); color: var(--ms-accent-ink); }\n.ms-btn-primary:active { transform: scale(.98); }\n.ms-btn-ghost { background: transparent; color: var(--ms-ink); border: 1px solid var(--ms-border-strong); padding: 12px 20px; border-radius: var(--ms-radius-sm); font-weight: 500; }\n.ms-hero-frame { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); padding: var(--ms-space-2); box-shadow: var(--ms-shadow-md); }\n.ms-hero-media { border-radius: var(--ms-radius-md); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }\n.ms-hero-caption { font-size: .82rem; color: var(--ms-muted); padding: var(--ms-space-2) var(--ms-space-3) var(--ms-space-1); }",
+      "js": "",
+      "a11y": "Tek h1, aria-labelledby, açık width/height ile CLS=0, yüksek kontrastlı primary/ghost CTA.",
+      "inspiredBy": [
+        "tailark/blocks",
+        "cosscom/ui",
+        "markmead/hyperui"
+      ]
+    },
+    {
+      "id": "hero-atmospheric-bento",
+      "category": "hero",
+      "title": "Atmosferik Koyu Bento Hero",
+      "summary": "Koyu yüzey katmanları, ince hairline kenarlıklar ve sağ tarafta 3 parçalı bento önizleme ile premium ürün/AI hero alanı.",
+      "tags": [
+        "hero",
+        "dark",
+        "koyu",
+        "bento",
+        "atmospheric",
+        "ai",
+        "showcase"
+      ],
+      "styles": [
+        "atmospheric-dark",
+        "minimal-saas"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<section class=\"ms-section ms-hero-dark\" aria-labelledby=\"ms-dark-hero-title\">\n  <div class=\"container\">\n    <div class=\"row g-4 align-items-stretch\">\n      <div class=\"col-lg-6 d-flex flex-column justify-content-center\">\n        <span class=\"ms-status-pill\">Canlı Sistem · v2</span>\n        <h1 id=\"ms-dark-hero-title\" class=\"ms-dark-title\">Karanlıkta bile keskin okunabilirlik ve derinlik.</h1>\n        <p class=\"ms-dark-lead\">Katmanlı yüzeyler, ince çizgi kenarlık ve ölçülü vurgu rengiyle gökkuşağı neon kullanmadan 1. sınıf etki.</p>\n        <div class=\"d-flex flex-wrap gap-3 mt-4\">\n          <a href=\"#demo\" class=\"btn ms-btn-primary\">Canlı İncele</a>\n          <a href=\"#dokuman\" class=\"btn ms-btn-ghost\">Dokümantasyon</a>\n        </div>\n      </div>\n      <div class=\"col-lg-6\">\n        <div class=\"ms-hero-bento-mini\">\n          <article class=\"ms-surface-tile ms-tile-wide\"><h2>Anlık Metrik</h2><p>Göz yormayan tabular-nums verileri ve net kontrast.</p></article>\n          <article class=\"ms-surface-tile\"><h2>Erişilebilir</h2><p>WCAG AA+ renk çifti ve odak halkası.</p></article>\n          <article class=\"ms-surface-tile\"><h2>Hızlı Yüklenir</h2><p>Sıfır gereksiz betik, saf CSS değişkeni.</p></article>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>",
+      "css": ".ms-hero-dark { background: radial-gradient(60% 50% at 80% 10%, var(--ms-accent-soft), transparent 70%), var(--ms-paper); color: var(--ms-ink); }\n.ms-status-pill { align-self: flex-start; font-size: .78rem; font-weight: 600; color: var(--ms-accent); border: 1px solid var(--ms-border-strong); background: var(--ms-surface); border-radius: var(--ms-radius-pill); padding: 6px 12px; margin-bottom: var(--ms-space-4); }\n.ms-dark-title { font-family: var(--ms-font-display); font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: var(--ms-space-3); }\n.ms-dark-lead { color: var(--ms-ink-2); font-size: 1.05rem; line-height: 1.6; max-width: 54ch; }\n.ms-hero-bento-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ms-space-3); height: 100%; }\n.ms-surface-tile { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); padding: var(--ms-space-5); box-shadow: var(--ms-shadow-md); }\n.ms-surface-tile h2 { font-size: 1.05rem; margin-bottom: var(--ms-space-2); color: var(--ms-ink); }\n.ms-surface-tile p { font-size: .92rem; color: var(--ms-ink-2); margin: 0; line-height: 1.5; }\n.ms-tile-wide { grid-column: span 2; }\n@media (max-width: 575.98px) { .ms-hero-bento-mini { grid-template-columns: 1fr; } .ms-tile-wide { grid-column: auto; } }",
+      "js": "",
+      "a11y": "Koyu yüzeyde yüksek kontrastlı metin, semantik article kartlar, tek sütun mobil kırılım.",
+      "inspiredBy": [
+        "paper-design/shaders",
+        "magicuidesign/magicui",
+        "DavidHDev/react-bits"
+      ]
+    },
+    {
+      "id": "card-elevated-kpi",
+      "category": "card",
+      "title": "Veri Zengin KPI Kartı",
+      "summary": "İkon rozeti, etiket, yüksek kontrastlı tabular-nums ana değer, durum/trend hapı ve mini SVG sparkline içeren dashboard kartı.",
+      "tags": [
+        "card",
+        "kart",
+        "kpi",
+        "dashboard",
+        "metric",
+        "sparkline",
+        "istatistik",
+        "erp"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<article class=\"ms-kpi-card\" aria-label=\"Günlük Ciro KPI\">\n  <header class=\"ms-kpi-head\">\n    <span class=\"ms-kpi-label\">Günlük Ciro</span>\n    <span class=\"ms-kpi-icon\" aria-hidden=\"true\">₺</span>\n  </header>\n  <p class=\"ms-kpi-value\">148.290,00 ₺</p>\n  <footer class=\"ms-kpi-foot\">\n    <span class=\"ms-trend-pill ms-trend-up\">+12,4% önceki haftaya göre</span>\n    <svg class=\"ms-sparkline\" viewBox=\"0 0 80 24\" width=\"80\" height=\"24\" role=\"img\" aria-label=\"Yukarı yönlü 7 günlük eğilim\">\n      <polyline fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" points=\"2,20 16,17 30,18 44,12 58,10 78,4\" />\n    </svg>\n  </footer>\n</article>",
+      "css": ".ms-kpi-card { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); padding: var(--ms-space-5); box-shadow: var(--ms-shadow-sm); display: flex; flex-direction: column; gap: var(--ms-space-3); transition: border-color var(--ms-duration-fast) var(--ms-ease), box-shadow var(--ms-duration-fast) var(--ms-ease); }\n.ms-kpi-card:hover { border-color: var(--ms-border-strong); box-shadow: var(--ms-shadow-md); }\n.ms-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-2); }\n.ms-kpi-label { font-size: .88rem; font-weight: 500; color: var(--ms-muted); }\n.ms-kpi-icon { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ms-radius-sm); background: var(--ms-accent-soft); color: var(--ms-accent); font-weight: 700; }\n.ms-kpi-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ms-ink); margin: 0; }\n.ms-kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-2); flex-wrap: wrap; }\n.ms-trend-pill { font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: var(--ms-radius-pill); background: var(--ms-surface-2); color: var(--ms-ink-2); }\n.ms-trend-up { color: var(--ms-success); }\n.ms-sparkline { color: var(--ms-accent); flex-shrink: 0; }",
+      "js": "",
+      "a11y": "tabular-nums hizalama, SVG için role=img ve açıklayıcı aria-label, renkten bağımsız metin trendi.",
+      "inspiredBy": [
+        "tremorlabs/tremor",
+        "bklit/bklit-ui",
+        "tabler/tabler"
+      ]
+    },
+    {
+      "id": "card-bento-spotlight",
+      "category": "card",
+      "title": "İmleç Takip Eden Spotlight Bento Kartı",
+      "summary": "Standart düz kartları aşan, hover sırasında ince vurgu halkası ve derinlik kazanan modern vitrin kartı.",
+      "tags": [
+        "card",
+        "kart",
+        "bento",
+        "spotlight",
+        "hover",
+        "interactive",
+        "animasyon"
+      ],
+      "styles": [
+        "atmospheric-dark",
+        "modern-showcase",
+        "minimal-saas"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<article class=\"ms-spotlight-card\">\n  <div class=\"ms-spotlight-body\">\n    <span class=\"ms-chip\">Öne Çıkan</span>\n    <h3 class=\"ms-card-title\">Hafif ışık efektli yüzey</h3>\n    <p class=\"ms-card-text\">İmleç hareketiyle kenar kontrastı nazikçe canlanır; performans dostu CSS değişkeni kullanır.</p>\n    <a href=\"#detay\" class=\"ms-card-link\">Ayrıntıları gör</a>\n  </div>\n</article>",
+      "css": ".ms-spotlight-card { position: relative; background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); padding: var(--ms-space-5); overflow: hidden; transition: transform var(--ms-duration) var(--ms-ease), border-color var(--ms-duration) var(--ms-ease); }\n.ms-spotlight-card::before { content: \"\"; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(320px circle at var(--ms-px, 50%) var(--ms-py, 50%), var(--ms-accent-soft), transparent 65%); transition: opacity var(--ms-duration) var(--ms-ease); }\n.ms-spotlight-card:hover { transform: translateY(-2px); border-color: var(--ms-border-strong); }\n.ms-spotlight-card:hover::before { opacity: 1; }\n.ms-spotlight-body { position: relative; z-index: 1; }\n.ms-chip { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--ms-accent); background: var(--ms-accent-soft); padding: 4px 10px; border-radius: var(--ms-radius-pill); margin-bottom: var(--ms-space-3); }\n.ms-card-title { font-family: var(--ms-font-display); font-size: 1.25rem; margin-bottom: var(--ms-space-2); color: var(--ms-ink); }\n.ms-card-text { color: var(--ms-ink-2); font-size: .95rem; line-height: 1.55; margin-bottom: var(--ms-space-4); }\n.ms-card-link { color: var(--ms-accent); font-weight: 600; text-decoration: none; }\n.ms-card-link:hover { text-decoration: underline; }",
+      "js": "document.querySelectorAll(\".ms-spotlight-card\").forEach((card) => {\n  card.addEventListener(\"pointermove\", (e) => {\n    const r = card.getBoundingClientRect();\n    card.style.setProperty(\"--ms-px\", `${e.clientX - r.left}px`);\n    card.style.setProperty(\"--ms-py\", `${e.clientY - r.top}px`);\n  });\n});",
+      "a11y": "Dekoratif ışık katmanı pointer-events: none; link ve başlık kontrastı ışık olmadan da yüksek.",
+      "inspiredBy": [
+        "magicuidesign/magicui",
+        "nolly-studio/cult-ui",
+        "DavidHDev/react-bits"
+      ]
+    },
+    {
+      "id": "card-editorial-article",
+      "category": "card",
+      "title": "Editoryal İçerik / Haber Kartı",
+      "summary": "Zengin görsel oranı (16/10), kategori üst bilgisi, keskin başlık hiyerarşisi ve yayın meta satırı içeren kart.",
+      "tags": [
+        "card",
+        "kart",
+        "article",
+        "haber",
+        "blog",
+        "editorial",
+        "icerik"
+      ],
+      "styles": [
+        "editorial",
+        "modern-showcase",
+        "minimal-saas"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<article class=\"ms-article-card\">\n  <figure class=\"ms-article-media-wrap mb-0\">\n    <img src=\"/assets/article.webp\" alt=\"Makale kapak görseli\" width=\"640\" height=\"400\" loading=\"lazy\" class=\"ms-article-media\">\n  </figure>\n  <div class=\"ms-article-content\">\n    <p class=\"ms-article-meta\"><span>Tasarım</span> · <time datetime=\"2026-12-24\">24 Ara 2026</time></p>\n    <h3 class=\"ms-article-title\"><a href=\"/yazi/tipografi-ritmi\">Tipografi ritmiyle sayfayı kalabalıktan kurtarmak</a></h3>\n    <p class=\"ms-article-excerpt\">Doğru satır genişliği ve 8pt boşluk adımları okuma yorgunluğunu belirgin biçimde azaltır.</p>\n  </div>\n</article>",
+      "css": ".ms-article-card { display: flex; flex-direction: column; height: 100%; background: var(--ms-surface); border-bottom: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); overflow: hidden; transition: transform var(--ms-duration) var(--ms-ease); }\n.ms-article-card:hover { transform: translateY(-2px); }\n.ms-article-media-wrap { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ms-surface-2); }\n.ms-article-media { width: 100%; height: 100%; object-fit: cover; transition: transform var(--ms-duration-slow) var(--ms-ease); }\n.ms-article-card:hover .ms-article-media { transform: scale(1.03); }\n.ms-article-content { padding: var(--ms-space-4) var(--ms-space-4) var(--ms-space-5); display: flex; flex-direction: column; gap: var(--ms-space-2); }\n.ms-article-meta { font-size: .8rem; color: var(--ms-muted); margin: 0; }\n.ms-article-title { font-family: var(--ms-font-display); font-size: 1.25rem; line-height: 1.22; margin: 0; }\n.ms-article-title a { color: var(--ms-ink); text-decoration: none; }\n.ms-article-title a:hover { color: var(--ms-accent); }\n.ms-article-excerpt { color: var(--ms-ink-2); font-size: .94rem; line-height: 1.55; margin: 0; }",
+      "js": "",
+      "a11y": "Semantik article/figure/time, tıklanabilir başlık bağlantısı, lazy-loading ve aspect-ratio ile CLS=0.",
+      "inspiredBy": [
+        "satnaing/astro-paper",
+        "cosscom/ui",
+        "markmead/hyperui"
+      ]
+    },
+    {
+      "id": "card-commerce-product",
+      "category": "card",
+      "title": "Modern E-Ticaret Ürün Kartı",
+      "summary": "4/3 ürün görseli, net varyant bilgisi, gerçek fiyat/para birimi ve 44px yüksekliğinde sepete ekle aksiyonu.",
+      "tags": [
+        "card",
+        "kart",
+        "product",
+        "urun",
+        "eticaret",
+        "commerce",
+        "sepet"
+      ],
+      "styles": [
+        "modern-showcase",
+        "minimal-saas"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<article class=\"ms-product-card\">\n  <figure class=\"ms-product-frame mb-0\">\n    <img src=\"/assets/product.webp\" alt=\"Seramik masa lambası\" width=\"480\" height=\"360\" loading=\"lazy\" class=\"ms-product-img\">\n  </figure>\n  <div class=\"ms-product-body\">\n    <p class=\"ms-product-cat\">Aydınlatma · Mat Taş</p>\n    <h3 class=\"ms-product-name\"><a href=\"/urun/seramik-lamba\">Seramik Masa Lambası</a></h3>\n    <div class=\"ms-product-foot\">\n      <strong class=\"ms-product-price\">2.490,00 ₺</strong>\n      <button type=\"button\" class=\"ms-add-btn\">Sepete Ekle</button>\n    </div>\n  </div>\n</article>",
+      "css": ".ms-product-card { display: flex; flex-direction: column; height: 100%; background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); overflow: hidden; transition: box-shadow var(--ms-duration) var(--ms-ease), border-color var(--ms-duration) var(--ms-ease); }\n.ms-product-card:hover { box-shadow: var(--ms-shadow-md); border-color: var(--ms-border-strong); }\n.ms-product-frame { aspect-ratio: 4 / 3; background: var(--ms-surface-2); overflow: hidden; }\n.ms-product-img { width: 100%; height: 100%; object-fit: cover; }\n.ms-product-body { padding: var(--ms-space-4); display: flex; flex-direction: column; flex: 1; gap: var(--ms-space-2); }\n.ms-product-cat { font-size: .78rem; color: var(--ms-muted); margin: 0; }\n.ms-product-name { font-size: 1.05rem; font-weight: 600; margin: 0; }\n.ms-product-name a { color: var(--ms-ink); text-decoration: none; }\n.ms-product-foot { margin-top: auto; padding-top: var(--ms-space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-2); }\n.ms-product-price { font-size: 1.12rem; font-variant-numeric: tabular-nums; color: var(--ms-ink); }\n.ms-add-btn { min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--ms-radius-sm); background: var(--ms-ink); color: var(--ms-paper); font-weight: 600; font-size: .88rem; cursor: pointer; transition: transform var(--ms-duration-fast) var(--ms-ease), opacity var(--ms-duration-fast) var(--ms-ease); }\n.ms-add-btn:hover { opacity: .88; }\n.ms-add-btn:active { transform: scale(.98); }",
+      "js": "",
+      "a11y": "Sahte indirim/sayaç yok, 44px dokunma alanı, açıklayıcı alt metin, tabular-nums fiyat.",
+      "inspiredBy": [
+        "markmead/hyperui",
+        "themesberg/flowbite",
+        "saadeghi/daisyui"
+      ]
+    },
+    {
+      "id": "card-interactive-feature",
+      "category": "card",
+      "title": "İnce Çizgili Etkileşimli Özellik Kartı",
+      "summary": "Gereksiz gölge ve iç içe kutu yerine 1px çizgi, net ikon yuvası ve yumuşak ok kayma animasyonlu özellik kartı.",
+      "tags": [
+        "card",
+        "kart",
+        "feature",
+        "ozellik",
+        "hover",
+        "minimal"
+      ],
+      "styles": [
+        "minimal-saas",
+        "editorial",
+        "atmospheric-dark",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<a href=\"#ozellik\" class=\"ms-feature-card\">\n  <span class=\"ms-feature-index\">01</span>\n  <h3 class=\"ms-feature-title\">Tek kaynaktan tema yönetimi</h3>\n  <p class=\"ms-feature-desc\">Tüm renk, boşluk ve köşe değerlerini CSS değişkenlerinden yöneterek tutarlılığı koruyun.</p>\n  <span class=\"ms-feature-cta\">Keşfet <span aria-hidden=\"true\" class=\"ms-arrow\">→</span></span>\n</a>",
+      "css": ".ms-feature-card { display: flex; flex-direction: column; height: 100%; padding: var(--ms-space-5); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); background: var(--ms-surface); color: var(--ms-ink); text-decoration: none; transition: border-color var(--ms-duration) var(--ms-ease), background var(--ms-duration) var(--ms-ease); }\n.ms-feature-card:hover { border-color: var(--ms-accent); background: var(--ms-surface-2); }\n.ms-feature-index { font-family: var(--ms-font-mono); font-size: .8rem; color: var(--ms-accent); margin-bottom: var(--ms-space-4); }\n.ms-feature-title { font-size: 1.15rem; font-weight: 600; margin-bottom: var(--ms-space-2); }\n.ms-feature-desc { color: var(--ms-ink-2); font-size: .94rem; line-height: 1.55; margin-bottom: var(--ms-space-4); }\n.ms-feature-cta { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--ms-accent); display: inline-flex; align-items: center; gap: 6px; }\n.ms-arrow { transition: transform var(--ms-duration-fast) var(--ms-ease); }\n.ms-feature-card:hover .ms-arrow { transform: translateX(4px); }",
+      "js": "",
+      "a11y": "Tüm kart klavyeyle odaklanabilir tek bir bağlantı; dekoratif ok aria-hidden.",
+      "inspiredBy": [
+        "ibelick/motion-primitives",
+        "IanLunn/Hover",
+        "cosscom/ui"
+      ]
+    },
+    {
+      "id": "card-testimonial-proof",
+      "category": "card",
+      "title": "Gerçek Kanıt Odaklı Referans Kartı",
+      "summary": "Süslü yıldız yığınları yerine alıntı ritmi, kişi rolü ve kurum bilgisini sade sunan sosyal kanıt kartı.",
+      "tags": [
+        "card",
+        "kart",
+        "testimonial",
+        "referans",
+        "kanit",
+        "quote"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<figure class=\"ms-quote-card mb-0\">\n  <blockquote class=\"ms-quote-text\">\n    <p>“Rapor ekranlarımızı tek standarda taşıdıktan sonra saha ekibimizin hata oranı ilk ayda yarıya indi.”</p>\n  </blockquote>\n  <figcaption class=\"ms-quote-author\">\n    <span class=\"ms-avatar-monogram\" aria-hidden=\"true\">AY</span>\n    <span><strong>Ayşe Yılmaz</strong><br><small>Operasyon Müdürü · Örnek Lojistik</small></span>\n  </figcaption>\n</figure>",
+      "css": ".ms-quote-card { background: var(--ms-surface); border: 1px solid var(--ms-border); border-left: 3px solid var(--ms-accent); border-radius: var(--ms-radius-md); padding: var(--ms-space-5); display: flex; flex-direction: column; gap: var(--ms-space-4); }\n.ms-quote-text p { font-family: var(--ms-font-display); font-size: 1.12rem; line-height: 1.5; color: var(--ms-ink); margin: 0; }\n.ms-quote-author { display: flex; align-items: center; gap: var(--ms-space-3); font-size: .9rem; color: var(--ms-ink); }\n.ms-quote-author small { color: var(--ms-muted); }\n.ms-avatar-monogram { width: 40px; height: 40px; border-radius: var(--ms-radius-pill); background: var(--ms-accent-soft); color: var(--ms-accent); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }",
+      "js": "",
+      "a11y": "Semantik figure/blockquote/figcaption; yalnızca doğrulanmış gerçek müşteri alıntılarıyla kullanılmalı.",
+      "inspiredBy": [
+        "tailark/blocks",
+        "htmlstreamofficial/preline",
+        "cosscom/ui"
+      ]
+    },
+    {
+      "id": "grid-bento-asymmetric",
+      "category": "grid",
+      "title": "Dengeli Asimetrik Bento Grid (Sıfır Ölü Alan)",
+      "summary": "Standart eşit 3'lü kutu dizilimi yerine 12 kolonluk CSS Grid üzerinde 7+5 ve 4+4+4 dengeli ritim.",
+      "tags": [
+        "grid",
+        "bento",
+        "layout",
+        "yerlesim",
+        "kart",
+        "asimetrik"
+      ],
+      "styles": [
+        "minimal-saas",
+        "modern-showcase",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<section class=\"ms-section\" aria-labelledby=\"ms-bento-heading\">\n  <div class=\"container\">\n    <h2 id=\"ms-bento-heading\" class=\"mb-4\">Öne Çıkan Yetenekler</h2>\n    <div class=\"ms-bento-grid\">\n      <article class=\"ms-bento-cell ms-span-7\"><h3>Ana Modül</h3><p>Birincil iş akışı ve canlı özet burada öne çıkar.</p></article>\n      <article class=\"ms-bento-cell ms-span-5\"><h3>Hızlı Kısayollar</h3><p>Tek tıkla en sık kullanılan işlemler.</p></article>\n      <article class=\"ms-bento-cell ms-span-4\"><h3>Raporlama</h3><p>Dışa aktarım ve karşılaştırma.</p></article>\n      <article class=\"ms-bento-cell ms-span-4\"><h3>Yetkilendirme</h3><p>Rol bazlı güvenli erişim.</p></article>\n      <article class=\"ms-bento-cell ms-span-4\"><h3>Bildirimler</h3><p>Önceliklendirilmiş uyarılar.</p></article>\n    </div>\n  </div>\n</section>",
+      "css": ".ms-bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ms-space-4); }\n.ms-bento-cell { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); padding: var(--ms-space-5); box-shadow: var(--ms-shadow-sm); }\n.ms-bento-cell h3 { font-size: 1.1rem; margin-bottom: var(--ms-space-2); color: var(--ms-ink); }\n.ms-bento-cell p { font-size: .94rem; color: var(--ms-ink-2); margin: 0; line-height: 1.5; }\n.ms-span-7 { grid-column: span 7; }\n.ms-span-5 { grid-column: span 5; }\n.ms-span-4 { grid-column: span 4; }\n@media (max-width: 991.98px) { .ms-span-7, .ms-span-5 { grid-column: span 12; } .ms-span-4 { grid-column: span 6; } }\n@media (max-width: 575.98px) { .ms-span-4 { grid-column: span 12; } }",
+      "js": "",
+      "a11y": "DOM sırası görsel sırayla eşleşir; tablet ve mobilde dengeli kırılım.",
+      "inspiredBy": [
+        "magicuidesign/magicui",
+        "nolly-studio/cult-ui",
+        "tailark/blocks"
+      ]
+    },
+    {
+      "id": "pricing-tiered-toggle",
+      "category": "pricing",
+      "title": "Aylık/Yıllık Geçişli Fiyatlandırma Kartları",
+      "summary": "Eşit yükseklikli, önerilen planı dengeli öne çıkaran ve dönem anahtarını harici JS ile yöneten fiyatlandırma bloğu.",
+      "tags": [
+        "pricing",
+        "fiyat",
+        "plan",
+        "paket",
+        "kart",
+        "toggle",
+        "saas"
+      ],
+      "styles": [
+        "minimal-saas",
+        "modern-showcase",
+        "enterprise-dense"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<section class=\"ms-section\" aria-labelledby=\"ms-price-title\">\n  <div class=\"container\">\n    <div class=\"d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4\">\n      <h2 id=\"ms-price-title\" class=\"mb-0\">Şeffaf Planlar</h2>\n      <div class=\"ms-billing-toggle\" role=\"group\" aria-label=\"Faturalama dönemi\">\n        <button type=\"button\" class=\"ms-seg-btn is-active\" data-billing=\"monthly\" aria-pressed=\"true\">Aylık</button>\n        <button type=\"button\" class=\"ms-seg-btn\" data-billing=\"yearly\" aria-pressed=\"false\">Yıllık (-20%)</button>\n      </div>\n    </div>\n    <div class=\"row g-4\">\n      <div class=\"col-md-4\"><article class=\"ms-plan-card\"><h3>Başlangıç</h3><p class=\"ms-plan-price\" data-monthly=\"490 ₺\" data-yearly=\"390 ₺\">490 ₺</p><ul class=\"ms-plan-list\"><li>1 Şube</li><li>Temel raporlar</li></ul><a href=\"#sec\" class=\"btn ms-btn-ghost w-100 mt-auto\">Seç</a></article></div>\n      <div class=\"col-md-4\"><article class=\"ms-plan-card ms-plan-featured\"><span class=\"ms-chip\">Önerilen</span><h3>Profesyonel</h3><p class=\"ms-plan-price\" data-monthly=\"990 ₺\" data-yearly=\"790 ₺\">990 ₺</p><ul class=\"ms-plan-list\"><li>5 Şube</li><li>Tüm 58 rapor</li><li>Öncelikli destek</li></ul><a href=\"#sec\" class=\"btn ms-btn-primary w-100 mt-auto\">Hemen Başla</a></article></div>\n      <div class=\"col-md-4\"><article class=\"ms-plan-card\"><h3>Kurumsal</h3><p class=\"ms-plan-price\" data-monthly=\"Özel\" data-yearly=\"Özel\">Özel</p><ul class=\"ms-plan-list\"><li>Sınırsız şube</li><li>Özel entegrasyon</li></ul><a href=\"#iletisim\" class=\"btn ms-btn-ghost w-100 mt-auto\">Teklif Al</a></article></div>\n    </div>\n  </div>\n</section>",
+      "css": ".ms-billing-toggle { display: inline-flex; padding: 4px; border-radius: var(--ms-radius-pill); background: var(--ms-surface-2); border: 1px solid var(--ms-border); }\n.ms-seg-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--ms-radius-pill); background: transparent; color: var(--ms-ink-2); font-weight: 600; font-size: .86rem; cursor: pointer; }\n.ms-seg-btn.is-active { background: var(--ms-surface); color: var(--ms-ink); box-shadow: var(--ms-shadow-sm); }\n.ms-plan-card { display: flex; flex-direction: column; height: 100%; background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); padding: var(--ms-space-5); }\n.ms-plan-featured { border-color: var(--ms-accent); box-shadow: var(--ms-shadow-md); }\n.ms-plan-price { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: var(--ms-space-2) 0 var(--ms-space-4); }\n.ms-plan-list { padding-left: 18px; color: var(--ms-ink-2); margin-bottom: var(--ms-space-5); }",
+      "js": "document.querySelectorAll(\".ms-billing-toggle [data-billing]\").forEach((btn) => {\n  btn.addEventListener(\"click\", () => {\n    const mode = btn.dataset.billing;\n    const group = btn.closest(\".ms-billing-toggle\");\n    group.querySelectorAll(\"[data-billing]\").forEach((b) => {\n      const active = b === btn;\n      b.classList.toggle(\"is-active\", active);\n      b.setAttribute(\"aria-pressed\", String(active));\n    });\n    document.querySelectorAll(\".ms-plan-price\").forEach((el) => {\n      el.textContent = el.dataset[mode] || el.textContent;\n    });\n  });\n});",
+      "a11y": "role=group + aria-pressed durumları, eşit yükseklikli kartlar, tabular-nums fiyat.",
+      "inspiredBy": [
+        "tailark/blocks",
+        "htmlstreamofficial/preline",
+        "markmead/hyperui"
+      ]
+    },
+    {
+      "id": "nav-pill-segmented",
+      "category": "navigation",
+      "title": "Segmented Pill Sekme Çubuğu",
+      "summary": "Dashboard ve rapor ekranlarında alt görünümler arasında hızlı geçiş sağlayan net kontrastlı sekme çubuğu.",
+      "tags": [
+        "navigation",
+        "nav",
+        "menu",
+        "tab",
+        "sekme",
+        "pill",
+        "segmented",
+        "dashboard"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<div class=\"ms-pill-tabs\" role=\"tablist\" aria-label=\"Görünüm seçimi\">\n  <button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ms-pill-tab is-active\" data-tab=\"genel\">Genel</button>\n  <button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ms-pill-tab\" data-tab=\"satis\">Satış</button>\n  <button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ms-pill-tab\" data-tab=\"stok\">Stok</button>\n</div>",
+      "css": ".ms-pill-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--ms-surface-2); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); }\n.ms-pill-tab { min-height: 38px; padding: 0 16px; border: 0; border-radius: var(--ms-radius-sm); background: transparent; color: var(--ms-ink-2); font-weight: 600; font-size: .88rem; cursor: pointer; transition: background var(--ms-duration-fast) var(--ms-ease), color var(--ms-duration-fast) var(--ms-ease); }\n.ms-pill-tab.is-active { background: var(--ms-accent); color: var(--ms-accent-ink); }",
+      "js": "document.querySelectorAll(\".ms-pill-tabs [role=tab]\").forEach((tab) => {\n  tab.addEventListener(\"click\", () => {\n    const bar = tab.closest(\".ms-pill-tabs\");\n    bar.querySelectorAll(\"[role=tab]\").forEach((t) => {\n      const on = t === tab;\n      t.classList.toggle(\"is-active\", on);\n      t.setAttribute(\"aria-selected\", String(on));\n    });\n  });\n});",
+      "a11y": "role=tablist/tab + aria-selected; koyu aktif sekmede yüksek kontrastlı --ms-accent-ink metin.",
+      "inspiredBy": [
+        "cosscom/ui",
+        "radix-ui/primitives",
+        "tabler/tabler"
+      ]
+    },
+    {
+      "id": "nav-command-palette",
+      "category": "navigation",
+      "title": "Klavye Odaklı Komut Paleti (Ctrl+K)",
+      "summary": "Hızlı sayfa ve aksiyon araması sunan dialog tabanlı erişilebilir komut paleti.",
+      "tags": [
+        "navigation",
+        "komut",
+        "command",
+        "palette",
+        "search",
+        "arama",
+        "ctrl-k"
+      ],
+      "styles": [
+        "minimal-saas",
+        "atmospheric-dark",
+        "enterprise-dense"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<dialog class=\"ms-cmd-dialog\" id=\"ms-cmd-dialog\" aria-label=\"Hızlı komut paleti\">\n  <div class=\"ms-cmd-head\">\n    <label for=\"ms-cmd-input\" class=\"visually-hidden\">Komut veya sayfa ara</label>\n    <input id=\"ms-cmd-input\" type=\"search\" class=\"ms-cmd-input\" placeholder=\"Sayfa veya işlem ara...\">\n    <kbd class=\"ms-kbd\">ESC</kbd>\n  </div>\n  <ul class=\"ms-cmd-list\" role=\"listbox\" aria-label=\"Öneriler\">\n    <li><a href=\"/raporlar\" class=\"ms-cmd-item\">Rapor Merkezi</a></li>\n    <li><a href=\"/stok\" class=\"ms-cmd-item\">Stok Kartları</a></li>\n    <li><a href=\"/ayarlar\" class=\"ms-cmd-item\">Sistem Ayarları</a></li>\n  </ul>\n</dialog>",
+      "css": ".ms-cmd-dialog { width: min(560px, 92vw); border: 1px solid var(--ms-border-strong); border-radius: var(--ms-radius-lg); padding: 0; background: var(--ms-surface); color: var(--ms-ink); box-shadow: var(--ms-shadow-lg); }\n.ms-cmd-dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); }\n.ms-cmd-head { display: flex; align-items: center; gap: var(--ms-space-2); padding: var(--ms-space-3) var(--ms-space-4); border-bottom: 1px solid var(--ms-border); }\n.ms-cmd-input { flex: 1; border: 0; background: transparent; color: var(--ms-ink); font-size: 1rem; padding: 6px 0; }\n.ms-kbd { font-family: var(--ms-font-mono); font-size: .75rem; padding: 2px 6px; border: 1px solid var(--ms-border); border-radius: 4px; color: var(--ms-muted); }\n.ms-cmd-list { list-style: none; margin: 0; padding: var(--ms-space-2); max-height: 300px; overflow-y: auto; }\n.ms-cmd-item { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--ms-radius-sm); color: var(--ms-ink); text-decoration: none; }\n.ms-cmd-item:hover, .ms-cmd-item:focus-visible { background: var(--ms-accent-soft); color: var(--ms-accent); }",
+      "js": "const dlg = document.getElementById(\"ms-cmd-dialog\");\nif (dlg) {\n  document.addEventListener(\"keydown\", (e) => {\n    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === \"k\") { e.preventDefault(); dlg.showModal(); }\n  });\n  const input = document.getElementById(\"ms-cmd-input\");\n  input?.addEventListener(\"input\", () => {\n    const q = input.value.toLocaleLowerCase(\"tr-TR\");\n    dlg.querySelectorAll(\".ms-cmd-item\").forEach((a) => {\n      a.parentElement.hidden = !a.textContent.toLocaleLowerCase(\"tr-TR\").includes(q);\n    });\n  });\n}",
+      "a11y": "Yerel <dialog> öğesiyle odak kilidi ve ESC ile otomatik kapanma, Türkçe küçük harf arama.",
+      "inspiredBy": [
+        "dip/cmdk",
+        "radix-ui/primitives",
+        "kobaltedev/kobalte"
+      ]
+    },
+    {
+      "id": "table-enterprise-dense",
+      "category": "table",
+      "title": "Kurumsal Yoğun Veri Tablosu",
+      "summary": "Sticky başlık, tabular-nums sağ-hizalı tutar sütunları ve dar ekranda kaydırılabilir taşmasız kapsayıcı.",
+      "tags": [
+        "table",
+        "tablo",
+        "grid",
+        "datagrid",
+        "erp",
+        "rapor",
+        "liste"
+      ],
+      "styles": [
+        "enterprise-dense",
+        "minimal-saas",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<div class=\"ms-table-wrap table-responsive\" role=\"region\" aria-label=\"Satış listesi\" tabindex=\"0\">\n  <table class=\"table ms-table mb-0\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Belge No</th>\n        <th scope=\"col\">Cari</th>\n        <th scope=\"col\">Durum</th>\n        <th scope=\"col\" class=\"text-end\">Tutar</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td class=\"ms-mono\">FTR-2026-0041</td>\n        <td>Örnek Yapı Malzemeleri A.Ş.</td>\n        <td><span class=\"ms-badge ms-badge-ok\">Tahsil Edildi</span></td>\n        <td class=\"text-end ms-num\">18.450,00 ₺</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "css": ".ms-table-wrap { border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); background: var(--ms-surface); overflow: auto; }\n.ms-table { font-size: .88rem; color: var(--ms-ink); }\n.ms-table thead th { position: sticky; top: 0; background: var(--ms-surface-2); color: var(--ms-ink-2); font-weight: 600; border-bottom: 1px solid var(--ms-border-strong); padding: 10px 12px; white-space: nowrap; }\n.ms-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--ms-border); vertical-align: middle; }\n.ms-table tbody tr:hover { background: var(--ms-surface-2); }\n.ms-num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }\n.ms-mono { font-family: var(--ms-font-mono); font-size: .82rem; }\n.ms-badge { display: inline-block; padding: 3px 9px; border-radius: var(--ms-radius-pill); font-size: .76rem; font-weight: 600; background: var(--ms-surface-2); color: var(--ms-ink-2); }\n.ms-badge-ok { color: var(--ms-success); }",
+      "js": "",
+      "a11y": "scope=col başlıklar, klavye kaydırma için tabindex=0 ve role=region, tabular-nums hizalama.",
+      "inspiredBy": [
+        "TanStack/table",
+        "tabler/tabler",
+        "ant-design/ant-design"
+      ]
+    },
+    {
+      "id": "form-floating-validated",
+      "category": "form",
+      "title": "Erişilebilir Doğrulamalı Form Grubu",
+      "summary": "Görünür label, doğru input type/autocomplete ve alan bazlı yardım/hata bağlantılı temiz form bloğu.",
+      "tags": [
+        "form",
+        "input",
+        "label",
+        "validation",
+        "dogrulama",
+        "giris",
+        "iletisim"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "editorial",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<form class=\"ms-form-card\" novalidate>\n  <div class=\"mb-3\">\n    <label for=\"ms-email\" class=\"form-label ms-label\">E-posta Adresi</label>\n    <input id=\"ms-email\" name=\"email\" type=\"email\" autocomplete=\"email\" class=\"form-control ms-input\" aria-describedby=\"ms-email-help\" required>\n    <p id=\"ms-email-help\" class=\"ms-help mb-0\">Yalnız bildirim ve belge gönderimi için kullanılır.</p>\n  </div>\n  <button type=\"submit\" class=\"btn ms-btn-primary\">Bilgileri Kaydet</button>\n</form>",
+      "css": ".ms-form-card { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); padding: var(--ms-space-5); }\n.ms-label { font-size: .88rem; font-weight: 600; color: var(--ms-ink); }\n.ms-input { min-height: 44px; background: var(--ms-surface); color: var(--ms-ink); border: 1px solid var(--ms-border-strong); border-radius: var(--ms-radius-sm); }\n.ms-input:focus { border-color: var(--ms-accent); box-shadow: 0 0 0 3px var(--ms-accent-soft); }\n.ms-help { font-size: .8rem; color: var(--ms-muted); margin-top: 6px; }",
+      "js": "",
+      "a11y": "Görünür label/for bağlantısı, aria-describedby yardım metni, autocomplete ve 44px dokunma yüksekliği.",
+      "inspiredBy": [
+        "react-hook-form/react-hook-form",
+        "sadmann7/diceui",
+        "twbs/bootstrap"
+      ]
+    },
+    {
+      "id": "form-dropzone-upload",
+      "category": "form",
+      "title": "Sürükle-Bırak Dosya Yükleme Alanı",
+      "summary": "Belge veya görsel yükleme için klavyeyle erişilebilen, vurgulu sürükle-bırak alanı.",
+      "tags": [
+        "form",
+        "upload",
+        "yukleme",
+        "dropzone",
+        "dosya",
+        "drag"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<div class=\"ms-dropzone\" data-ms-dropzone>\n  <input id=\"ms-file-input\" type=\"file\" class=\"visually-hidden\" multiple>\n  <label for=\"ms-file-input\" class=\"ms-dropzone-label\">\n    <strong>Dosyaları buraya bırakın veya seçmek için tıklayın</strong>\n    <span>PNG, JPG, PDF · En fazla 10 MB</span>\n  </label>\n  <p class=\"ms-dropzone-status\" aria-live=\"polite\"></p>\n</div>",
+      "css": ".ms-dropzone { border: 1.5px dashed var(--ms-border-strong); border-radius: var(--ms-radius-md); background: var(--ms-surface-2); padding: var(--ms-space-6) var(--ms-space-4); text-align: center; transition: border-color var(--ms-duration-fast) var(--ms-ease), background var(--ms-duration-fast) var(--ms-ease); }\n.ms-dropzone.is-dragover { border-color: var(--ms-accent); background: var(--ms-accent-soft); }\n.ms-dropzone-label { display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--ms-ink); }\n.ms-dropzone-label span { font-size: .84rem; color: var(--ms-muted); }\n.ms-dropzone-status { font-size: .84rem; color: var(--ms-accent); margin: var(--ms-space-2) 0 0; }",
+      "js": "document.querySelectorAll(\"[data-ms-dropzone]\").forEach((dz) => {\n  const input = dz.querySelector(\"input[type=file]\");\n  const status = dz.querySelector(\".ms-dropzone-status\");\n  const report = (files) => { if (status) status.textContent = files.length ? `${files.length} dosya seçildi` : \"\"; };\n  [\"dragenter\", \"dragover\"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add(\"is-dragover\"); }));\n  [\"dragleave\", \"drop\"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove(\"is-dragover\"); }));\n  dz.addEventListener(\"drop\", (e) => { if (e.dataTransfer?.files) { input.files = e.dataTransfer.files; report(input.files); } });\n  input?.addEventListener(\"change\", () => report(input.files));\n});",
+      "a11y": "Gizli dosya girdisi label ile tıklanır; aria-live durum bildirimi seçilen dosya sayısını duyurur.",
+      "inspiredBy": [
+        "diragb/shadcn-dropzone",
+        "clauderic/dnd-kit",
+        "kokonut-labs/kokonutui"
+      ]
+    },
+    {
+      "id": "overlay-drawer-sheet",
+      "category": "overlay",
+      "title": "Yan Çekmece (Drawer) Paneli",
+      "summary": "Detay, filtre veya sepet akışları için ana sayfadan kopmadan açılan erişilebilir yan panel.",
+      "tags": [
+        "overlay",
+        "drawer",
+        "cekmece",
+        "panel",
+        "sheet",
+        "modal",
+        "filtre",
+        "sepet"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "modern-showcase",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<dialog class=\"ms-drawer\" id=\"ms-drawer\" aria-labelledby=\"ms-drawer-title\">\n  <header class=\"ms-drawer-head\">\n    <h2 id=\"ms-drawer-title\" class=\"h5 mb-0\">Filtreler</h2>\n    <button type=\"button\" class=\"ms-icon-close\" data-ms-drawer-close aria-label=\"Paneli kapat\">×</button>\n  </header>\n  <div class=\"ms-drawer-body\"><p class=\"mb-0\">Filtre veya detay içeriği buraya gelir.</p></div>\n</dialog>",
+      "css": ".ms-drawer { margin: 0 0 0 auto; width: min(420px, 92vw); height: 100dvh; max-height: 100dvh; border: 0; border-left: 1px solid var(--ms-border); padding: 0; background: var(--ms-surface); color: var(--ms-ink); box-shadow: var(--ms-shadow-lg); }\n.ms-drawer::backdrop { background: rgba(15, 23, 42, 0.42); }\n.ms-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: var(--ms-space-4); border-bottom: 1px solid var(--ms-border); }\n.ms-icon-close { width: 40px; height: 40px; border: 1px solid var(--ms-border); border-radius: var(--ms-radius-sm); background: transparent; color: var(--ms-ink); font-size: 1.25rem; cursor: pointer; }\n.ms-drawer-body { padding: var(--ms-space-4); overflow-y: auto; }",
+      "js": "document.querySelectorAll(\"[data-ms-drawer-close]\").forEach((btn) => {\n  btn.addEventListener(\"click\", () => btn.closest(\"dialog\")?.close());\n});",
+      "a11y": "Yerel <dialog>, ESC ile kapatma, aria-label kapatma butonu ve 40x40px+ hedef alanı.",
+      "inspiredBy": [
+        "emilkowalski/vaul",
+        "radix-ui/primitives",
+        "twbs/bootstrap"
+      ]
+    },
+    {
+      "id": "feedback-toast-stack",
+      "category": "feedback",
+      "title": "Yığınlanabilir Bildirim (Toast) Şeridi",
+      "summary": "İşlem sonucunu kullanıcıyı bloklamadan bildiren, erişilebilir canlı bölge destekli sade toast konteyneri.",
+      "tags": [
+        "feedback",
+        "toast",
+        "bildirim",
+        "alert",
+        "notification",
+        "sonner"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css",
+        "vanilla-js"
+      ],
+      "html": "<div class=\"ms-toast-stack\" id=\"ms-toast-stack\" aria-live=\"polite\" aria-atomic=\"true\">\n  <div class=\"ms-toast\" role=\"status\">Kayıt başarıyla güncellendi.</div>\n</div>",
+      "css": ".ms-toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 1080; display: flex; flex-direction: column; gap: var(--ms-space-2); max-width: min(360px, 90vw); }\n.ms-toast { background: var(--ms-ink); color: var(--ms-paper); padding: 12px 16px; border-radius: var(--ms-radius-sm); box-shadow: var(--ms-shadow-lg); font-size: .9rem; font-weight: 500; animation: ms-toast-in var(--ms-duration) var(--ms-ease); }\n@keyframes ms-toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }",
+      "js": "window.msNotify = (msg, timeout = 3500) => {\n  let stack = document.getElementById(\"ms-toast-stack\");\n  if (!stack) { stack = document.createElement(\"div\"); stack.id = \"ms-toast-stack\"; stack.className = \"ms-toast-stack\"; stack.setAttribute(\"aria-live\", \"polite\"); document.body.appendChild(stack); }\n  const el = document.createElement(\"div\"); el.className = \"ms-toast\"; el.setAttribute(\"role\", \"status\"); el.textContent = msg;\n  stack.appendChild(el); setTimeout(() => el.remove(), timeout);\n};",
+      "a11y": "aria-live=polite ve role=status; prefers-reduced-motion kuralına otomatik uyar.",
+      "inspiredBy": [
+        "emilkowalski/sonner",
+        "radix-ui/primitives"
+      ]
+    },
+    {
+      "id": "feedback-empty-state",
+      "category": "feedback",
+      "title": "Aksiyon Odaklı Boş Durum (Empty State)",
+      "summary": "Sadece 'Kayıt yok' demek yerine neden boş olduğunu ve bir sonraki aksiyonu gösteren net durum kartı.",
+      "tags": [
+        "feedback",
+        "empty",
+        "bos",
+        "durum",
+        "state",
+        "onboarding",
+        "no-data"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "editorial",
+        "atmospheric-dark"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<section class=\"ms-empty-state\" aria-label=\"Kayıt bulunamadı\">\n  <span class=\"ms-empty-mark\" aria-hidden=\"true\">○</span>\n  <h3 class=\"h5 mb-2\">Bu filtreyle eşleşen kayıt yok</h3>\n  <p class=\"ms-empty-text\">Tarih aralığını genişletin veya arama terimini temizleyerek tüm kayıtları görüntüleyin.</p>\n  <button type=\"button\" class=\"btn ms-btn-ghost\">Filtreleri Temizle</button>\n</section>",
+      "css": ".ms-empty-state { background: var(--ms-surface); border: 1px dashed var(--ms-border-strong); border-radius: var(--ms-radius-lg); padding: var(--ms-space-7) var(--ms-space-4); text-align: center; }\n.ms-empty-mark { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: var(--ms-radius-pill); background: var(--ms-surface-2); color: var(--ms-muted); margin-bottom: var(--ms-space-3); font-size: 1.25rem; }\n.ms-empty-text { color: var(--ms-muted); max-width: 46ch; margin: 0 auto var(--ms-space-4); font-size: .94rem; }",
+      "js": "",
+      "a11y": "Açıklayıcı başlık ve bir sonraki somut aksiyon butonu; dekoratif işaret aria-hidden.",
+      "inspiredBy": [
+        "cosscom/ui",
+        "Shopify/polaris",
+        "primer/react"
+      ]
+    },
+    {
+      "id": "feedback-skeleton-shimmer",
+      "category": "feedback",
+      "title": "Düzen Kaymasız Skeleton Yükleyici",
+      "summary": "İçerik gelene kadar gerçek kart yüksekliğini koruyarak CLS=0 sağlayan zarif yükleme iskeleti.",
+      "tags": [
+        "feedback",
+        "skeleton",
+        "yukleme",
+        "loading",
+        "shimmer",
+        "placeholder"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<div class=\"ms-skeleton-card\" aria-busy=\"true\" aria-label=\"İçerik yükleniyor\">\n  <span class=\"ms-skel ms-skel-title\"></span>\n  <span class=\"ms-skel ms-skel-line\"></span>\n  <span class=\"ms-skel ms-skel-line ms-skel-short\"></span>\n</div>",
+      "css": ".ms-skeleton-card { background: var(--ms-surface); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); padding: var(--ms-space-5); display: flex; flex-direction: column; gap: var(--ms-space-3); }\n.ms-skel { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--ms-surface-2) 25%, var(--ms-border) 50%, var(--ms-surface-2) 75%); background-size: 200% 100%; animation: ms-shimmer 1.4s ease-in-out infinite; }\n.ms-skel-title { height: 22px; width: 48%; }\n.ms-skel-short { width: 65%; }\n@keyframes ms-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }",
+      "js": "",
+      "a11y": "aria-busy=true ve ekran okuyucu için açıklayıcı aria-label; reduced-motion altında sabit yüzey.",
+      "inspiredBy": [
+        "emilkowalski/skills",
+        "mantinedev/mantine",
+        "heroui-inc/heroui"
+      ]
+    },
+    {
+      "id": "section-faq-accordion",
+      "category": "section",
+      "title": "Sıfır-JS Semantik SSS (Details/Summary)",
+      "summary": "JavaScript gerektirmeyen yerel HTML <details>/<summary> ile erişilebilir ve şık sıkça sorulan sorular bölümü.",
+      "tags": [
+        "section",
+        "faq",
+        "sss",
+        "accordion",
+        "soru",
+        "details"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "modern-showcase",
+        "enterprise-dense"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<section class=\"ms-section\" aria-labelledby=\"ms-faq-title\">\n  <div class=\"container\">\n    <h2 id=\"ms-faq-title\" class=\"mb-4\">Sıkça Sorulan Sorular</h2>\n    <div class=\"ms-faq-list\">\n      <details class=\"ms-faq-item\">\n        <summary class=\"ms-faq-q\">Kurulum ve aktarım ne kadar sürer?</summary>\n        <p class=\"ms-faq-a\">Mevcut kayıtlarınızın hacmine bağlı olarak standart kurulum aynı gün tamamlanır.</p>\n      </details>\n      <details class=\"ms-faq-item\">\n        <summary class=\"ms-faq-q\">Verilerimiz nerede saklanır?</summary>\n        <p class=\"ms-faq-a\">Verileriniz seçtiğiniz yerel veya bulut sunucuda, yedekleme politikasına uygun saklanır.</p>\n      </details>\n    </div>\n  </div>\n</section>",
+      "css": ".ms-faq-list { border-top: 1px solid var(--ms-border); max-width: 780px; }\n.ms-faq-item { border-bottom: 1px solid var(--ms-border); padding: var(--ms-space-4) 0; }\n.ms-faq-q { font-weight: 600; font-size: 1.02rem; color: var(--ms-ink); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--ms-space-3); }\n.ms-faq-q::after { content: \"+\"; color: var(--ms-accent); font-weight: 700; }\n.ms-faq-item[open] .ms-faq-q::after { content: \"−\"; }\n.ms-faq-a { color: var(--ms-ink-2); line-height: 1.6; margin: var(--ms-space-3) 0 0; max-width: 66ch; }",
+      "js": "",
+      "a11y": "Yerel klavye desteği (Enter/Space) sıfır JavaScript ile çalışır.",
+      "inspiredBy": [
+        "w3c/aria-practices",
+        "markmead/hyperui",
+        "argyleink/open-props"
+      ]
+    },
+    {
+      "id": "section-timeline-process",
+      "category": "section",
+      "title": "Dikey Süreç & Zaman Çizelgesi",
+      "summary": "Sıralı adımları veya sürüm geçmişini ince çizgi aksı üzerinde okunabilir sunan süreç bölümü.",
+      "tags": [
+        "section",
+        "timeline",
+        "surec",
+        "process",
+        "adim",
+        "roadmap"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<section class=\"ms-section\" aria-labelledby=\"ms-steps-title\">\n  <div class=\"container\">\n    <h2 id=\"ms-steps-title\" class=\"mb-4\">Nasıl Çalışır?</h2>\n    <ol class=\"ms-timeline\">\n      <li class=\"ms-step\"><h3>Keşif ve kapsam</h3><p>Hedef kullanıcı ve mevcut veriler netleştirilir.</p></li>\n      <li class=\"ms-step\"><h3>Tasarım ve prototip</h3><p>Tema, kart ve akışlar canlı önizlemeyle onaylanır.</p></li>\n      <li class=\"ms-step\"><h3>Doğrulama ve yayın</h3><p>Masaüstü ve mobil denetimleri tamamlanıp teslim edilir.</p></li>\n    </ol>\n  </div>\n</section>",
+      "css": ".ms-timeline { list-style: none; padding: 0 0 0 var(--ms-space-5); margin: 0; border-left: 2px solid var(--ms-border); display: flex; flex-direction: column; gap: var(--ms-space-5); max-width: 680px; }\n.ms-step { position: relative; padding-left: var(--ms-space-3); }\n.ms-step::before { content: \"\"; position: absolute; left: calc(-1 * var(--ms-space-5) - 6px); top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--ms-accent); }\n.ms-step h3 { font-size: 1.08rem; margin-bottom: 4px; color: var(--ms-ink); }\n.ms-step p { color: var(--ms-ink-2); margin: 0; line-height: 1.55; }",
+      "js": "",
+      "a11y": "Sıralı liste (<ol>) ile gerçek adım sırası ekran okuyucuya aktarılır.",
+      "inspiredBy": [
+        "htmlstreamofficial/preline",
+        "themesberg/flowbite"
+      ]
+    },
+    {
+      "id": "section-comparison-matrix",
+      "category": "section",
+      "title": "Özellik Karşılaştırma Matrisi",
+      "summary": "Ürün veya plan farklarını net başlıklar ve tik/çizgi simgeleriyle kıyaslayan taranabilir tablo.",
+      "tags": [
+        "section",
+        "comparison",
+        "karsilastirma",
+        "matrix",
+        "tablo",
+        "pricing"
+      ],
+      "styles": [
+        "minimal-saas",
+        "enterprise-dense",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "bootstrap5",
+        "css"
+      ],
+      "html": "<div class=\"ms-table-wrap table-responsive\">\n  <table class=\"table ms-table mb-0\">\n    <thead><tr><th scope=\"col\">Özellik</th><th scope=\"col\">Standart</th><th scope=\"col\">Pro</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">Çoklu Şube</th><td>—</td><td class=\"ms-ok\">Dahil</td></tr>\n      <tr><th scope=\"row\">Otomatik Yedek</th><td class=\"ms-ok\">Dahil</td><td class=\"ms-ok\">Dahil</td></tr>\n    </tbody>\n  </table>\n</div>",
+      "css": ".ms-ok { color: var(--ms-success); font-weight: 600; }",
+      "js": "",
+      "a11y": "scope=row/col ile ekran okuyucu hücre ilişkilerini eksiksiz okur; yalnız ikon yerine metin ('Dahil') kullanır.",
+      "inspiredBy": [
+        "tailark/blocks",
+        "markmead/hyperui"
+      ]
+    },
+    {
+      "id": "motion-micro-tokens",
+      "category": "motion",
+      "title": "Mikro-Etkileşim & Geçiş Yardımcı Sınıfları",
+      "summary": "Hover yükselme, aktif tıklama küçülmesi ve reduced-motion güvenli giriş hareketleri için hafif CSS katmanı.",
+      "tags": [
+        "motion",
+        "hareket",
+        "animasyon",
+        "hover",
+        "micro",
+        "transition",
+        "easing"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark",
+        "modern-showcase"
+      ],
+      "stack": [
+        "css"
+      ],
+      "html": "<button type=\"button\" class=\"btn ms-btn-primary ms-press ms-lift\">Etkileşimli Buton</button>",
+      "css": ".ms-lift { transition: transform var(--ms-duration-fast) var(--ms-ease), box-shadow var(--ms-duration-fast) var(--ms-ease); }\n.ms-lift:hover { transform: translateY(-2px); box-shadow: var(--ms-shadow-md); }\n.ms-press:active { transform: scale(0.98); }\n.ms-fade-up { animation: ms-fade-up var(--ms-duration-slow) var(--ms-ease) both; }\n@keyframes ms-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }",
+      "js": "",
+      "a11y": "tokens-presets.css içindeki prefers-reduced-motion kuralı tüm süreleri otomatik sıfırlar.",
+      "inspiredBy": [
+        "animate-css/animate.css",
+        "IanLunn/Hover",
+        "formkit/auto-animate",
+        "emilkowalski/skills"
+      ]
+    },
+    {
+      "id": "tokens-open-props-base",
+      "category": "tokens",
+      "title": "5 Temalı OKLCH Token & Grid Çekirdeği",
+      "summary": "skills/code/html/design/elements/tokens-presets.css dosyasını bağlayarak tek attribute ile 5 farklı estetik kimlik uygulama.",
+      "tags": [
+        "tokens",
+        "token",
+        "tema",
+        "theme",
+        "oklch",
+        "renk",
+        "css",
+        "open-props"
+      ],
+      "styles": [
+        "editorial",
+        "minimal-saas",
+        "enterprise-dense",
+        "atmospheric-dark",
+        "modern-showcase"
+      ],
+      "stack": [
+        "html",
+        "css"
+      ],
+      "html": "<body data-ms-theme=\"editorial\">\n  <main class=\"ms-section\">...</main>\n</body>",
+      "css": "/* Tam tanim: skills/code/html/design/elements/tokens-presets.css dosyasini harici <link rel=\"stylesheet\"> ile baglayin. */",
+      "js": "",
+      "a11y": "Tum 5 tema WCAG AA metin/yuzey kontrastina ve :focus-visible odak halkasina sahiptir.",
+      "inspiredBy": [
+        "argyleink/open-props",
+        "radix-ui/colors",
+        "design-tokens/community-group",
+        "terrazzoapp/terrazzo"
+      ]
+    }
+  ]
+}

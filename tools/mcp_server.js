@@ -200,15 +200,19 @@ const BUILTIN = [
   { name: 'audit_seo', description: 'SEO/GEO/AEO audit of a URL, file or directory; live:true adds PageSpeed.', annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: S({ target: str('URL, file or directory'), only: str('Comma list of checks'), live: { type: 'boolean' } }, ['target']),
     run: (a, signal) => runTool('seo.js', [guardTarget(posArg(a.target, 'target')), ...(a.only ? [`--only=${a.only}`] : []), ...(a.live ? ['--live'] : [])], null, { signal }) },
-  { name: 'design_guidance', description: 'Local unified design search, surface brief, source catalog or static audit; no network or writes.', annotations: RO,
-    inputSchema: S({ mode: { type: 'string', enum: ['search', 'brief', 'sources', 'audit'] }, query: str('Design research query'), path: str('Local audit target'), domain: { type: 'string', enum: ['all', 'colors', 'typography', 'ux', 'styles', 'landing', 'products', 'charts', 'app', 'motion'] }, surface: { type: 'string', enum: ['general', 'landing', 'directory', 'commerce', 'editorial', 'dashboard', 'forms', 'portfolio', 'docs', 'ai'] }, stack: str('Existing project stack'), limit: { type: 'number', minimum: 1, maximum: 10 } }, ['mode']),
+  { name: 'design_guidance', description: 'Local design search, elements, archetypes, refs, brief, sources or audit.', annotations: RO,
+    inputSchema: S({ mode: { type: 'string', enum: ['search', 'brief', 'sources', 'audit', 'elements', 'archetypes', 'references'] }, query: str('Query'), path: str('Target'), domain: { type: 'string', enum: ['all', 'colors', 'typography', 'ux', 'styles', 'landing', 'products', 'charts', 'app', 'motion'] }, surface: { type: 'string', enum: ['general', 'landing', 'directory', 'commerce', 'editorial', 'dashboard', 'forms', 'portfolio', 'docs', 'ai'] }, stack: str('Stack'), category: str('Category'), style: str('Theme'), id: str('Id'), limit: { type: 'number', minimum: 1, maximum: 30 } }, ['mode']),
     run: (a, signal) => {
       const argv = [a.mode];
       if (a.mode === 'audit') { if (!a.path) return fail('Hata: path gerekli.'); argv.push(pathArg(a.path)); }
       if (a.mode === 'search' || a.mode === 'brief') { if (!a.query) return fail('Hata: query gerekli.'); argv.push(posArg(a.query, 'query')); }
+      if ((a.mode === 'elements' || a.mode === 'references') && a.query) argv.push(posArg(a.query, 'query'));
       if (a.domain) argv.push('--domain=' + a.domain);
       if (a.surface) argv.push('--surface=' + a.surface);
       if (a.stack) argv.push('--stack=' + a.stack);
+      if (a.category) argv.push('--category=' + a.category);
+      if (a.style) argv.push('--style=' + a.style);
+      if (a.id) argv.push('--id=' + a.id);
       if (a.limit !== undefined) argv.push('--limit=' + a.limit);
       argv.push('--json');
       return runTool('design.js', argv, null, { signal, reportErrors: true });

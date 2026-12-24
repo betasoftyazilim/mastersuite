@@ -52,3 +52,4 @@ Measure performance before optimization claims. Reserve media layout, avoid unne
 - Enforce a primary task UX click budget: core actions must complete in `<= 3` clicks without redundant confirmation modals.
 
 Zorunlu kapı (Floor + semantik HTML 1A): [slop-gates.md](slop-gates.md)
+Hazır 1. sınıf HTML/CSS/Bootstrap 5 element & kart kayıt defteri: [elements/registry.json](elements/registry.json) · [elements/tokens-presets.css](elements/tokens-presets.css) · [archetypes/archetypes.json](archetypes/archetypes.json) · [references/github-150-sources.md](references/github-150-sources.md)
