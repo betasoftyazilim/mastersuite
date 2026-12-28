@@ -1,0 +1,26 @@
+# Smithery configuration file: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      MASTER_SUITE_LITE:
+        type: string
+        default: "1"
+        description: "Enable 10-tool LITE mode (-83.8% schema overhead) with tool_search and tool_exec."
+      MASTER_SUITE_MAX_CHARS:
+        type: string
+        default: "4000"
+        description: "Maximum tool output characters before spilling full output to a temp file."
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['tools/mcp_server.js'],
+      env: {
+        MASTER_SUITE_LITE: config.MASTER_SUITE_LITE || '1',
+        MASTER_SUITE_MAX_CHARS: config.MASTER_SUITE_MAX_CHARS || '4000'
+      }
+    })
+  exampleConfig:
+    MASTER_SUITE_LITE: "1"
+    MASTER_SUITE_MAX_CHARS: "4000"

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.betasoftyazilim/mastersuite",
+  "title": "Master Suite MCP Server",
+  "description": "Minimum-token AI coding plugin with 76 MCP tools, OWASP 2025, SEO, UI/UX and SQLite memory.",
+  "version": "3.2.82",
+  "websiteUrl": "https://betasoftyazilim.github.io/mastersuite/",
+  "repository": {
+    "url": "https://github.com/betasoftyazilim/mastersuite",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://betasoftyazilim.github.io/mastersuite/assets/img/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.82 — 2026-12-28
+- Updated README.md, glama.json, package.json, server.json, smithery.yaml (+1 more)
+
 ## 3.2.81 — 2026-12-28
 - Updated .github/pages/assets/css/site.css, .github/pages/assets/img/og-cover.png, .github/pages/assets/js/site.js, .github/pages/data/site-data.json, .github/pages/index.html (+1 more)
 

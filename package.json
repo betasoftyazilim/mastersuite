@@ -1,7 +1,26 @@
 {
   "name": "master-suite",
-  "version": "3.2.81",
+  "mcpName": "io.github.betasoftyazilim/mastersuite",
+  "version": "3.2.82",
   "description": "Minimum-token AI coding plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex): 76 MCP tools, -83.8% LITE mode, 37 agents, OWASP 2025, SEO/PageSpeed & self-learning memory.",
+  "homepage": "https://betasoftyazilim.github.io/mastersuite/",
+  "author": "betasoftyazilim",
+  "keywords": [
+    "model-context-protocol",
+    "mcp",
+    "mcp-server",
+    "ai-coding-assistant",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "windsurf",
+    "codex",
+    "token-optimization",
+    "owasp",
+    "seo",
+    "ui-ux",
+    "multi-agent"
+  ],
   "bin": {
     "master-suite": "./install.js"
   },
@@ -17,6 +36,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/betasoftyazilim/mastersuite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/betasoftyazilim/mastersuite/issues"
   },
   "license": "MIT",
   "engines": {
