@@ -223,6 +223,7 @@ Full history: [`CHANGELOG.md`](./CHANGELOG.md).
 - **2026-12 — Architecture & Ecosystem Maturity:** Symmetric 6-domain `skills/` + `rules/` + `agents/` layout, standalone `mcp/` hub (12 folders), 7 new MCP tools (`rea_run`, `db_query`, `web_search`, `github_ops`, `workspace_ops`, `cloud_ops`, `openrouter_route` → **70 MCP tools**, **-82.4%** LITE mode), 21 new framework/DevOps/QA/SOLID rules, 36 specialized agents (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), `tools/tests/llm-evals/` + `tools/tests/e2e/`, auto-generated [`CATALOG.md`](./CATALOG.md), MCP doc-tool cross-validation (`orch.mcp.sync`), rate-limit/retry/audit/prompt-injection guards, and real transcript-based [`tools/token_telemetry.js`](./tools/token_telemetry.js).
 
 ---
+[![Listed on Best MCP](https://bestmcp.it/badge/listed.svg)](https://bestmcp.it/?utm_source=badge&utm_medium=site&utm_campaign=badge)
 
 ## License
 
