@@ -77,10 +77,23 @@ function main() {
     const detail = readJson(path.join(schemaDomainsDir, file), {}) || {};
     const meta = orchById.get(id) || {};
     const exts = (meta.triggers && Array.isArray(meta.triggers.extensions)) ? meta.triggers.extensions : [];
+    const keywords = (meta.triggers && Array.isArray(meta.triggers.keywords)) ? meta.triggers.keywords : [];
     const rules = Array.isArray(meta.rules) ? meta.rules : (Array.isArray(detail.rules) ? detail.rules : []);
     const tools = Array.isArray(meta.tools) ? meta.tools : (Array.isArray(detail.tools) ? detail.tools : []);
+    const agents = Array.isArray(meta.agents) ? meta.agents : (Array.isArray(detail.agents) ? detail.agents : []);
     const title = detail.title || detail.name || meta.label || id;
     const summary = detail.summary || detail.description || meta.description || `${id} domain configuration schema`;
+    const gatesList = Array.isArray(detail.gates) ? detail.gates.slice(0, 6) : (Array.isArray(meta.gates) ? meta.gates.slice(0, 6) : []);
+    const previewJson = {
+      id,
+      schemaFile: `schema/domains/${file}`,
+      inOrchestration: orchById.has(id),
+      extensions: exts.slice(0, 8),
+      rules: rules.slice(0, 5),
+      tools: tools.slice(0, 6),
+      agents: agents.slice(0, 6),
+      gates: gatesList,
+    };
     return {
       id,
       title: String(title),
@@ -88,12 +101,16 @@ function main() {
       schemaFile: `schema/domains/${file}`,
       inOrchestration: orchById.has(id),
       extensions: exts.slice(0, 8),
+      keywords: keywords.slice(0, 8),
       rulesCount: rules.length,
       toolsCount: tools.length,
       rules: rules.slice(0, 5),
-      summary: String(summary).slice(0, 180),
-      gatesCount: Array.isArray(detail.gates) ? detail.gates.length : 0,
+      tools: tools.slice(0, 6),
+      agents: agents.slice(0, 6),
+      summary: String(summary).slice(0, 200),
+      gatesCount: gatesList.length,
       checklistsCount: Array.isArray(detail.checklists) ? detail.checklists.length : 0,
+      previewJson,
     };
   });
 

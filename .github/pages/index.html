@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Suite — Minimum-Token Mühendislik, UI/UX, SEO ve Güvenlik Eklentisi</title>
-  <meta name="description" content="Antigravity, Claude Code, Cursor, Windsurf ve Codex için 76 MCP aracı, M0–M6 Command Brain, 37 ajan, 26 şema dosyası ve -%83,8 token tasarrufu sunan açık kaynak mühendislik eklentisi.">
+  <title>Master Suite — Minimum-Token Mühendislik, Şema ve Kalite Eklentisi</title>
+  <meta name="description" content="Antigravity, Claude Code, Cursor, Windsurf ve Codex için 76 MCP aracı, M0–M6 Command Brain, 37 uzman ajan, 26 şema dosyası ve -%83,8 şema yükü azalması.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://betasoftyazilim.github.io/mastersuite/">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#090b10">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Master Suite — Minimum-Token AI Mühendislik Eklentisi">
-  <meta property="og:description" content="76 MCP aracı, M0–M6 Command Brain, 37 ajan, 26 şema dosyası ve -%83,8 şema yükü azalması.">
+  <meta property="og:title" content="Master Suite — Minimum-Token AI Mühendislik Altyapısı">
+  <meta property="og:description" content="76 MCP aracı, M0–M6 Command Brain, 37 ajan, 26 şema dosyası ve -%83,8 token tasarrufu.">
   <meta property="og:url" content="https://betasoftyazilim.github.io/mastersuite/">
   <meta property="og:image" content="https://betasoftyazilim.github.io/mastersuite/assets/img/og-cover.svg">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Master Suite — Minimum-Token AI Mühendislik Eklentisi">
-  <meta name="twitter:description" content="76 MCP aracı, M0–M6 Command Brain, 37 ajan, 26 şema dosyası ve canlı indirme sayaçları.">
+  <meta name="twitter:title" content="Master Suite — Minimum-Token AI Mühendislik Altyapısı">
+  <meta name="twitter:description" content="76 MCP aracı, M0–M6 Command Brain, 37 ajan ve 26 şema dosyası.">
   <meta name="twitter:image" content="https://betasoftyazilim.github.io/mastersuite/assets/img/og-cover.svg">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="describedby" type="text/plain" href="llms.txt">
@@ -53,7 +53,7 @@
         "codeRepository": "https://github.com/betasoftyazilim/mastersuite",
         "programmingLanguage": ["JavaScript", "Markdown", "JSON"],
         "runtimePlatform": "Node.js >= 18",
-        "version": "3.2.77",
+        "version": "3.2.78",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://betasoftyazilim.github.io/mastersuite/",
         "author": { "@id": "https://betasoftyazilim.github.io/mastersuite/#org" }
@@ -108,13 +108,13 @@
     <nav class="navbar navbar-expand-lg py-2" aria-label="Ana gezinme">
       <div class="container">
         <a class="ms-brand d-inline-flex align-items-center gap-2" href="#main-content">
-          <img src="assets/img/logo.svg" alt="Master Suite logosu" width="32" height="32" decoding="async">
+          <img src="assets/img/logo.svg" alt="Master Suite logosu" width="28" height="28" decoding="async" class="ms-brand-logo">
           <span>Master Suite</span>
         </a>
 
         <div class="d-none d-lg-flex align-items-center gap-1">
-          <a class="ms-nav-link" href="#beyin" data-i18n="navBrain">M0–M6 Beyin</a>
-          <a class="ms-nav-link" href="#schema" data-i18n="navSchema">Şema Gezgini</a>
+          <a class="ms-nav-link" href="#beyin" data-i18n="navBrain">M0–M6</a>
+          <a class="ms-nav-link" href="#schema" data-i18n="navSchema">Şemalar</a>
           <a class="ms-nav-link" href="#mimari" data-i18n="navArchitecture">Mimari</a>
           <a class="ms-nav-link" href="#kurulum" data-i18n="navInstall">Kurulum</a>
           <a class="ms-nav-link" href="#sss" data-i18n="navFaq">SSS</a>
@@ -125,10 +125,10 @@
             <button type="button" class="ms-lang-btn" data-lang="tr" aria-pressed="true">TR</button>
             <button type="button" class="ms-lang-btn" data-lang="en" aria-pressed="false">EN</button>
           </div>
-          <a class="btn btn-sm ms-btn-primary px-3" href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-sm ms-btn-accent px-3" href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
-        <button class="btn btn-sm ms-btn-outline d-lg-none p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Gezinme menüsünü aç" data-i18n-aria="openMenuLabel">
+        <button class="btn btn-sm ms-btn-menu d-lg-none p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Gezinme menüsünü aç" data-i18n-aria="openMenuLabel">
           <span class="ms-hamburger" aria-hidden="true">
             <span class="ms-hamburger-line"></span>
             <span class="ms-hamburger-line"></span>
@@ -139,173 +139,166 @@
     </nav>
   </header>
 
-  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
-    <div class="offcanvas-header border-bottom">
+  <div class="offcanvas offcanvas-start ms-offcanvas" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header ms-offcanvas-head">
       <div class="d-inline-flex align-items-center gap-2">
-        <img src="assets/img/logo.svg" alt="" width="28" height="28" decoding="async">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24" decoding="async" class="ms-brand-logo">
         <span class="fw-bold" id="mobileNavLabel">Master Suite</span>
       </div>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat" data-i18n-aria="closeMenuLabel"></button>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat" data-i18n-aria="closeMenuLabel"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column gap-3">
       <nav aria-label="Mobil gezinme" class="d-flex flex-column gap-1">
-        <a class="ms-nav-link" href="#beyin" data-bs-dismiss="offcanvas" data-i18n="navBrain">M0–M6 Beyin</a>
-        <a class="ms-nav-link" href="#schema" data-bs-dismiss="offcanvas" data-i18n="navSchema">Şema Gezgini</a>
+        <a class="ms-nav-link" href="#beyin" data-bs-dismiss="offcanvas" data-i18n="navBrain">M0–M6</a>
+        <a class="ms-nav-link" href="#schema" data-bs-dismiss="offcanvas" data-i18n="navSchema">Şemalar</a>
         <a class="ms-nav-link" href="#mimari" data-bs-dismiss="offcanvas" data-i18n="navArchitecture">Mimari</a>
         <a class="ms-nav-link" href="#kurulum" data-bs-dismiss="offcanvas" data-i18n="navInstall">Kurulum</a>
         <a class="ms-nav-link" href="#sss" data-bs-dismiss="offcanvas" data-i18n="navFaq">SSS</a>
       </nav>
-      <div class="pt-3 border-top d-flex align-items-center justify-content-between">
+      <div class="pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
         <div class="ms-lang-switch" role="group" aria-label="Dil seçimi / Language">
           <button type="button" class="ms-lang-btn" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" class="ms-lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-sm ms-btn-primary px-3" href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-sm ms-btn-accent px-3" href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </div>
 
   <main id="main-content">
-    <section class="ms-section" data-chunk-id="hero">
+    <section class="ms-section ms-hero-section" data-chunk-id="hero">
       <div class="container">
         <div class="row g-4 align-items-center">
-          <div class="col-12 col-lg-7">
-            <span class="ms-eyebrow mb-3" data-i18n="heroEyebrow">Açık Kaynak · MIT Lisansı · 5 Platform</span>
-            <h1 class="ms-hero-title mb-3" data-i18n="heroTitle">Minimum-Token AI Mühendislik, Şema ve Kalite Eklentisi</h1>
-            <p class="ms-lead mb-4" data-i18n="heroLead">Antigravity, Claude Code, Cursor, Windsurf ve Codex için tek çatı altında 76 MCP aracı, M0–M6 Command Brain, 37 uzman ajan, 51 kural ve OWASP 2025 güvenlik kapıları.</p>
+          <div class="col-12 col-lg-6">
+            <p class="ms-kicker-dark" data-i18n="heroKicker">Açık Kaynak Mühendislik Eklentisi · MIT</p>
+            <h1 class="ms-hero-title mb-3" data-i18n="heroTitle">Minimum-Token AI Mühendislik Altyapısı</h1>
+            <p class="ms-lead-dark mb-4" data-i18n="heroLead">76 MCP aracı, M0–M6 Command Brain, 37 uzman ajan ve 26 şema dosyasıyla tek depoda doğrulanmış kodlama, güvenlik ve SEO disiplini.</p>
             <div class="d-flex flex-wrap gap-2 mb-4">
-              <a class="btn ms-btn-primary px-4 py-2" href="#kurulum" data-i18n="heroCtaInstall">Hızlı Kurulum</a>
-              <a class="btn ms-btn-outline px-4 py-2" href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaRepo">GitHub Deposu</a>
+              <a class="btn ms-btn-accent px-4 py-2" href="#kurulum" data-i18n="heroCtaInstall">Hızlı Kurulum</a>
+              <a class="btn ms-btn-ghost-dark px-4 py-2" href="#schema" data-i18n="heroCtaSchema">Şemaları İncele</a>
             </div>
             <div class="d-flex flex-wrap gap-2" aria-label="Desteklenen platformlar">
-              <span class="ms-platform-chip">Antigravity</span>
-              <span class="ms-platform-chip">Claude Code</span>
-              <span class="ms-platform-chip">Cursor</span>
-              <span class="ms-platform-chip">Windsurf</span>
-              <span class="ms-platform-chip">Codex CLI</span>
+              <span class="ms-platform-tag">Antigravity</span>
+              <span class="ms-platform-tag">Claude Code</span>
+              <span class="ms-platform-tag">Cursor</span>
+              <span class="ms-platform-tag">Windsurf</span>
+              <span class="ms-platform-tag">Codex CLI</span>
             </div>
           </div>
 
-          <div class="col-12 col-lg-5">
-            <aside class="ms-card p-4" aria-label="Canlı depo özeti">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <h2 class="h6 fw-bold mb-0" data-i18n="statusTitle">Canlı Depo Özeti</h2>
-                <span class="ms-badge-ok" data-i18n="statusLive">Doğrulandı</span>
+          <div class="col-12 col-lg-6">
+            <aside class="ms-panel-dark p-4" aria-label="Canlı route_task simülatörü">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="h6 fw-bold text-white mb-0 ms-mono" data-i18n="wbHeading">Canlı route_task Simülatörü</h2>
+                <span class="ms-chip-dark ms-wb-accent" id="wbBudget">M0: lean (2,140 chars loaded)</span>
               </div>
-              <div class="row g-3">
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statVersion">v3.2.77</div>
-                  <div class="ms-kpi-label" data-i18n="statVersion">Güncel Sürüm</div>
+
+              <div class="ms-wb-tabs" role="group" aria-label="Örnek görev senaryoları">
+                <button type="button" class="ms-wb-tab is-active" data-scenario="php" aria-pressed="true">PHP + OWASP</button>
+                <button type="button" class="ms-wb-tab" data-scenario="html" aria-pressed="false">HTML5 + SEO</button>
+                <button type="button" class="ms-wb-tab" data-scenario="rust" aria-pressed="false">Rust + FFI</button>
+                <button type="button" class="ms-wb-tab" data-scenario="wpf" aria-pressed="false">C# + WPF</button>
+              </div>
+
+              <div class="ms-wb-grid">
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblIntent">Niyet</div>
+                  <div class="ms-wb-row-val" id="wbIntent">fix / security-audit</div>
                 </div>
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statTools">76</div>
-                  <div class="ms-kpi-label" data-i18n="statTools">MCP Aracı (LITE: 10)</div>
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblDomain">Domain</div>
+                  <div class="ms-wb-row-val ms-wb-accent" id="wbDomain">php + backend</div>
                 </div>
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statClones">267</div>
-                  <div class="ms-kpi-label" data-i18n="statClones">Toplam Klon</div>
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblSchema">Şema Dosyası</div>
+                  <div class="ms-wb-row-val" id="wbSchema">schema/domains/php.json</div>
                 </div>
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statReleases">0</div>
-                  <div class="ms-kpi-label" data-i18n="statReleases">Release İndirme</div>
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblRule">Tek Sefer Kural</div>
+                  <div class="ms-wb-row-val" id="wbRule">rules/code/php.md (+ security.md)</div>
                 </div>
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statStars">4</div>
-                  <div class="ms-kpi-label" data-i18n="statStars">GitHub Yıldız</div>
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblAgents">Uzman Ajanlar</div>
+                  <div class="ms-wb-row-val" id="wbAgents">developer, security-expert</div>
                 </div>
-                <div class="col-6">
-                  <div class="ms-kpi-value" id="statSchemas">26</div>
-                  <div class="ms-kpi-label" data-i18n="statSchemas">Şema Dosyası</div>
+                <div>
+                  <div class="ms-wb-row-label" data-i18n="wbLblGates">Kalite Kapıları</div>
+                  <div class="ms-wb-row-val" id="wbGates">php -l, bom, scan, owasp-2025</div>
                 </div>
               </div>
-              <p class="small text-muted mt-3 mb-0" data-i18n="statsFootnote">Klon sayacı 13.12.2026 itibarıyla birikimlidir; release sayacı v3.2.75+ arşivlerini kapsar.</p>
+
+              <div class="ms-wb-foot row g-2 text-center">
+                <div class="col-3">
+                  <div class="fw-bold text-white ms-mono ms-num" id="wbVersion">v3.2.78</div>
+                  <div class="small ms-muted-dark" data-i18n="wbStatVer">Sürüm</div>
+                </div>
+                <div class="col-3">
+                  <div class="fw-bold text-white ms-mono ms-num" id="wbClones">267</div>
+                  <div class="small ms-muted-dark" data-i18n="wbStatClones">Toplam Klon</div>
+                </div>
+                <div class="col-3">
+                  <div class="fw-bold text-white ms-mono ms-num" id="wbReleases">0</div>
+                  <div class="small ms-muted-dark" data-i18n="wbStatReleases">Release İndirme</div>
+                </div>
+                <div class="col-3">
+                  <div class="fw-bold text-white ms-mono ms-num" id="wbStars">4</div>
+                  <div class="small ms-muted-dark" data-i18n="wbStatStars">Yıldız</div>
+                </div>
+              </div>
             </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="ms-section ms-section-alt" aria-label="Temel metrikler" data-chunk-id="metrics">
+    <section class="ms-section ms-white-section" aria-label="Token verimliliği ve metrikler" data-chunk-id="metrics">
       <div class="container">
-        <div class="row g-3">
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="ms-card p-3 h-100">
-              <div class="ms-kpi-value">-83.8%</div>
-              <div class="ms-kpi-label mt-1" data-i18n="kpi1Label">LITE modunda şema yükü azalması (29.887 → 4.842 karakter)</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="ms-card p-3 h-100">
-              <div class="ms-kpi-value">290 / 290</div>
-              <div class="ms-kpi-label mt-1" data-i18n="kpi2Label">Windows &amp; Ubuntu CI doğrulama testi (0 hata, 0 atlanan)</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="ms-card p-3 h-100">
-              <div class="ms-kpi-value" id="kpiInstalls">267</div>
-              <div class="ms-kpi-label mt-1" data-i18n="kpi3Label">Birikimli git clone + release arşiv toplamı</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="ms-card p-3 h-100">
-              <div class="ms-kpi-value" id="kpiRulesSkills">51 · 12</div>
-              <div class="ms-kpi-label mt-1" data-i18n="kpi4Label">Dosya bazlı dinamik yüklenen domain kuralı ve beceri hubı</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ms-section" id="beyin" data-chunk-id="command-brain">
-      <div class="container">
-        <div class="row g-4 align-items-start">
-          <div class="col-12 col-lg-5">
-            <span class="ms-eyebrow mb-2" data-i18n="brainEyebrow">M0–M6 Command Brain &amp; brain.db v4</span>
-            <h2 class="ms-section-title mb-3" data-i18n="brainTitle">Yedi Motorlu Karar, Hafıza ve Koruma Boru Hattı</h2>
-            <p class="ms-lead mb-4" data-i18n="brainLead">Her görev token bütçesini ölçer, doğru domain şemasını yükler, çift protokol hook ile sır ve sözdizimi güvenliğini uygular, öğrenilen dersleri SQLite FTS5 ile hatırlar.</p>
-
-            <div class="d-flex flex-column gap-3">
-              <div class="ms-motor-step">
-                <h3 class="h6 fw-bold mb-1" data-i18n="m0Title">M0 · Token Kapısı &amp; Rollover</h3>
-                <p class="small text-muted mb-0" data-i18n="m0Desc">Fast/Lean/Brake modlarıyla bağlamı yönetir; %60/%75/%90 eşiklerinde otomatik özet arşivler.</p>
-              </div>
-              <div class="ms-motor-step">
-                <h3 class="h6 fw-bold mb-1" data-i18n="m1Title">M1 · Akıllı Yönlendirici</h3>
-                <p class="small text-muted mb-0" data-i18n="m1Desc">route_task ile dosya uzantısı ve niyete göre 19 domain arasından tek kural kartı çıkarır.</p>
-              </div>
-              <div class="ms-motor-step">
-                <h3 class="h6 fw-bold mb-1" data-i18n="m2Title">M2 · Hook &amp; AI Host Kalkanı</h3>
-                <p class="small text-muted mb-0" data-i18n="m2Desc">call_mcp_tool dahil dual-protocol BOM, sır ve sözdizimi kontrolü; host_sync.js ile güncelleme onarımı.</p>
-              </div>
-              <div class="ms-motor-step">
-                <h3 class="h6 fw-bold mb-1" data-i18n="m3Title">M3 · SQLite brain.db v4</h3>
-                <p class="small text-muted mb-0" data-i18n="m3Desc">21 tablo ve 4 FTS5 indeks ile dersler, direktifler, dosya hotspotları ve doğrulama kayıtları.</p>
-              </div>
-            </div>
-          </div>
-
+        <div class="row g-4 align-items-center">
           <div class="col-12 col-lg-7">
-            <figure class="ms-figure-frame mb-3">
-              <img src="assets/img/architecture-diagram.svg" alt="Master Suite M0–M6 Command Brain ve şema yönlendirme mimari diyagramı" width="960" height="540" loading="lazy" decoding="async" class="img-fluid w-100 h-auto rounded">
-              <figcaption class="small text-muted mt-2 px-1" data-i18n="brainFigCap">Master Suite M0–M6 boru hattı ve schema/orchestration.json (v3.2.0) veri akışı.</figcaption>
-            </figure>
+            <p class="ms-kicker-light" data-i18n="benchKicker">Ölçülmüş Verimlilik</p>
+            <h2 class="ms-section-title mb-2" data-i18n="benchTitle">Şema Yükünde %83,8 Azalma</h2>
+            <p class="ms-lead-light mb-4" data-i18n="benchLead">MASTER_SUITE_LITE=1 modu başlangıçta yalnızca 10 çekirdek araç yükler; diğer 66 araç tool_search ve tool_exec ile talep üzerine açılır.</p>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small fw-semibold mb-1">
+                <span data-i18n="barFullLabel">Tam Mod (76 MCP aracı)</span>
+                <span class="ms-mono ms-num">29,887 chars</span>
+              </div>
+              <div class="ms-bar-track"><div class="ms-bar-fill-full"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between small fw-semibold mb-1">
+                <span data-i18n="barLiteLabel">LITE Modu (10 çekirdek araç + talep üzerine keşif)</span>
+                <span class="ms-mono ms-num">4,842 chars (-83.8%)</span>
+              </div>
+              <div class="ms-bar-track"><div class="ms-bar-fill-lite"></div></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
             <div class="row g-3">
-              <div class="col-12 col-md-4">
-                <div class="ms-card p-3 h-100">
-                  <h3 class="h6 fw-bold mb-1" data-i18n="m4Title">M4 · Öz-Evrim &amp; Beceri İndeksi</h3>
-                  <p class="small text-muted mb-0" data-i18n="m4Desc">Eksik becerileri tespit eder, yerel beceri indeksini yönetir ve geliştirme kuyruğuna alır.</p>
+              <div class="col-6">
+                <div class="ms-panel-light p-3 h-100">
+                  <div class="ms-kpi-big">290</div>
+                  <div class="ms-kpi-sub mt-1" data-i18n="kpiCiSub">Windows ve Ubuntu CI doğrulama testi</div>
                 </div>
               </div>
-              <div class="col-12 col-md-4">
-                <div class="ms-card p-3 h-100">
-                  <h3 class="h6 fw-bold mb-1" data-i18n="m5Title">M5 · Çelişki &amp; Hafıza Hijyeni</h3>
-                  <p class="small text-muted mb-0" data-i18n="m5Desc">Bayat kayıtları arşivler, yakın kopyaları birleştirir ve çelişen çözümleri işaretler.</p>
+              <div class="col-6">
+                <div class="ms-panel-light p-3 h-100">
+                  <div class="ms-kpi-big">26 / 26</div>
+                  <div class="ms-kpi-sub mt-1" data-i18n="kpiBrainSub">M0–M6 brain ve hook regresyon testi</div>
                 </div>
               </div>
-              <div class="col-12 col-md-4">
-                <div class="ms-card p-3 h-100">
-                  <h3 class="h6 fw-bold mb-1" data-i18n="m6Title">M6 · Gözlemlenebilirlik &amp; Gate</h3>
-                  <p class="small text-muted mb-0" data-i18n="m6Desc">schema_feed.js, result_gate.js ve ROI metrikleriyle her değişikliği kanıtla kapatır.</p>
+              <div class="col-6">
+                <div class="ms-panel-light p-3 h-100">
+                  <div class="ms-kpi-big" id="kpiInstalls">267</div>
+                  <div class="ms-kpi-sub mt-1" data-i18n="kpiInstallsSub">Birikimli klon + release arşiv toplamı</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="ms-panel-light p-3 h-100">
+                  <div class="ms-kpi-big" id="kpiRulesSkills">51 / 12</div>
+                  <div class="ms-kpi-sub mt-1" data-i18n="kpiRulesSub">Dinamik kural ve SKILL.md hubı</div>
                 </div>
               </div>
             </div>
@@ -314,17 +307,65 @@
       </div>
     </section>
 
-    <section class="ms-section ms-section-alt" id="schema" data-chunk-id="schema-explorer">
+    <section class="ms-section ms-dark-section" id="beyin" data-chunk-id="command-brain">
+      <div class="container">
+        <div class="mb-4">
+          <p class="ms-kicker-dark" data-i18n="brainKicker">Yedi Motorlu Mimari</p>
+          <h2 class="ms-section-title text-white mb-2" data-i18n="brainTitle">M0–M6 Command Brain İnceleyici</h2>
+          <p class="ms-lead-dark mb-0" data-i18n="brainLead">Her motorun gerçek kaynak dosyasını, kalite kapısını ve çalışma kanıtını incelemek için bir aşama seçin.</p>
+        </div>
+
+        <div class="ms-motor-strip mb-3" role="group" aria-label="Command Brain aşamaları">
+          <button type="button" class="ms-motor-btn is-active" data-motor="M0" aria-pressed="true"><span class="ms-motor-code">M0</span><span class="ms-motor-name">Token Kapısı</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M1" aria-pressed="false"><span class="ms-motor-code">M1</span><span class="ms-motor-name">Router</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M2" aria-pressed="false"><span class="ms-motor-code">M2</span><span class="ms-motor-name">Hook &amp; Shield</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M3" aria-pressed="false"><span class="ms-motor-code">M3</span><span class="ms-motor-name">brain.db v4</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M4" aria-pressed="false"><span class="ms-motor-code">M4</span><span class="ms-motor-name">Evrim</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M5" aria-pressed="false"><span class="ms-motor-code">M5</span><span class="ms-motor-name">Hijyen</span></button>
+          <button type="button" class="ms-motor-btn" data-motor="M6" aria-pressed="false"><span class="ms-motor-code">M6</span><span class="ms-motor-name">Kanıt Gate</span></button>
+        </div>
+
+        <div class="ms-panel-dark p-4 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-7">
+              <h3 class="h5 fw-bold text-white mb-2" id="motorDetailTitle">M0 · Token Bütçe Kapısı ve Bağlam Devri</h3>
+              <p class="ms-muted-dark mb-0" id="motorDetailDesc">Görev karmaşıklığını ve bağlam yüzdesini ölçer; Fast, Lean ve Brake modlarını seçer, eşik aşımında otomatik özet arşivler.</p>
+            </div>
+            <div class="col-12 col-lg-5">
+              <div class="mb-2">
+                <span class="small ms-muted-dark d-block" data-i18n="motorFileLbl">Kaynak Dosya</span>
+                <code class="ms-chip-dark ms-wb-accent" id="motorDetailFile">tools/brain/m0-token-handoff/rollover.js</code>
+              </div>
+              <div class="mb-2">
+                <span class="small ms-muted-dark d-block" data-i18n="motorGateLbl">Koruma Kapısı</span>
+                <code class="ms-chip-dark" id="motorDetailGate">60% / 75% / 90% rollover</code>
+              </div>
+              <div>
+                <span class="small ms-muted-dark d-block" data-i18n="motorProofLbl">Kanıt Çıktısı</span>
+                <code class="ms-chip-dark" id="motorDetailProof">budget.mode=lean | auto-archive=active | max=4000 chars</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="ms-figure-dark mb-0">
+          <img src="assets/img/architecture-diagram.svg" alt="Master Suite M0–M6 Command Brain ve schema/orchestration.json mimari diyagramı" width="960" height="540" loading="lazy" decoding="async" class="img-fluid w-100 h-auto rounded">
+          <figcaption class="small ms-muted-dark mt-2 px-1" data-i18n="brainFigCap">M0–M6 boru hattından schema/orchestration.json (v3.2.0) katmanına yönlendirme diyagramı.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ms-section ms-light-section" id="schema" data-chunk-id="schema-explorer">
       <div class="container">
         <div class="row g-3 align-items-end mb-4">
           <div class="col-12 col-lg-7">
-            <span class="ms-eyebrow mb-2" data-i18n="schemaEyebrow">Tek Doğruluk Kaynağı</span>
-            <h2 class="ms-section-title mb-2" data-i18n="schemaTitle">İnteraktif Schema &amp; Domain Gezgini</h2>
-            <p class="ms-lead mb-0" data-i18n="schemaLead">schema/orchestration.json (v3.2.0) ve schema/domains/*.json dosyalarını doğrudan depodan okuyarak filtreleyin.</p>
+            <p class="ms-kicker-light" data-i18n="schemaKicker">Tek Doğruluk Kaynağı</p>
+            <h2 class="ms-section-title mb-2" data-i18n="schemaTitle">IDE Tarzı Schema &amp; Domain Gezgini</h2>
+            <p class="ms-lead-light mb-0" data-i18n="schemaLead">Soldan bir domain şeması seçin; uzantıları, bağlı kuralları, araçları ve gerçek JSON özetini sağ panelde görüntüleyin.</p>
           </div>
           <div class="col-12 col-lg-5">
-            <label for="schemaSearch" class="form-label small fw-semibold mb-1" data-i18n="searchLabel">Domain veya şema ara</label>
-            <input type="search" id="schemaSearch" class="form-control" placeholder="Örn. php, html, seo, rust, content..." data-i18n-placeholder="searchPlaceholder">
+            <label for="schemaSearch" class="form-label small fw-semibold mb-1" data-i18n="searchLabel">Şema veya domain ara</label>
+            <input type="search" id="schemaSearch" class="form-control" placeholder="php, html, seo, rust, content..." data-i18n-placeholder="searchPlaceholder">
           </div>
         </div>
 
@@ -337,79 +378,79 @@
             <button type="button" class="ms-filter-btn" data-group="qa" data-i18n="filterQa">QA &amp; SEO</button>
             <button type="button" class="ms-filter-btn" data-group="pm-content" data-i18n="filterPm">PM &amp; İçerik</button>
           </div>
-          <span class="small text-muted ms-num" id="schemaResultCount">21 / 21</span>
+          <span class="small text-muted ms-num fw-semibold" id="schemaResultCount">21 / 21</span>
         </div>
 
-        <div class="row g-3" id="schemaGrid">
-          <div class="col-12 col-md-6 col-xl-4">
-            <article class="ms-card p-3 h-100">
-              <h3 class="h6 fw-bold mb-1">orchestration.json</h3>
-              <p class="small text-muted mb-2">19 domain, 37 ajan, tetikleyiciler ve kalite kapıları.</p>
-              <code class="small ms-mono">schema/orchestration.json</code>
-            </article>
+        <div class="row g-3">
+          <div class="col-12 col-lg-5">
+            <div class="ms-schema-list" id="schemaList" role="region" aria-label="Domain şema listesi">
+              <div class="p-3 small text-muted">schema/orchestration.json · 21 schema/domains/*.json</div>
+            </div>
           </div>
-          <div class="col-12 col-md-6 col-xl-4">
-            <article class="ms-card p-3 h-100">
-              <h3 class="h6 fw-bold mb-1">domains/*.json (21)</h3>
-              <p class="small text-muted mb-2">php, net, html, mobile, backend, python, typescript, rust, go, devops, qa, seo, content, ui-ux.</p>
-              <code class="small ms-mono">schema/domains/</code>
-            </article>
-          </div>
-          <div class="col-12 col-md-6 col-xl-4">
-            <article class="ms-card p-3 h-100">
-              <h3 class="h6 fw-bold mb-1">design-system.json</h3>
-              <p class="small text-muted mb-2">OKLCH paletleri, tipografi ölçekleri ve anti-slop kuralları.</p>
-              <code class="small ms-mono">schema/design-system.json</code>
+          <div class="col-12 col-lg-7">
+            <article class="ms-panel-light p-4 h-100">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <h3 class="h5 fw-bold mb-0" id="detailTitle">php</h3>
+                <span class="ms-chip-ok ms-num" id="detailCountBadge">orchestration.json</span>
+              </div>
+              <p class="small text-muted mb-3" id="detailSummary">schema/domains/*.json önizlemesi yükleniyor.</p>
+
+              <div class="mb-3">
+                <div class="small fw-semibold mb-1" data-i18n="detailFileLbl">Dosya Yolu</div>
+                <code class="ms-chip-light" id="detailFile">schema/domains/php.json</code>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                  <div class="small fw-semibold mb-1" data-i18n="detailExtLbl">Tetikleyici Uzantılar</div>
+                  <div class="d-flex flex-wrap gap-1" id="detailExts"><span class="ms-chip-light">.php</span></div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="small fw-semibold mb-1" data-i18n="detailRulesLbl">Bağlı Kurallar</div>
+                  <div class="d-flex flex-wrap gap-1" id="detailRules"><span class="ms-chip-ok">rules/code/php.md</span></div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="small fw-semibold mb-1" data-i18n="detailToolsLbl">Araçlar</div>
+                <div class="d-flex flex-wrap gap-1" id="detailTools"><span class="ms-chip-light">tools/verify.js</span></div>
+              </div>
+
+              <div>
+                <div class="small fw-semibold mb-1" data-i18n="detailJsonLbl">Yapılandırılmış Şema Özeti (JSON)</div>
+                <pre class="ms-json-view" id="detailJson">{ "schema": "schema/orchestration.json", "version": "3.2.0", "domains": 19 }</pre>
+              </div>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="ms-section" id="mimari" data-chunk-id="architecture">
+    <section class="ms-section ms-dark-section" id="mimari" data-chunk-id="architecture">
       <div class="container">
         <div class="mb-4">
-          <span class="ms-eyebrow mb-2" data-i18n="archEyebrow">Simetrik Klasör Ağacı</span>
-          <h2 class="ms-section-title mb-2" data-i18n="archTitle">6-Domain Hub, 13 MCP Merkezi ve 37 Uzman Ajan</h2>
-          <p class="ms-lead mb-0" data-i18n="archLead">Tüm beceriler, kurallar, ajan rolleri ve bağımsız MCP klasörleri kilitli 6-domain mimarisinde tutulur.</p>
+          <p class="ms-kicker-dark" data-i18n="archKicker">Kilitli 6-Domain Ağacı</p>
+          <h2 class="ms-section-title text-white mb-2" data-i18n="archTitle">13 MCP Merkezi ve 37 Uzman Ajan Matrisi</h2>
+          <p class="ms-lead-dark mb-0" data-i18n="archLead">Tüm entegrasyonlar bağımsız mcp/ klasörlerinde, tüm uzman roller 6 simetrik agents/ hubında tutulur.</p>
         </div>
 
         <div class="row g-4">
           <div class="col-12 col-lg-5">
-            <div class="ms-card p-4 h-100">
-              <h3 class="h5 fw-bold mb-3" data-i18n="mcpHeading">13 Bağımsız MCP Merkezi (mcp/)</h3>
-              <div class="d-flex flex-wrap gap-2" id="mcpList">
-                <span class="ms-agent-pill ms-mono">agent-browser/</span>
-                <span class="ms-agent-pill ms-mono">ast-grep/</span>
-                <span class="ms-agent-pill ms-mono">brave-search/</span>
-                <span class="ms-agent-pill ms-mono">cloudflare-aws/</span>
-                <span class="ms-agent-pill ms-mono">context7/</span>
-                <span class="ms-agent-pill ms-mono">database/</span>
-                <span class="ms-agent-pill ms-mono">github/</span>
-                <span class="ms-agent-pill ms-mono">obscura/</span>
-                <span class="ms-agent-pill ms-mono">openrouter/</span>
-                <span class="ms-agent-pill ms-mono">playwright-mcp/</span>
-                <span class="ms-agent-pill ms-mono">rea/</span>
-                <span class="ms-agent-pill ms-mono">repomix/</span>
-                <span class="ms-agent-pill ms-mono">slack-notion/</span>
+            <div class="ms-panel-dark p-3 h-100">
+              <h3 class="h6 fw-bold text-white px-2 pt-2 mb-2" data-i18n="mcpHeading">13 Bağımsız MCP Merkezi</h3>
+              <div id="mcpList">
+                <div class="ms-mcp-row"><code class="ms-chip-dark">obscura/</code></div>
+                <div class="ms-mcp-row"><code class="ms-chip-dark">playwright-mcp/</code></div>
+                <div class="ms-mcp-row"><code class="ms-chip-dark">agent-browser/</code></div>
               </div>
             </div>
           </div>
 
           <div class="col-12 col-lg-7">
-            <h3 class="h5 fw-bold mb-3" data-i18n="agentsHeading">37 Uzman Ajan Rolü (agents/)</h3>
-            <div class="row g-3" id="agentHubsGrid">
-              <div class="col-12 col-md-6">
-                <div class="ms-card p-3 h-100">
-                  <div class="d-flex justify-content-between mb-1"><span class="fw-bold ms-mono">code/</span><span class="ms-schema-pill">8</span></div>
-                  <p class="small text-muted mb-0">developer, backend, frontend, dotnet-architect, mobile, rust, security, seo</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="ms-card p-3 h-100">
-                  <div class="d-flex justify-content-between mb-1"><span class="fw-bold ms-mono">qa/</span><span class="ms-schema-pill">8</span></div>
-                  <p class="small text-muted mb-0">qa-engineer, software-tester, ui-tester, ux-researcher, seo-auditor, verifier</p>
-                </div>
+            <div class="ms-panel-dark p-4 h-100">
+              <h3 class="h6 fw-bold text-white mb-2" data-i18n="agentsHeading">37 Uzman Ajan Rolü</h3>
+              <div id="agentHubsGrid">
+                <div class="ms-agent-row"><span class="ms-chip-dark">code/ (8) · qa/ (8) · design/ (6) · project-manager/ (6) · devops/ (5) · content/ (4)</span></div>
               </div>
             </div>
           </div>
@@ -417,131 +458,102 @@
       </div>
     </section>
 
-    <section class="ms-section ms-section-alt" id="kurulum" data-chunk-id="install">
+    <section class="ms-section ms-white-section" id="kurulum" data-chunk-id="install">
       <div class="container">
         <div class="mb-4">
-          <span class="ms-eyebrow mb-2" data-i18n="installEyebrow">Çoklu Platform Kurulumu</span>
-          <h2 class="ms-section-title mb-2" data-i18n="installTitle">1 Dakikada Kurun ve Otomatik Senkronlayın</h2>
-          <p class="ms-lead mb-0" data-i18n="installLead">node install.js komutu Antigravity yapılandırmasını (hooks, mcp, skills.json) ve host kalkanını tek seferde uygular.</p>
+          <p class="ms-kicker-light" data-i18n="installKicker">Çoklu Platform</p>
+          <h2 class="ms-section-title mb-2" data-i18n="installTitle">1 Dakikada Kurun ve Senkronlayın</h2>
+          <p class="ms-lead-light mb-0" data-i18n="installLead">node install.js komutu Antigravity (hooks, mcp, skills.json) ve host güncelleme kalkanını tek seferde uygular.</p>
         </div>
 
-        <ul class="nav nav-pills gap-2 mb-3" id="installTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="tab-agy" data-bs-toggle="tab" data-bs-target="#pane-agy" type="button" role="tab" aria-controls="pane-agy" aria-selected="true">Antigravity</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-claude" data-bs-toggle="tab" data-bs-target="#pane-claude" type="button" role="tab" aria-controls="pane-claude" aria-selected="false">Claude Code</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-cursor" data-bs-toggle="tab" data-bs-target="#pane-cursor" type="button" role="tab" aria-controls="pane-cursor" aria-selected="false">Cursor</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-windsurf" data-bs-toggle="tab" data-bs-target="#pane-windsurf" type="button" role="tab" aria-controls="pane-windsurf" aria-selected="false">Windsurf</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-codex" data-bs-toggle="tab" data-bs-target="#pane-codex" type="button" role="tab" aria-controls="pane-codex" aria-selected="false">Codex CLI</button>
-          </li>
+        <ul class="nav nav-pills ms-nav-pills gap-2 mb-3" id="installTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-agy" data-bs-toggle="tab" data-bs-target="#pane-agy" type="button" role="tab" aria-controls="pane-agy" aria-selected="true">Antigravity</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-claude" data-bs-toggle="tab" data-bs-target="#pane-claude" type="button" role="tab" aria-controls="pane-claude" aria-selected="false">Claude Code</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-cursor" data-bs-toggle="tab" data-bs-target="#pane-cursor" type="button" role="tab" aria-controls="pane-cursor" aria-selected="false">Cursor</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-windsurf" data-bs-toggle="tab" data-bs-target="#pane-windsurf" type="button" role="tab" aria-controls="pane-windsurf" aria-selected="false">Windsurf</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-codex" data-bs-toggle="tab" data-bs-target="#pane-codex" type="button" role="tab" aria-controls="pane-codex" aria-selected="false">Codex CLI</button></li>
         </ul>
 
         <div class="tab-content mb-4" id="installTabContent">
           <div class="tab-pane fade show active" id="pane-agy" role="tabpanel" aria-labelledby="tab-agy">
-            <div class="position-relative">
+            <div class="ms-terminal">
+              <div class="ms-terminal-bar"><span>antigravity.sh</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-agy" data-i18n="copyBtn">Kopyala</button></div>
               <pre class="ms-code-block" id="cmd-agy">git clone https://github.com/betasoftyazilim/mastersuite.git ~/.gemini/config/plugins/master-suite
 cd ~/.gemini/config/plugins/master-suite
 node install.js</pre>
-              <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-agy" data-i18n="copyBtn">Kopyala</button>
             </div>
           </div>
           <div class="tab-pane fade" id="pane-claude" role="tabpanel" aria-labelledby="tab-claude">
-            <div class="position-relative">
+            <div class="ms-terminal">
+              <div class="ms-terminal-bar"><span>claude-code.sh</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-claude" data-i18n="copyBtn">Kopyala</button></div>
               <pre class="ms-code-block" id="cmd-claude">git clone https://github.com/betasoftyazilim/mastersuite.git ~/.claude/plugins/master-suite
 claude plugin marketplace add ~/.claude/plugins
 claude plugin install master-suite@local-marketplace</pre>
-              <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-claude" data-i18n="copyBtn">Kopyala</button>
             </div>
           </div>
           <div class="tab-pane fade" id="pane-cursor" role="tabpanel" aria-labelledby="tab-cursor">
-            <div class="position-relative">
+            <div class="ms-terminal">
+              <div class="ms-terminal-bar"><span>cursor.sh</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-cursor" data-i18n="copyBtn">Kopyala</button></div>
               <pre class="ms-code-block" id="cmd-cursor">git clone https://github.com/betasoftyazilim/mastersuite.git ~/.cursor/plugins/master-suite
 node ~/.cursor/plugins/master-suite/install.js --print</pre>
-              <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-cursor" data-i18n="copyBtn">Kopyala</button>
             </div>
           </div>
           <div class="tab-pane fade" id="pane-windsurf" role="tabpanel" aria-labelledby="tab-windsurf">
-            <div class="position-relative">
+            <div class="ms-terminal">
+              <div class="ms-terminal-bar"><span>windsurf.sh</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-windsurf" data-i18n="copyBtn">Kopyala</button></div>
               <pre class="ms-code-block" id="cmd-windsurf">git clone https://github.com/betasoftyazilim/mastersuite.git ~/.codeium/windsurf/plugins/master-suite
 node ~/.codeium/windsurf/plugins/master-suite/install.js --print</pre>
-              <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-windsurf" data-i18n="copyBtn">Kopyala</button>
             </div>
           </div>
           <div class="tab-pane fade" id="pane-codex" role="tabpanel" aria-labelledby="tab-codex">
-            <div class="position-relative">
+            <div class="ms-terminal">
+              <div class="ms-terminal-bar"><span>codex.sh</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-codex" data-i18n="copyBtn">Kopyala</button></div>
               <pre class="ms-code-block" id="cmd-codex">git clone https://github.com/betasoftyazilim/mastersuite.git ~/.codex/plugins/master-suite
 node ~/.codex/plugins/master-suite/install.js --print</pre>
-              <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-codex" data-i18n="copyBtn">Kopyala</button>
             </div>
           </div>
         </div>
 
-        <div class="ms-card p-3">
-          <h3 class="h6 fw-bold mb-2" data-i18n="verifyTitle">Kurulum Sonrası Doğrulama</h3>
-          <div class="position-relative">
-            <pre class="ms-code-block" id="cmd-verify">node tools/validate.js orchestration
+        <div class="ms-terminal">
+          <div class="ms-terminal-bar"><span data-i18n="verifyTitle">Doğrulama Komutları</span><button type="button" class="btn btn-sm btn-light py-0 px-2" data-copy-target="cmd-verify" data-i18n="copyBtn">Kopyala</button></div>
+          <pre class="ms-code-block" id="cmd-verify">node tools/validate.js orchestration
 node tools/healthcheck.js
 node tools/traffic_stats.js --check</pre>
-            <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-2" data-copy-target="cmd-verify" data-i18n="copyBtn">Kopyala</button>
-          </div>
         </div>
         <div class="visually-hidden" aria-live="polite" id="copyLiveStatus"></div>
       </div>
     </section>
 
-    <section class="ms-section" id="sss" data-chunk-id="faq">
+    <section class="ms-section ms-light-section" id="sss" data-chunk-id="faq">
       <div class="container">
-        <div class="mb-4">
-          <span class="ms-eyebrow mb-2" data-i18n="faqEyebrow">Sık Sorulan Sorular</span>
-          <h2 class="ms-section-title mb-0" data-i18n="faqTitle">Merak Edilenler</h2>
-        </div>
-
-        <div class="accordion" id="faqAccordion">
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH1">
-              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqC1" aria-expanded="true" aria-controls="faqC1" data-i18n="faq1Q">Master Suite token kullanımını nasıl azaltır?</button>
-            </h3>
-            <div id="faqC1" class="accordion-collapse collapse show" aria-labelledby="faqH1" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted" data-i18n="faq1A">Dosya bazlı tek sefer kural enjeksiyonu, 4000 karakterlik çıktı limiti ve MASTER_SUITE_LITE=1 modu ile MCP şema yükünü 29.887 karakterden 4.842 karaktere (%83,8 azalma) düşürür.</div>
-            </div>
+        <div class="row g-4">
+          <div class="col-12 col-lg-4">
+            <p class="ms-kicker-light" data-i18n="faqKicker">Sık Sorulan Sorular</p>
+            <h2 class="ms-section-title mb-2" data-i18n="faqTitle">Merak Edilenler</h2>
+            <p class="ms-lead-light mb-0" data-i18n="faqLead">Mimari, token tasarrufu, canlı sayaçlar ve lisans hakkında kısa ve net yanıtlar.</p>
           </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH2">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC2" aria-expanded="false" aria-controls="faqC2" data-i18n="faq2Q">Hangi yapay zeka geliştirme araçlarıyla çalışır?</button>
-            </h3>
-            <div id="faqC2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted" data-i18n="faq2A">Antigravity (yerel plugin.json ve skills.json ile), Claude Code, Cursor, Windsurf ve Codex CLI ortamlarını tek depodan destekler.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH3">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC3" aria-expanded="false" aria-controls="faqC3" data-i18n="faq3Q">İndirme ve klon sayıları nasıl hesaplanıyor?</button>
-            </h3>
-            <div id="faqC3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted" data-i18n="faq3A">GitHub Releases arşiv indirmeleri (.zip / .tar.gz) v3.2.75 itibarıyla canlı sayılır. Klonlar ise .github/stats/traffic.json dosyasında tarih anahtarlı biriktirilerek 14 gün sınırını aşar.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH4">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC4" aria-expanded="false" aria-controls="faqC4" data-i18n="faq4Q">Schema yapısı ne işe yarar?</button>
-            </h3>
-            <div id="faqC4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted" data-i18n="faq4A">schema/orchestration.json ve 21 schema/domains/*.json dosyası; domain uzantılarını, kural yönlendirmelerini, ajan rollerini ve kalite kapılarını tek doğruluk kaynağında tanımlar.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH5">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC5" aria-expanded="false" aria-controls="faqC5" data-i18n="faq5Q">Ticari projelerde kullanılabilir mi?</button>
-            </h3>
-            <div id="faqC5" class="accordion-collapse collapse" aria-labelledby="faqH5" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted" data-i18n="faq5A">Evet. MIT lisansı ile ticari, kurumsal ve kişisel projelerde kaynak göstererek özgürce kullanılabilir.</div>
+          <div class="col-12 col-lg-8">
+            <div class="accordion ms-accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqH1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqC1" aria-expanded="true" aria-controls="faqC1" data-i18n="faq1Q">Master Suite token kullanımını nasıl azaltır?</button></h3>
+                <div id="faqC1" class="accordion-collapse collapse show" aria-labelledby="faqH1" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted" data-i18n="faq1A">Dosya bazlı tek sefer kural enjeksiyonu, 4000 karakterlik çıktı limiti ve MASTER_SUITE_LITE=1 modu ile MCP şema yükünü 29.887 karakterden 4.842 karaktere (%83,8 azalma) düşürür.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqH2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC2" aria-expanded="false" aria-controls="faqC2" data-i18n="faq2Q">Hangi yapay zeka geliştirme araçlarıyla çalışır?</button></h3>
+                <div id="faqC2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted" data-i18n="faq2A">Antigravity (yerel plugin.json ve skills.json ile), Claude Code, Cursor, Windsurf ve Codex CLI ortamlarını tek depodan destekler.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqH3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC3" aria-expanded="false" aria-controls="faqC3" data-i18n="faq3Q">İndirme ve klon sayıları nasıl hesaplanıyor?</button></h3>
+                <div id="faqC3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted" data-i18n="faq3A">GitHub Releases arşiv indirmeleri (.zip / .tar.gz) v3.2.75 itibarıyla canlı sayılır. Klonlar ise .github/stats/traffic.json dosyasında tarih anahtarlı biriktirilerek 14 gün sınırını aşar.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqH4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC4" aria-expanded="false" aria-controls="faqC4" data-i18n="faq4Q">Schema yapısı ne işe yarar?</button></h3>
+                <div id="faqC4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted" data-i18n="faq4A">schema/orchestration.json ve 21 schema/domains/*.json dosyası; domain uzantılarını, kural yönlendirmelerini, ajan rollerini ve kalite kapılarını tek doğruluk kaynağında tanımlar.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqH5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC5" aria-expanded="false" aria-controls="faqC5" data-i18n="faq5Q">Ticari projelerde kullanılabilir mi?</button></h3>
+                <div id="faqC5" class="accordion-collapse collapse" aria-labelledby="faqH5" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted" data-i18n="faq5A">Evet. MIT lisansı ile ticari, kurumsal ve kişisel projelerde kaynak göstererek özgürce kullanılabilir.</div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -559,8 +571,8 @@ node tools/traffic_stats.js --check</pre>
         <div class="col-6 col-md-3 col-lg-2">
           <h2 class="ms-footer-heading" data-i18n="footerSections">Bölümler</h2>
           <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="#beyin" data-i18n="navBrain">M0–M6 Beyin</a></li>
-            <li><a href="#schema" data-i18n="navSchema">Şema Gezgini</a></li>
+            <li><a href="#beyin" data-i18n="navBrain">M0–M6</a></li>
+            <li><a href="#schema" data-i18n="navSchema">Şemalar</a></li>
             <li><a href="#mimari" data-i18n="navArchitecture">Mimari</a></li>
             <li><a href="#kurulum" data-i18n="navInstall">Kurulum</a></li>
           </ul>
@@ -569,15 +581,15 @@ node tools/traffic_stats.js --check</pre>
           <h2 class="ms-footer-heading" data-i18n="footerResources">Kaynaklar</h2>
           <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
             <li><a href="https://github.com/betasoftyazilim/mastersuite" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://github.com/betasoftyazilim/mastersuite/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Sürümler &amp; Arşivler</a></li>
-            <li><a href="https://github.com/betasoftyazilim/mastersuite/graphs/traffic" target="_blank" rel="noopener noreferrer" data-i18n="footerTraffic">Trafik &amp; Sayaçlar</a></li>
+            <li><a href="https://github.com/betasoftyazilim/mastersuite/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Sürümler ve Arşivler</a></li>
+            <li><a href="https://github.com/betasoftyazilim/mastersuite/graphs/traffic" target="_blank" rel="noopener noreferrer" data-i18n="footerTraffic">Trafik ve Sayaçlar</a></li>
             <li><a href="data/site-data.json">site-data.json</a></li>
           </ul>
         </div>
         <div class="col-12 col-lg-3">
-          <h2 class="ms-footer-heading" data-i18n="footerMeta">Lisans &amp; Sürüm</h2>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
-            <li id="footerVersion">v3.2.77</li>
+          <h2 class="ms-footer-heading" data-i18n="footerMeta">Lisans ve Sürüm</h2>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small ms-mono">
+            <li id="footerVersion">v3.2.78</li>
             <li id="footerSchemaVer">schema v3.2.0</li>
             <li data-i18n="footerLicense">MIT Lisansı</li>
           </ul>
@@ -591,7 +603,7 @@ node tools/traffic_stats.js --check</pre>
     </div>
   </footer>
 
-  <button type="button" id="scrollTopBtn" class="btn ms-btn-primary btn-sm px-3 py-2 rounded-pill ms-scroll-top" aria-label="Üste Git" data-i18n="scrollTop">Üste Git</button>
+  <button type="button" id="scrollTopBtn" class="btn ms-btn-accent btn-sm px-3 py-2 rounded-pill ms-scroll-top" aria-label="Üste Git" data-i18n="scrollTop">Üste Git</button>
 
   <script src="assets/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/site.js"></script>

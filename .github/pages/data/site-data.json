@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T05:25:07.506Z",
-  "version": "3.2.77",
+  "generatedAt": "2026-12-28T05:35:55.728Z",
+  "version": "3.2.78",
   "schemaVersion": "3.2.0",
   "license": "MIT",
   "repoUrl": "https://github.com/betasoftyazilim/mastersuite",
@@ -27,7 +27,7 @@
     "last14dUniqueClones": 121,
     "last14dViews": 158,
     "last14dUniqueViews": 50,
-    "updatedAt": "2026-12-28T05:13:11.792Z"
+    "updatedAt": "2026-12-28T05:15:21.446Z"
   },
   "mcpHubs": [
     "agent-browser",
@@ -127,14 +127,39 @@
       "schemaFile": "schema/domains/ai-reliability.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "ai reliability",
+        "güvenilirlik",
+        "varsayım",
+        "prompt injection",
+        "hata önleme"
+      ],
       "rulesCount": 1,
       "toolsCount": 1,
       "rules": [
         "rules/qa/ai-reliability.md"
       ],
+      "tools": [
+        "tools/reliability.js"
+      ],
+      "agents": [],
       "summary": "Evidence-first reasoning, uncertainty calibration, least privilege and prompt-injection resistance.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "ai-reliability",
+        "schemaFile": "schema/domains/ai-reliability.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/qa/ai-reliability.md"
+        ],
+        "tools": [
+          "tools/reliability.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "architecture",
@@ -143,14 +168,39 @@
       "schemaFile": "schema/domains/architecture.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "architecture",
+        "mimari",
+        "katman",
+        "circular dependency",
+        "dependency rule"
+      ],
       "rulesCount": 1,
       "toolsCount": 1,
       "rules": [
         "rules/devops/architecture.md"
       ],
+      "tools": [
+        "tools/architecture.js"
+      ],
+      "agents": [],
       "summary": "Dependency direction, layer boundaries, circular dependency detection and executable architecture rules.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "architecture",
+        "schemaFile": "schema/domains/architecture.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/devops/architecture.md"
+        ],
+        "tools": [
+          "tools/architecture.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "backend",
@@ -161,6 +211,12 @@
       "extensions": [
         ".sql"
       ],
+      "keywords": [
+        "migration",
+        "controller",
+        "endpoint",
+        "repository"
+      ],
       "rulesCount": 4,
       "toolsCount": 5,
       "rules": [
@@ -169,9 +225,40 @@
         "rules/code/graphql.md",
         "rules/code/supply-chain.md"
       ],
+      "tools": [
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "REST/IPC contracts, 3NF databases, DBA, application security.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "backend",
+        "schemaFile": "schema/domains/backend.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".sql"
+        ],
+        "rules": [
+          "rules/code/backend.md",
+          "rules/code/rest.md",
+          "rules/code/graphql.md",
+          "rules/code/supply-chain.md"
+        ],
+        "tools": [
+          "tools/audit.js",
+          "tools/scan.js",
+          "tools/security.js",
+          "tools/verify.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "content",
@@ -180,14 +267,40 @@
       "schemaFile": "schema/domains/content.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "copywriting",
+        "icerik",
+        "makale",
+        "readme",
+        "changelog",
+        "editorial"
+      ],
       "rulesCount": 1,
       "toolsCount": 1,
       "rules": [
         "rules/core.md"
       ],
+      "tools": [
+        "tools/ui.js"
+      ],
+      "agents": [],
       "summary": "Unified Content & Documentation Hub: SEO/E-E-A-T copywriting, technical documentation (OpenAPI, README, CHANGELOG), and anti-AI-slop editorial hygiene.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "content",
+        "schemaFile": "schema/domains/content.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/core.md"
+        ],
+        "tools": [
+          "tools/ui.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "design",
@@ -196,12 +309,25 @@
       "schemaFile": "schema/domains/design.json",
       "inOrchestration": false,
       "extensions": [],
+      "keywords": [],
       "rulesCount": 0,
       "toolsCount": 0,
       "rules": [],
+      "tools": [],
+      "agents": [],
       "summary": "Görsel Tasarım, Estetik, UI/UX, Design Engineering ve Anti-Slop Estetik Yeteneği (Anthropic, UI/UX Pro Max, Taste Skill, Vercel, Emil Kowalski, Bencium UX).",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "design",
+        "schemaFile": "schema/domains/design.json",
+        "inOrchestration": false,
+        "extensions": [],
+        "rules": [],
+        "tools": [],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "devops",
@@ -215,6 +341,12 @@
         ".yaml",
         ".conf"
       ],
+      "keywords": [
+        "dockerfile",
+        "docker-compose",
+        "nginx",
+        ".htaccess"
+      ],
       "rulesCount": 7,
       "toolsCount": 3,
       "rules": [
@@ -224,9 +356,40 @@
         "rules/devops/terraform.md",
         "rules/devops/aws.md"
       ],
+      "tools": [
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "Containers, Apache/Nginx, SSL/TLS, CI/CD, zero-downtime deployment.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "devops",
+        "schemaFile": "schema/domains/devops.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".dockerfile",
+          ".yml",
+          ".yaml",
+          ".conf"
+        ],
+        "rules": [
+          "rules/devops/devops.md",
+          "rules/devops/docker.md",
+          "rules/devops/kubernetes.md",
+          "rules/devops/terraform.md",
+          "rules/devops/aws.md"
+        ],
+        "tools": [
+          "tools/scan.js",
+          "tools/security.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "html",
@@ -244,6 +407,14 @@
         ".twig",
         ".blade.php"
       ],
+      "keywords": [
+        "bootstrap",
+        "tailwind",
+        "sitemap",
+        "robots.txt",
+        "readme",
+        "json-ld"
+      ],
       "rulesCount": 4,
       "toolsCount": 6,
       "rules": [
@@ -252,9 +423,49 @@
         "rules/design/design.md",
         "rules/code/html-templates.md"
       ],
+      "tools": [
+        "tools/ui.js",
+        "tools/uiux.js",
+        "tools/seo.js",
+        "tools/verify.js",
+        "tools/design.js",
+        "tools/seotools.js"
+      ],
+      "agents": [],
       "summary": "HTML, Bootstrap 5.3, Alpine.js, WCAG 2.2 AA, SEO Engine V3.0, Schema.org.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "html",
+        "schemaFile": "schema/domains/html.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".html",
+          ".htm",
+          ".css",
+          ".scss",
+          ".svelte",
+          ".vue",
+          ".twig",
+          ".blade.php"
+        ],
+        "rules": [
+          "rules/code/html.md",
+          "rules/code/seo.md",
+          "rules/design/design.md",
+          "rules/code/html-templates.md"
+        ],
+        "tools": [
+          "tools/ui.js",
+          "tools/uiux.js",
+          "tools/seo.js",
+          "tools/verify.js",
+          "tools/design.js",
+          "tools/seotools.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "mobile",
@@ -268,14 +479,48 @@
         ".swift",
         ".gradle"
       ],
+      "keywords": [
+        "androidmanifest",
+        "swiftui",
+        "compose"
+      ],
       "rulesCount": 1,
       "toolsCount": 4,
       "rules": [
         "rules/code/mobile.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/uiux.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "Android APK/AAB (Kotlin, Compose), iOS SwiftUI, mobile Core Web Vitals.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "mobile",
+        "schemaFile": "schema/domains/mobile.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".kt",
+          ".kts",
+          ".swift",
+          ".gradle"
+        ],
+        "rules": [
+          "rules/code/mobile.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/audit.js",
+          "tools/uiux.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "net",
@@ -290,14 +535,47 @@
         ".xaml",
         ".razor"
       ],
+      "keywords": [],
       "rulesCount": 1,
       "toolsCount": 5,
       "rules": [
         "rules/code/net.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/lint.js",
+        "tools/uiux.js"
+      ],
+      "agents": [],
       "summary": ".NET 9/10, C# 12-14, WPF/XAML, EF Core (SQLite + SQL Server).",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "net",
+        "schemaFile": "schema/domains/net.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".cs",
+          ".csproj",
+          ".sln",
+          ".xaml",
+          ".razor"
+        ],
+        "rules": [
+          "rules/code/net.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/audit.js",
+          "tools/scan.js",
+          "tools/lint.js",
+          "tools/uiux.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "observability",
@@ -306,14 +584,43 @@
       "schemaFile": "schema/domains/observability.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "observability",
+        "telemetry",
+        "opentelemetry",
+        "tracing",
+        "metrics",
+        "health endpoint",
+        "slo"
+      ],
       "rulesCount": 1,
       "toolsCount": 2,
       "rules": [
         "rules/devops/observability.md"
       ],
+      "tools": [
+        "tools/observability.js",
+        "tools/security.js"
+      ],
+      "agents": [],
       "summary": "Structured logs, telemetry context, health signals, redaction and SLO evidence.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "observability",
+        "schemaFile": "schema/domains/observability.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/devops/observability.md"
+        ],
+        "tools": [
+          "tools/observability.js",
+          "tools/security.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "performance",
@@ -322,14 +629,44 @@
       "schemaFile": "schema/domains/performance.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "performance",
+        "performans",
+        "latency",
+        "throughput",
+        "load test",
+        "stress test",
+        "benchmark",
+        "k6"
+      ],
       "rulesCount": 1,
       "toolsCount": 2,
       "rules": [
         "rules/devops/performance.md"
       ],
+      "tools": [
+        "tools/performance.js",
+        "tools/seo.js"
+      ],
+      "agents": [],
       "summary": "Numeric performance budgets, authorized load-test assets and measured regressions.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "performance",
+        "schemaFile": "schema/domains/performance.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/devops/performance.md"
+        ],
+        "tools": [
+          "tools/performance.js",
+          "tools/seo.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "php",
@@ -340,6 +677,11 @@
       "extensions": [
         ".php"
       ],
+      "keywords": [
+        "composer.json",
+        "artisan",
+        "phpunit"
+      ],
       "rulesCount": 3,
       "toolsCount": 5,
       "rules": [
@@ -347,9 +689,39 @@
         "rules/code/laravel.md",
         "rules/code/security.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/audit.js",
+        "tools/scan.js",
+        "tools/security.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "PHP 8.3/8.4 backend: strict typing, mini-MVC, PDO, OWASP, two-stage verification.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "php",
+        "schemaFile": "schema/domains/php.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".php"
+        ],
+        "rules": [
+          "rules/code/php.md",
+          "rules/code/laravel.md",
+          "rules/code/security.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/audit.js",
+          "tools/scan.js",
+          "tools/security.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "polyglot",
@@ -366,6 +738,11 @@
         ".go",
         ".java"
       ],
+      "keywords": [
+        "go.mod",
+        "cmakelists",
+        "pom.xml"
+      ],
       "rulesCount": 4,
       "toolsCount": 4,
       "rules": [
@@ -374,9 +751,44 @@
         "rules/code/clean-code.md",
         "rules/code/solid.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/test.js",
+        "tools/scan.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "C++, Go, Java, Rust correctness, memory safety and concurrency.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "polyglot",
+        "schemaFile": "schema/domains/polyglot.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".cpp",
+          ".cc",
+          ".cxx",
+          ".h",
+          ".hpp",
+          ".go",
+          ".java"
+        ],
+        "rules": [
+          "rules/code/polyglot.md",
+          "rules/code/rails.md",
+          "rules/code/clean-code.md",
+          "rules/code/solid.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/test.js",
+          "tools/scan.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "project-manager",
@@ -385,6 +797,13 @@
       "schemaFile": "schema/domains/project-manager.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "plan.md",
+        "devir.md",
+        "arge.md",
+        "_oku.txt",
+        "roadmap"
+      ],
       "rulesCount": 4,
       "toolsCount": 1,
       "rules": [
@@ -393,9 +812,30 @@
         "rules/project-manager/context-handoff.md",
         "rules/project-manager/sdd.md"
       ],
+      "tools": [
+        "tools/project.js"
+      ],
+      "agents": [],
       "summary": "Planning, task slicing, quality gates, handoff.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "project-manager",
+        "schemaFile": "schema/domains/project-manager.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/project-manager/system.md",
+          "rules/project-manager/discovery.md",
+          "rules/project-manager/context-handoff.md",
+          "rules/project-manager/sdd.md"
+        ],
+        "tools": [
+          "tools/project.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "python",
@@ -407,15 +847,43 @@
         ".py",
         ".pyi"
       ],
+      "keywords": [
+        "pyproject",
+        "requirements.txt"
+      ],
       "rulesCount": 2,
       "toolsCount": 2,
       "rules": [
         "rules/code/python.md",
         "rules/code/django.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "Python 3.12+: strict typing, PEP 8, ruff, pytest.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "python",
+        "schemaFile": "schema/domains/python.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".py",
+          ".pyi"
+        ],
+        "rules": [
+          "rules/code/python.md",
+          "rules/code/django.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "qa",
@@ -433,6 +901,7 @@
         "*Test.php",
         "*_test.go"
       ],
+      "keywords": [],
       "rulesCount": 6,
       "toolsCount": 5,
       "rules": [
@@ -442,9 +911,48 @@
         "rules/qa/playwright.md",
         "rules/qa/pytest.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/test.js",
+        "tools/scan.js",
+        "tools/lint.js",
+        "tools/audit.js"
+      ],
+      "agents": [],
       "summary": "QA, verification and engineering discipline.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "qa",
+        "schemaFile": "schema/domains/qa.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".test.ts",
+          ".spec.ts",
+          ".test.js",
+          ".spec.js",
+          "test_*.py",
+          "*_test.py",
+          "*Test.php",
+          "*_test.go"
+        ],
+        "rules": [
+          "rules/qa/qa.md",
+          "rules/qa/jest.md",
+          "rules/qa/cypress.md",
+          "rules/qa/playwright.md",
+          "rules/qa/pytest.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/test.js",
+          "tools/scan.js",
+          "tools/lint.js",
+          "tools/audit.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "release",
@@ -453,14 +961,44 @@
       "schemaFile": "schema/domains/release.json",
       "inOrchestration": true,
       "extensions": [],
+      "keywords": [
+        "release",
+        "yayın",
+        "sürüm",
+        "sbom",
+        "supply chain",
+        "rollback"
+      ],
       "rulesCount": 1,
       "toolsCount": 3,
       "rules": [
         "rules/devops/release.md"
       ],
+      "tools": [
+        "tools/release.js",
+        "tools/scan.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "Release readiness, package integrity, SBOM/provenance, dependency risk and rollback evidence.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "release",
+        "schemaFile": "schema/domains/release.json",
+        "inOrchestration": true,
+        "extensions": [],
+        "rules": [
+          "rules/devops/release.md"
+        ],
+        "tools": [
+          "tools/release.js",
+          "tools/scan.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "rust",
@@ -471,14 +1009,46 @@
       "extensions": [
         ".rs"
       ],
+      "keywords": [
+        "cargo.toml",
+        "cargo.lock",
+        "clippy.toml",
+        "rust-toolchain"
+      ],
       "rulesCount": 1,
       "toolsCount": 4,
       "rules": [
         "rules/code/rust.md"
       ],
+      "tools": [
+        "tools/rust.js",
+        "tools/verify.js",
+        "tools/lint.js",
+        "tools/rust_skillcheck.js"
+      ],
+      "agents": [],
       "summary": "Rust: ownership/async/unsafe discipline, clippy policy, review, porting, server and CLI domains.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "rust",
+        "schemaFile": "schema/domains/rust.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".rs"
+        ],
+        "rules": [
+          "rules/code/rust.md"
+        ],
+        "tools": [
+          "tools/rust.js",
+          "tools/verify.js",
+          "tools/lint.js",
+          "tools/rust_skillcheck.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "seo",
@@ -487,12 +1057,25 @@
       "schemaFile": "schema/domains/seo.json",
       "inOrchestration": false,
       "extensions": [],
+      "keywords": [],
       "rulesCount": 0,
       "toolsCount": 0,
       "rules": [],
-      "summary": "Enterprise Technical SEO, Core Web Vitals, Schema.org JSON-LD, Robots/Sitemap, Log Crawl Budget, SERP Domination, Fast Ping, Featured Snippet Bait, Low-Hanging Fruits, Entity Graph",
+      "tools": [],
+      "agents": [],
+      "summary": "Enterprise Technical SEO, Core Web Vitals, Schema.org JSON-LD, Robots/Sitemap, Log Crawl Budget, SERP Domination, Fast Ping, Featured Snippet Bait, Low-Hanging Fruits, Entity Graph & 28-Module SEOTool",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "seo",
+        "schemaFile": "schema/domains/seo.json",
+        "inOrchestration": false,
+        "extensions": [],
+        "rules": [],
+        "tools": [],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "typescript",
@@ -508,6 +1091,10 @@
         ".mjs",
         ".cjs"
       ],
+      "keywords": [
+        "package.json",
+        "tsconfig"
+      ],
       "rulesCount": 5,
       "toolsCount": 2,
       "rules": [
@@ -517,9 +1104,40 @@
         "rules/code/vue.md",
         "rules/code/angular.md"
       ],
+      "tools": [
+        "tools/verify.js",
+        "tools/lint.js"
+      ],
+      "agents": [],
       "summary": "TypeScript/Node.js: strict mode, zero any, Vitest/Jest.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "typescript",
+        "schemaFile": "schema/domains/typescript.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".ts",
+          ".tsx",
+          ".js",
+          ".jsx",
+          ".mjs",
+          ".cjs"
+        ],
+        "rules": [
+          "rules/code/typescript.md",
+          "rules/code/react.md",
+          "rules/code/nextjs.md",
+          "rules/code/vue.md",
+          "rules/code/angular.md"
+        ],
+        "tools": [
+          "tools/verify.js",
+          "tools/lint.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     },
     {
       "id": "ui-ux",
@@ -537,14 +1155,57 @@
         ".kt",
         ".kts"
       ],
+      "keywords": [
+        "ui",
+        "ux",
+        "design system",
+        "wcag",
+        "accessibility",
+        "responsive",
+        "wpf ui",
+        "xaml ui"
+      ],
       "rulesCount": 1,
       "toolsCount": 4,
       "rules": [
         "rules/design/ui-ux.md"
       ],
+      "tools": [
+        "tools/uiux.js",
+        "tools/ui.js",
+        "tools/audit.js",
+        "tools/seo.js"
+      ],
+      "agents": [],
       "summary": "Cross-platform design-system, usability and accessibility quality for Web, XAML/WPF and mobile interfaces.",
       "gatesCount": 0,
-      "checklistsCount": 0
+      "checklistsCount": 0,
+      "previewJson": {
+        "id": "ui-ux",
+        "schemaFile": "schema/domains/ui-ux.json",
+        "inOrchestration": true,
+        "extensions": [
+          ".html",
+          ".htm",
+          ".css",
+          ".scss",
+          ".xaml",
+          ".xml",
+          ".kt",
+          ".kts"
+        ],
+        "rules": [
+          "rules/design/ui-ux.md"
+        ],
+        "tools": [
+          "tools/uiux.js",
+          "tools/ui.js",
+          "tools/audit.js",
+          "tools/seo.js"
+        ],
+        "agents": [],
+        "gates": []
+      }
     }
   ]
 }
