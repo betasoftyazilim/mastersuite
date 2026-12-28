@@ -7,6 +7,7 @@
  * rules/, skills/, agents/, mcp/). Zero external dependencies; UTF-8 without BOM.
  */
 
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -175,7 +176,30 @@ function main() {
     domains,
   };
 
+  const siteDataJson = JSON.stringify(siteData, null, 2) + '\n';
+  const hash = crypto.createHash('sha256');
+  for (const rel of ['assets/css/site.css', 'assets/js/site.js', 'assets/img/architecture-diagram.svg']) {
+    const abs = path.join(PAGES_DIR, rel);
+    if (fs.existsSync(abs)) hash.update(fs.readFileSync(abs));
+  }
+  hash.update(siteDataJson);
+  const assetTag = `${siteData.version}-${hash.digest('hex').slice(0, 8)}`;
+  siteData.assetTag = assetTag;
+
   writeAtomic(path.join(DATA_DIR, 'site-data.json'), JSON.stringify(siteData, null, 2) + '\n');
+
+  const indexPath = path.join(PAGES_DIR, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    let html = noBom(fs.readFileSync(indexPath, 'utf8'));
+    html = html
+      .replace(/assets\/css\/site\.css(?:\?v=[^"']+)?/g, `assets/css/site.css?v=${assetTag}`)
+      .replace(/assets\/js\/site\.js(?:\?v=[^"']+)?/g, `assets/js/site.js?v=${assetTag}`)
+      .replace(/assets\/img\/architecture-diagram\.svg(?:\?v=[^"']+)?/g, `assets/img/architecture-diagram.svg?v=${assetTag}`)
+      .replace(/(<meta\s+name="ms-asset-version"\s+content=")[^"]*(")/i, `$1${assetTag}$2`)
+      .replace(/("@type":\s*"SoftwareSourceCode"[\s\S]*?"version":\s*")[^"]*(")/, `$1${siteData.version}$2`);
+    writeAtomic(indexPath, html);
+  }
+
   writeAtomic(path.join(PAGES_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`);
   const lastmod = new Date().toISOString().slice(0, 10);
   const sitemap = [

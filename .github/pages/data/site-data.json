@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T05:35:55.728Z",
-  "version": "3.2.78",
+  "generatedAt": "2026-12-28T05:41:45.656Z",
+  "version": "3.2.79",
   "schemaVersion": "3.2.0",
   "license": "MIT",
   "repoUrl": "https://github.com/betasoftyazilim/mastersuite",
@@ -1207,5 +1207,6 @@
         "gates": []
       }
     }
-  ]
+  ],
+  "assetTag": "3.2.79-be0d14c1"
 }

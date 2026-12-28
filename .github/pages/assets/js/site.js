@@ -327,8 +327,20 @@
     return 'tr';
   }
 
+  function lookup(key) {
+    if (!key) return null;
+    if (I18N[currentLang] && Object.prototype.hasOwnProperty.call(I18N[currentLang], key)) {
+      return I18N[currentLang][key];
+    }
+    if (Object.prototype.hasOwnProperty.call(I18N.tr, key)) {
+      return I18N.tr[key];
+    }
+    return null;
+  }
+
   function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+    const val = lookup(key);
+    return val !== null ? val : '';
   }
 
   function setText(id, val) {
@@ -500,21 +512,22 @@
   function applyLang(lang, persist = true) {
     currentLang = lang === 'en' ? 'en' : 'tr';
     document.documentElement.lang = currentLang;
-    document.title = t('pageTitle');
+    const titleVal = lookup('pageTitle');
+    if (titleVal !== null) document.title = titleVal;
     if (persist) {
       try { window.localStorage.setItem('ms_lang', currentLang); } catch { /* ignore */ }
     }
     document.querySelectorAll('[data-i18n]').forEach((node) => {
-      const key = node.getAttribute('data-i18n');
-      if (key) node.textContent = t(key);
+      const val = lookup(node.getAttribute('data-i18n'));
+      if (val !== null) node.textContent = val;
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
-      const key = node.getAttribute('data-i18n-placeholder');
-      if (key) node.setAttribute('placeholder', t(key));
+      const val = lookup(node.getAttribute('data-i18n-placeholder'));
+      if (val !== null) node.setAttribute('placeholder', val);
     });
     document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
-      const key = node.getAttribute('data-i18n-aria');
-      if (key) node.setAttribute('aria-label', t(key));
+      const val = lookup(node.getAttribute('data-i18n-aria'));
+      if (val !== null) node.setAttribute('aria-label', val);
     });
     document.querySelectorAll('button[data-lang]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
@@ -562,7 +575,10 @@
 
   async function loadSiteData() {
     try {
-      const res = await fetch('data/site-data.json', {
+      const metaTag = document.querySelector('meta[name="ms-asset-version"]');
+      const tag = metaTag ? metaTag.getAttribute('content') : '';
+      const url = tag ? `data/site-data.json?v=${encodeURIComponent(tag)}` : 'data/site-data.json';
+      const res = await fetch(url, {
         headers: { Accept: 'application/json; charset=utf-8' },
       });
       if (!res.ok) return;
