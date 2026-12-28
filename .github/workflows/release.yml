@@ -21,7 +21,15 @@ jobs:
           node tools/bump_version.js --check
           node tools/validate.js orchestration
           node --test tools/tests/hygiene.test.js tools/tests/design.test.js tools/tests/benchmark-overhead.test.js tools/tests/security-adversarial.test.js
+      - name: Package Release Archives
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          git archive --format=zip --prefix="master-suite-${TAG}/" -o "master-suite-${TAG}.zip" HEAD
+          git archive --format=tar.gz --prefix="master-suite-${TAG}/" -o "master-suite-${TAG}.tar.gz" HEAD
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          files: |
+            master-suite-${{ github.ref_name }}.zip
+            master-suite-${{ github.ref_name }}.tar.gz

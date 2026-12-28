@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.75 — 2026-12-28
+- Updated .github/workflows/release.yml, README.md
+
 ## 3.2.74 — 2026-12-28
 - Updated plugin.json, tools/brain/m2-hook-arch/host_sync.js, tools/bump_version.js, tools/hook.js, tools/tests/memory-brain.test.js
 

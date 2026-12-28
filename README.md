@@ -6,6 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/network/members)
 [![GitHub last commit](https://img.shields.io/github/last-commit/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/commits/main)
 [![GitHub release](https://img.shields.io/github/v/release/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/releases)
+[![GitHub downloads](https://img.shields.io/github/downloads/betasoftyazilim/mastersuite/total?style=flat)](https://github.com/betasoftyazilim/mastersuite/releases)
 
 **Verified:** 290 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
