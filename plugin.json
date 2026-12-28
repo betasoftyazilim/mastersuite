@@ -1,7 +1,7 @@
 {
   "name": "master-suite",
   "displayName": "Master Suite",
-  "version": "3.2.76",
+  "version": "3.2.77",
   "description": "Master Suite: minimum-token engineering plugin — 6 symmetric domain hubs, 37 agents, 76 MCP tools (-83.8% LITE mode), 51 rules, route_task router, OWASP 2025, SEO/PageSpeed, llm-evals & self-learning memory.",
   "author": {
     "name": "WebTasarimOfisim"

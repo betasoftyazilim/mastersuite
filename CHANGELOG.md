@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.77 — 2026-12-28
+- Updated .github/stats/clones-badge.json, .github/stats/total-downloads-badge.json, .github/stats/traffic.json, .github/workflows/traffic-counter.yml, README.md (+1 more)
+
 ## 3.2.76 — 2026-12-28
 - Updated README.md
 
