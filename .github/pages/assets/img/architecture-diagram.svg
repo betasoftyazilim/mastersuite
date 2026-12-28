@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Master Suite M0-M6 Command Brain ve Şema Mimarisi</title>
+  <desc id="arch-desc">Kullanıcı isteğinin M0 token kapısından M6 gözlemlenebilirlik katmanına, schema/orchestration.json üzerinden 6 domain hub, 13 MCP merkezi, 37 ajan ve 76 araca yönlendirilmesi.</desc>
+  <rect width="960" height="540" rx="16" fill="#f8fafc"/>
+  <rect x="20" y="20" width="920" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="48" y="60" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#0f172a">M0–M6 Command Brain &amp; Orchestration Schema Pipeline</text>
+  <text x="48" y="82" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#475569">schema/orchestration.json (v3.2.0) · 26 Şema Dosyası · 19 Domain · 21 domains/*.json</text>
+
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="48" y="114" width="112" height="90" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="104" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">M0</text>
+    <text x="104" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Token Kapısı</text>
+    <text x="104" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Fast / Lean</text>
+    <text x="104" y="194" text-anchor="middle" font-size="10.5" fill="#475569">Rollover</text>
+
+    <line x1="160" y1="159" x2="174" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="174,154 182,159 174,164" fill="#64748b"/>
+
+    <rect x="182" y="114" width="112" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="238" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">M1</text>
+    <text x="238" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Router</text>
+    <text x="238" y="180" text-anchor="middle" font-size="10.5" fill="#475569">route_task</text>
+    <text x="238" y="194" text-anchor="middle" font-size="10.5" fill="#475569">19 Domain</text>
+
+    <line x1="294" y1="159" x2="308" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="308,154 316,159 308,164" fill="#64748b"/>
+
+    <rect x="316" y="114" width="112" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="372" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">M2</text>
+    <text x="372" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Hook &amp; Arch</text>
+    <text x="372" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Dual-Protocol</text>
+    <text x="372" y="194" text-anchor="middle" font-size="10.5" fill="#475569">host_sync.js</text>
+
+    <line x1="428" y1="159" x2="442" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="442,154 450,159 442,164" fill="#64748b"/>
+
+    <rect x="450" y="114" width="112" height="90" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+    <text x="506" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">M3</text>
+    <text x="506" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">brain.db v4</text>
+    <text x="506" y="180" text-anchor="middle" font-size="10.5" fill="#475569">21 Tablo</text>
+    <text x="506" y="194" text-anchor="middle" font-size="10.5" fill="#475569">4 FTS5 İndeks</text>
+
+    <line x1="562" y1="159" x2="576" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="576,154 584,159 576,164" fill="#64748b"/>
+
+    <rect x="584" y="114" width="112" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="640" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">M4</text>
+    <text x="640" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Evrim</text>
+    <text x="640" y="180" text-anchor="middle" font-size="10.5" fill="#475569">brain_gap</text>
+    <text x="640" y="194" text-anchor="middle" font-size="10.5" fill="#475569">Skill İndeksi</text>
+
+    <line x1="696" y1="159" x2="710" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="710,154 718,159 710,164" fill="#64748b"/>
+
+    <rect x="718" y="114" width="90" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="763" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">M5</text>
+    <text x="763" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Hijyen</text>
+    <text x="763" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Çelişki</text>
+    <text x="763" y="194" text-anchor="middle" font-size="10.5" fill="#475569">Arşiv</text>
+
+    <line x1="808" y1="159" x2="820" y2="159" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="820,154 828,159 820,164" fill="#64748b"/>
+
+    <rect x="828" y="114" width="84" height="90" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="870" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">M6</text>
+    <text x="870" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Ölçüm</text>
+    <text x="870" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Gate</text>
+    <text x="870" y="194" text-anchor="middle" font-size="10.5" fill="#475569">ROI</text>
+  </g>
+
+  <line x1="480" y1="204" x2="480" y2="238" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="475,236 480,245 485,236" fill="#1d4ed8"/>
+
+  <rect x="48" y="248" width="864" height="62" rx="10" fill="#0f172a"/>
+  <text x="480" y="275" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">schema/orchestration.json (v3.2.0)  ·  3 JSON Schema  ·  21 schema/domains/*.json</text>
+  <text x="480" y="296" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Tek doğruluk kaynağı: domain tetikleyicileri, kurallar, ajan rolleri, araç eşlemeleri ve kalite kapıları</text>
+
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="48" y="340" width="204" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="150" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">6 / 12</text>
+    <text x="150" y="394" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">Simetrik Domain Hub</text>
+    <text x="150" y="414" text-anchor="middle" font-size="11" fill="#475569">code · content · design</text>
+    <text x="150" y="430" text-anchor="middle" font-size="11" fill="#475569">devops · pm · qa</text>
+
+    <rect x="268" y="340" width="204" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="370" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">76</text>
+    <text x="370" y="394" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">MCP Aracı (LITE: 10)</text>
+    <text x="370" y="414" text-anchor="middle" font-size="11" fill="#475569">13 bağımsız mcp/ klasörü</text>
+    <text x="370" y="430" text-anchor="middle" font-size="11" fill="#475569">-83.8% şema yükü</text>
+
+    <rect x="488" y="340" width="204" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="590" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">37</text>
+    <text x="590" y="394" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">Uzman Ajan Rolü</text>
+    <text x="590" y="414" text-anchor="middle" font-size="11" fill="#475569">PM → Coder → Tester</text>
+    <text x="590" y="430" text-anchor="middle" font-size="11" fill="#475569">Security · SEO · Design</text>
+
+    <rect x="708" y="340" width="204" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="810" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">51</text>
+    <text x="810" y="394" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">Domain Kural Dosyası</text>
+    <text x="810" y="414" text-anchor="middle" font-size="11" fill="#475569">Dosya bazlı tek sefer yükleme</text>
+    <text x="810" y="430" text-anchor="middle" font-size="11" fill="#475569">BOM · Sır · Sözdizimi kapısı</text>
+  </g>
+
+  <rect x="48" y="464" width="864" height="36" rx="8" fill="#f1f5f9"/>
+  <text x="480" y="487" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">Antigravity (Native plugin.json + skills.json)  ·  Claude Code  ·  Cursor  ·  Windsurf  ·  Codex CLI</text>
+</svg>

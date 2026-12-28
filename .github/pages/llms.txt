@@ -1,0 +1,10 @@
+# Master Suite
+
+> Minimum-token AI coding plugin for Antigravity, Claude Code, Cursor, Windsurf, and Codex CLI: 76 MCP tools (-83.8% LITE mode), M0–M6 Command Brain, brain.db v4, 37 agents, 51 rules, 12 SKILL.md hubs, 13 standalone mcp/ folders, and 26 schema JSON files.
+
+## Links
+- Showcase (TR / EN): https://betasoftyazilim.github.io/mastersuite/
+- Repository: https://github.com/betasoftyazilim/mastersuite
+- Releases: https://github.com/betasoftyazilim/mastersuite/releases
+- Machine-readable site data: https://betasoftyazilim.github.io/mastersuite/data/site-data.json
+- License: MIT

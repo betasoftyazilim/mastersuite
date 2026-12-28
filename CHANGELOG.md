@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.78 — 2026-12-28
+- Updated .github/pages/assets/css/bootstrap.min.css, .github/pages/assets/css/site.css, .github/pages/assets/img/architecture-diagram.svg, .github/pages/assets/img/logo.svg, .github/pages/assets/img/og-cover.svg (+10 more)
+
 ## 3.2.77 — 2026-12-28
 - Updated .github/stats/clones-badge.json, .github/stats/total-downloads-badge.json, .github/stats/traffic.json, .github/workflows/traffic-counter.yml, README.md (+1 more)
 

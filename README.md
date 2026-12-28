@@ -10,6 +10,8 @@
 [![Total Clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/betasoftyazilim/mastersuite/main/.github/stats/clones-badge.json&style=flat)](https://github.com/betasoftyazilim/mastersuite/graphs/traffic)
 [![Total Installs](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/betasoftyazilim/mastersuite/main/.github/stats/total-downloads-badge.json&style=flat)](https://github.com/betasoftyazilim/mastersuite/releases)
 
+**Showcase & Schema Explorer (TR / EN):** [betasoftyazilim.github.io/mastersuite](https://betasoftyazilim.github.io/mastersuite/)
+
 **Verified:** 290 assertions, 0 failed, 0 skipped (Windows & Ubuntu CI)
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md), [Claude](tests/claudetest.md) & [ChatGPT](tests/chatgpttest.md) — AI review log: [Evaluations](tests/evaluations.md) (8.8/10 – 98/100)

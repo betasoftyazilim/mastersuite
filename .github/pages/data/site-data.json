@@ -1,0 +1,550 @@
+{
+  "generatedAt": "2026-12-28T05:25:07.506Z",
+  "version": "3.2.77",
+  "schemaVersion": "3.2.0",
+  "license": "MIT",
+  "repoUrl": "https://github.com/betasoftyazilim/mastersuite",
+  "releasesUrl": "https://github.com/betasoftyazilim/mastersuite/releases",
+  "pagesUrl": "https://betasoftyazilim.github.io/mastersuite/",
+  "counts": {
+    "mcpTools": 76,
+    "liteTools": 10,
+    "liteReductionPct": 83.8,
+    "agents": 37,
+    "rules": 51,
+    "skills": 12,
+    "mcpHubs": 13,
+    "schemaFiles": 26,
+    "orchestrationDomains": 19,
+    "domainSchemas": 21,
+    "ciAssertions": 290
+  },
+  "stats": {
+    "totalClones": 267,
+    "totalReleaseDownloads": 0,
+    "totalInstalls": 267,
+    "last14dClones": 267,
+    "last14dUniqueClones": 121,
+    "last14dViews": 158,
+    "last14dUniqueViews": 50,
+    "updatedAt": "2026-12-28T05:13:11.792Z"
+  },
+  "mcpHubs": [
+    "agent-browser",
+    "ast-grep",
+    "brave-search",
+    "cloudflare-aws",
+    "context7",
+    "database",
+    "github",
+    "obscura",
+    "openrouter",
+    "playwright-mcp",
+    "rea",
+    "repomix",
+    "slack-notion"
+  ],
+  "agentHubs": [
+    {
+      "hub": "code",
+      "count": 8,
+      "agents": [
+        "backend-developer",
+        "developer",
+        "dotnet-architect",
+        "frontend-developer",
+        "mobile-engineer",
+        "rust-engineer",
+        "security-expert",
+        "seo-expert"
+      ]
+    },
+    {
+      "hub": "content",
+      "count": 4,
+      "agents": [
+        "content-manager",
+        "content-strategist",
+        "content-writer",
+        "writer"
+      ]
+    },
+    {
+      "hub": "design",
+      "count": 6,
+      "agents": [
+        "application-designer",
+        "graphic-designer",
+        "product-designer",
+        "software-designer",
+        "ui-ux-designer",
+        "ui-ux-reviewer"
+      ]
+    },
+    {
+      "hub": "devops",
+      "count": 5,
+      "agents": [
+        "architecture-reviewer",
+        "devops-engineer",
+        "observability-engineer",
+        "performance-engineer",
+        "release-engineer"
+      ]
+    },
+    {
+      "hub": "project-manager",
+      "count": 6,
+      "agents": [
+        "product-researcher",
+        "project-manager",
+        "skill-manager",
+        "software-project-manager",
+        "technical-project-manager",
+        "web-project-manager"
+      ]
+    },
+    {
+      "hub": "qa",
+      "count": 8,
+      "agents": [
+        "polyglot-code-reviewer",
+        "qa-engineer",
+        "reliability-reviewer",
+        "seo-auditor",
+        "software-tester",
+        "ui-tester",
+        "ux-researcher",
+        "zero-error-verifier"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "ai-reliability",
+      "title": "ai-reliability",
+      "group": "qa",
+      "schemaFile": "schema/domains/ai-reliability.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 1,
+      "rules": [
+        "rules/qa/ai-reliability.md"
+      ],
+      "summary": "Evidence-first reasoning, uncertainty calibration, least privilege and prompt-injection resistance.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "architecture",
+      "title": "architecture",
+      "group": "devops",
+      "schemaFile": "schema/domains/architecture.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 1,
+      "rules": [
+        "rules/devops/architecture.md"
+      ],
+      "summary": "Dependency direction, layer boundaries, circular dependency detection and executable architecture rules.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "backend",
+      "title": "backend",
+      "group": "code",
+      "schemaFile": "schema/domains/backend.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".sql"
+      ],
+      "rulesCount": 4,
+      "toolsCount": 5,
+      "rules": [
+        "rules/code/backend.md",
+        "rules/code/rest.md",
+        "rules/code/graphql.md",
+        "rules/code/supply-chain.md"
+      ],
+      "summary": "REST/IPC contracts, 3NF databases, DBA, application security.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "content",
+      "title": "content",
+      "group": "pm-content",
+      "schemaFile": "schema/domains/content.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 1,
+      "rules": [
+        "rules/core.md"
+      ],
+      "summary": "Unified Content & Documentation Hub: SEO/E-E-A-T copywriting, technical documentation (OpenAPI, README, CHANGELOG), and anti-AI-slop editorial hygiene.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "design",
+      "title": "design",
+      "group": "design",
+      "schemaFile": "schema/domains/design.json",
+      "inOrchestration": false,
+      "extensions": [],
+      "rulesCount": 0,
+      "toolsCount": 0,
+      "rules": [],
+      "summary": "Görsel Tasarım, Estetik, UI/UX, Design Engineering ve Anti-Slop Estetik Yeteneği (Anthropic, UI/UX Pro Max, Taste Skill, Vercel, Emil Kowalski, Bencium UX).",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "devops",
+      "title": "devops",
+      "group": "devops",
+      "schemaFile": "schema/domains/devops.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".dockerfile",
+        ".yml",
+        ".yaml",
+        ".conf"
+      ],
+      "rulesCount": 7,
+      "toolsCount": 3,
+      "rules": [
+        "rules/devops/devops.md",
+        "rules/devops/docker.md",
+        "rules/devops/kubernetes.md",
+        "rules/devops/terraform.md",
+        "rules/devops/aws.md"
+      ],
+      "summary": "Containers, Apache/Nginx, SSL/TLS, CI/CD, zero-downtime deployment.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "html",
+      "title": "html",
+      "group": "code",
+      "schemaFile": "schema/domains/html.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".html",
+        ".htm",
+        ".css",
+        ".scss",
+        ".svelte",
+        ".vue",
+        ".twig",
+        ".blade.php"
+      ],
+      "rulesCount": 4,
+      "toolsCount": 6,
+      "rules": [
+        "rules/code/html.md",
+        "rules/code/seo.md",
+        "rules/design/design.md",
+        "rules/code/html-templates.md"
+      ],
+      "summary": "HTML, Bootstrap 5.3, Alpine.js, WCAG 2.2 AA, SEO Engine V3.0, Schema.org.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "mobile",
+      "title": "mobile",
+      "group": "code",
+      "schemaFile": "schema/domains/mobile.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".kt",
+        ".kts",
+        ".swift",
+        ".gradle"
+      ],
+      "rulesCount": 1,
+      "toolsCount": 4,
+      "rules": [
+        "rules/code/mobile.md"
+      ],
+      "summary": "Android APK/AAB (Kotlin, Compose), iOS SwiftUI, mobile Core Web Vitals.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "net",
+      "title": "net",
+      "group": "code",
+      "schemaFile": "schema/domains/net.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".cs",
+        ".csproj",
+        ".sln",
+        ".xaml",
+        ".razor"
+      ],
+      "rulesCount": 1,
+      "toolsCount": 5,
+      "rules": [
+        "rules/code/net.md"
+      ],
+      "summary": ".NET 9/10, C# 12-14, WPF/XAML, EF Core (SQLite + SQL Server).",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "observability",
+      "title": "observability",
+      "group": "devops",
+      "schemaFile": "schema/domains/observability.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 2,
+      "rules": [
+        "rules/devops/observability.md"
+      ],
+      "summary": "Structured logs, telemetry context, health signals, redaction and SLO evidence.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "performance",
+      "title": "performance",
+      "group": "devops",
+      "schemaFile": "schema/domains/performance.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 2,
+      "rules": [
+        "rules/devops/performance.md"
+      ],
+      "summary": "Numeric performance budgets, authorized load-test assets and measured regressions.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "php",
+      "title": "php",
+      "group": "code",
+      "schemaFile": "schema/domains/php.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".php"
+      ],
+      "rulesCount": 3,
+      "toolsCount": 5,
+      "rules": [
+        "rules/code/php.md",
+        "rules/code/laravel.md",
+        "rules/code/security.md"
+      ],
+      "summary": "PHP 8.3/8.4 backend: strict typing, mini-MVC, PDO, OWASP, two-stage verification.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "polyglot",
+      "title": "polyglot",
+      "group": "code",
+      "schemaFile": "schema/domains/polyglot.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".cpp",
+        ".cc",
+        ".cxx",
+        ".h",
+        ".hpp",
+        ".go",
+        ".java"
+      ],
+      "rulesCount": 4,
+      "toolsCount": 4,
+      "rules": [
+        "rules/code/polyglot.md",
+        "rules/code/rails.md",
+        "rules/code/clean-code.md",
+        "rules/code/solid.md"
+      ],
+      "summary": "C++, Go, Java, Rust correctness, memory safety and concurrency.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "project-manager",
+      "title": "project-manager",
+      "group": "pm-content",
+      "schemaFile": "schema/domains/project-manager.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 4,
+      "toolsCount": 1,
+      "rules": [
+        "rules/project-manager/system.md",
+        "rules/project-manager/discovery.md",
+        "rules/project-manager/context-handoff.md",
+        "rules/project-manager/sdd.md"
+      ],
+      "summary": "Planning, task slicing, quality gates, handoff.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "python",
+      "title": "python",
+      "group": "code",
+      "schemaFile": "schema/domains/python.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".py",
+        ".pyi"
+      ],
+      "rulesCount": 2,
+      "toolsCount": 2,
+      "rules": [
+        "rules/code/python.md",
+        "rules/code/django.md"
+      ],
+      "summary": "Python 3.12+: strict typing, PEP 8, ruff, pytest.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "qa",
+      "title": "qa",
+      "group": "qa",
+      "schemaFile": "schema/domains/qa.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".test.ts",
+        ".spec.ts",
+        ".test.js",
+        ".spec.js",
+        "test_*.py",
+        "*_test.py",
+        "*Test.php",
+        "*_test.go"
+      ],
+      "rulesCount": 6,
+      "toolsCount": 5,
+      "rules": [
+        "rules/qa/qa.md",
+        "rules/qa/jest.md",
+        "rules/qa/cypress.md",
+        "rules/qa/playwright.md",
+        "rules/qa/pytest.md"
+      ],
+      "summary": "QA, verification and engineering discipline.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "release",
+      "title": "release",
+      "group": "devops",
+      "schemaFile": "schema/domains/release.json",
+      "inOrchestration": true,
+      "extensions": [],
+      "rulesCount": 1,
+      "toolsCount": 3,
+      "rules": [
+        "rules/devops/release.md"
+      ],
+      "summary": "Release readiness, package integrity, SBOM/provenance, dependency risk and rollback evidence.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "rust",
+      "title": "rust",
+      "group": "code",
+      "schemaFile": "schema/domains/rust.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".rs"
+      ],
+      "rulesCount": 1,
+      "toolsCount": 4,
+      "rules": [
+        "rules/code/rust.md"
+      ],
+      "summary": "Rust: ownership/async/unsafe discipline, clippy policy, review, porting, server and CLI domains.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "seo",
+      "title": "seo",
+      "group": "qa",
+      "schemaFile": "schema/domains/seo.json",
+      "inOrchestration": false,
+      "extensions": [],
+      "rulesCount": 0,
+      "toolsCount": 0,
+      "rules": [],
+      "summary": "Enterprise Technical SEO, Core Web Vitals, Schema.org JSON-LD, Robots/Sitemap, Log Crawl Budget, SERP Domination, Fast Ping, Featured Snippet Bait, Low-Hanging Fruits, Entity Graph",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "typescript",
+      "title": "typescript",
+      "group": "code",
+      "schemaFile": "schema/domains/typescript.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs"
+      ],
+      "rulesCount": 5,
+      "toolsCount": 2,
+      "rules": [
+        "rules/code/typescript.md",
+        "rules/code/react.md",
+        "rules/code/nextjs.md",
+        "rules/code/vue.md",
+        "rules/code/angular.md"
+      ],
+      "summary": "TypeScript/Node.js: strict mode, zero any, Vitest/Jest.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    },
+    {
+      "id": "ui-ux",
+      "title": "ui-ux",
+      "group": "design",
+      "schemaFile": "schema/domains/ui-ux.json",
+      "inOrchestration": true,
+      "extensions": [
+        ".html",
+        ".htm",
+        ".css",
+        ".scss",
+        ".xaml",
+        ".xml",
+        ".kt",
+        ".kts"
+      ],
+      "rulesCount": 1,
+      "toolsCount": 4,
+      "rules": [
+        "rules/design/ui-ux.md"
+      ],
+      "summary": "Cross-platform design-system, usability and accessibility quality for Web, XAML/WPF and mobile interfaces.",
+      "gatesCount": 0,
+      "checklistsCount": 0
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://betasoftyazilim.github.io/mastersuite/sitemap.xml
