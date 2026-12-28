@@ -1,6 +1,5 @@
 # Master Suite — Minimum-Token Engineering, UI/UX, SEO & Security Plugin
 
-[![Listed on Best MCP](https://bestmcp.it/badge/listed.svg)](https://bestmcp.it/?utm_source=badge&utm_medium=site&utm_campaign=badge)
 [![Master Suite CI](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml/badge.svg)](https://github.com/betasoftyazilim/mastersuite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/betasoftyazilim/mastersuite?style=flat)](https://github.com/betasoftyazilim/mastersuite/stargazers)
