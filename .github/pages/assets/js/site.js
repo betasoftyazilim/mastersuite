@@ -3,7 +3,6 @@
 (() => {
   const WORKBENCH_SCENARIOS = {
     php: {
-      label: 'PHP + OWASP',
       intent: 'fix / security-audit',
       domain: 'php + backend',
       schema: 'schema/domains/php.json',
@@ -13,7 +12,6 @@
       budget: 'M0: lean (2,140 chars loaded)',
     },
     html: {
-      label: 'HTML5 + SEO',
       intent: 'build / web-ui',
       domain: 'html + ui-ux',
       schema: 'schema/domains/html.json',
@@ -23,7 +21,6 @@
       budget: 'M0: normal (2,680 chars loaded)',
     },
     rust: {
-      label: 'Rust + FFI',
       intent: 'build / systems',
       domain: 'rust + architecture',
       schema: 'schema/domains/rust.json',
@@ -33,7 +30,6 @@
       budget: 'M0: normal (1,920 chars loaded)',
     },
     wpf: {
-      label: 'C# + WPF',
       intent: 'fix / desktop-ui',
       domain: 'net + ui-ux',
       schema: 'schema/domains/net.json',
@@ -46,7 +42,6 @@
 
   const MOTORS = {
     M0: {
-      code: 'M0',
       file: 'tools/brain/m0-token-handoff/rollover.js',
       gate: '60% / 75% / 90% rollover',
       proof: 'budget.mode=lean | auto-archive=active | max=4000 chars',
@@ -54,7 +49,6 @@
       en: { name: 'Token Gate', title: 'M0 · Token Budget Gate & Context Rollover', desc: 'Measures task complexity and context usage; selects Fast, Lean, or Brake modes and archives summaries at threshold limits.' },
     },
     M1: {
-      code: 'M1',
       file: 'tools/brain/m1-router/index.js',
       gate: '19 domain intent routing',
       proof: 'route_task -> domains=php [ext] | single rule card loaded',
@@ -62,7 +56,6 @@
       en: { name: 'Router', title: 'M1 · Intent & File-Aware Router', desc: 'Reads file extensions, paths, and intent via route_task to dispatch one exact rule and agent card across 19 domains.' },
     },
     M2: {
-      code: 'M2',
       file: 'tools/brain/m2-hook-arch/host_sync.js',
       gate: 'PreToolUse secret deny (exit 0)',
       proof: 'dual-protocol hook.js | call_mcp_tool normalized | skills.json 12/12',
@@ -70,7 +63,6 @@
       en: { name: 'Hook & Shield', title: 'M2 · Dual-Protocol Hooks & Host Update Shield', desc: 'Runs BOM stripping, secret blocking, syntax checks (incl. call_mcp_tool), and non-destructive host config repair.' },
     },
     M3: {
-      code: 'M3',
       file: 'tools/brain/m3-memory/brain_db.js',
       gate: '21 tables + 4 FTS5 indexes',
       proof: 'brain.db v4 | project-first recall | jaccard dedup',
@@ -78,7 +70,6 @@
       en: { name: 'brain.db v4', title: 'M3 · Persistent SQLite Memory (brain.db v4)', desc: 'Stores project-first lessons, directives, error fingerprints, file hotspots, and verification runs indexed with FTS5.' },
     },
     M4: {
-      code: 'M4',
       file: 'tools/brain/m4-evolve/skill_index.js',
       gate: 'brain_gap queue + approval',
       proof: 'inverted skill index | zero duplicate queue entries',
@@ -86,7 +77,6 @@
       en: { name: 'Evolution', title: 'M4 · Self-Evolution & Skill Index', desc: 'Checks the local inverted skill index for gaps and queues evidence-backed upgrades without duplicating entries.' },
     },
     M5: {
-      code: 'M5',
       file: 'tools/brain/m5-hygiene/resolve_conflict.js',
       gate: 'stale archive + conflict flag',
       proof: 'dry-run safe | preserves unresolved conflicts for review',
@@ -94,7 +84,6 @@
       en: { name: 'Hygiene', title: 'M5 · Memory Hygiene & Conflict Resolver', desc: 'Archives stale records, merges near-duplicates, and preserves conflicting fixes for explicit review.' },
     },
     M6: {
-      code: 'M6',
       file: 'tools/brain/m6-observability/result_gate.js',
       gate: 'proof-first closure gate',
       proof: 'schema_feed.js | roi_report.js | FAIL=0 required',
@@ -102,6 +91,8 @@
       en: { name: 'Proof Gate', title: 'M6 · Observability & Closure Gate', desc: 'Blocks completion without literal command output and reports ROI and verification history from real records.' },
     },
   };
+
+  const MOTOR_ORDER = Object.keys(MOTORS);
 
   const MCP_DESCS = {
     'agent-browser': { tr: 'Otonom tarayıcı snapshot ve smoke testi', en: 'Autonomous browser snapshots and smoke tests' },
@@ -128,8 +119,16 @@
       navArchitecture: 'Mimari',
       navInstall: 'Kurulum',
       navFaq: 'SSS',
+      cmdBtnLabel: 'Ara',
+      cmdModalTitle: 'Komut Paleti',
+      cmdPlaceholder: 'Şema, motor (M0–M6), MCP veya bölüm ara...',
+      cmdEmpty: 'Eşleşen sonuç bulunamadı.',
       openMenuLabel: 'Gezinme menüsünü aç',
       closeMenuLabel: 'Menüyü kapat',
+      toLightLabel: 'Gündüz moduna geç',
+      toDarkLabel: 'Gece moduna geç',
+      themeShortLight: 'Gündüz',
+      themeShortDark: 'Gece',
       heroKicker: 'Açık Kaynak Mühendislik Eklentisi · MIT',
       heroTitle: 'Minimum-Token AI Mühendislik Altyapısı',
       heroLead: '76 MCP aracı, M0–M6 Command Brain, 37 uzman ajan ve 26 şema dosyasıyla tek depoda doğrulanmış kodlama, güvenlik ve SEO disiplini.',
@@ -155,9 +154,12 @@
       kpiBrainSub: 'M0–M6 brain ve hook regresyon testi',
       kpiInstallsSub: 'Birikimli klon + release arşiv toplamı',
       kpiRulesSub: 'Dinamik kural ve SKILL.md hubı',
+      coverCap: 'Katmanlı modüler mimari: tek doğruluk kaynağı şema katmanı ve GPU hızlandırmalı geliştirici arayüzü.',
       brainKicker: 'Yedi Motorlu Mimari',
       brainTitle: 'M0–M6 Command Brain İnceleyici',
-      brainLead: 'Her motorun gerçek kaynak dosyasını, kalite kapısını ve çalışma kanıtını incelemek için bir aşama seçin.',
+      brainLead: 'Her motorun gerçek kaynak dosyasını, kalite kapısını ve çalışma kanıtını incelemek için bir aşama seçin veya otomatik akışı başlatın.',
+      autoPlayStart: 'Oynat',
+      autoPlayStop: 'Duraklat',
       motorFileLbl: 'Kaynak Dosya',
       motorGateLbl: 'Koruma Kapısı',
       motorProofLbl: 'Kanıt Çıktısı',
@@ -222,8 +224,16 @@
       navArchitecture: 'Architecture',
       navInstall: 'Install',
       navFaq: 'FAQ',
+      cmdBtnLabel: 'Search',
+      cmdModalTitle: 'Command Palette',
+      cmdPlaceholder: 'Search schemas, engines (M0–M6), MCP hubs or sections...',
+      cmdEmpty: 'No matching results.',
       openMenuLabel: 'Open navigation menu',
       closeMenuLabel: 'Close menu',
+      toLightLabel: 'Switch to light mode',
+      toDarkLabel: 'Switch to dark mode',
+      themeShortLight: 'Light',
+      themeShortDark: 'Dark',
       heroKicker: 'Open Source Engineering Plugin · MIT',
       heroTitle: 'Minimum-Token AI Engineering Infrastructure',
       heroLead: '76 MCP tools, M0–M6 Command Brain, 37 specialized agents, and 26 schema files delivering verified coding, security, and SEO discipline.',
@@ -249,9 +259,12 @@
       kpiBrainSub: 'M0–M6 brain and hook regression tests',
       kpiInstallsSub: 'Cumulative clones + release archives',
       kpiRulesSub: 'Dynamic rules and SKILL.md hubs',
+      coverCap: 'Layered modular architecture: single-source schema layer and precision developer interface.',
       brainKicker: 'Seven-Engine Architecture',
       brainTitle: 'M0–M6 Command Brain Inspector',
-      brainLead: 'Select any stage to inspect its real source file, guard gate, and literal proof signal.',
+      brainLead: 'Select any stage to inspect its real source file, guard gate, and proof output, or run autoplay.',
+      autoPlayStart: 'Play',
+      autoPlayStop: 'Pause',
       motorFileLbl: 'Source File',
       motorGateLbl: 'Guard Gate',
       motorProofLbl: 'Proof Output',
@@ -311,11 +324,14 @@
   };
 
   let currentLang = 'tr';
+  let currentTheme = 'dark';
   let activeScenario = 'php';
   let activeMotor = 'M0';
   let activeGroup = 'all';
   let selectedDomainId = 'php';
   let siteData = null;
+  let motorTimer = null;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function detectInitialLang() {
     try {
@@ -325,6 +341,14 @@
       if (s === 'en' || s === 'tr') return s;
     } catch { /* ignore */ }
     return 'tr';
+  }
+
+  function detectInitialTheme() {
+    try {
+      const s = window.localStorage.getItem('ms_theme');
+      if (s === 'light' || s === 'dark') return s;
+    } catch { /* ignore */ }
+    return 'dark';
   }
 
   function lookup(key) {
@@ -355,7 +379,34 @@
     return n;
   }
 
-  function renderWorkbench(key) {
+  function flashPanel(id) {
+    if (reducedMotion) return;
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.classList.remove('ms-flash');
+    void node.offsetWidth;
+    node.classList.add('ms-flash');
+  }
+
+  function applyTheme(theme, persist = true) {
+    currentTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f6f8fb' : '#090b10');
+    if (persist) {
+      try { window.localStorage.setItem('ms_theme', currentTheme); } catch { /* ignore */ }
+    }
+    const labelKey = currentTheme === 'dark' ? 'toLightLabel' : 'toDarkLabel';
+    const shortKey = currentTheme === 'dark' ? 'themeShortLight' : 'themeShortDark';
+    document.querySelectorAll('button[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', currentTheme === 'light' ? 'true' : 'false');
+      btn.setAttribute('aria-label', t(labelKey));
+      const txt = btn.querySelector('.ms-theme-text');
+      if (txt) txt.textContent = t(shortKey);
+    });
+  }
+
+  function renderWorkbench(key, animate = false) {
     activeScenario = WORKBENCH_SCENARIOS[key] ? key : 'php';
     const sc = WORKBENCH_SCENARIOS[activeScenario];
     document.querySelectorAll('button[data-scenario]').forEach((btn) => {
@@ -370,9 +421,10 @@
     setText('wbAgents', sc.agents);
     setText('wbGates', sc.gates);
     setText('wbBudget', sc.budget);
+    if (animate) flashPanel('workbenchPanel');
   }
 
-  function renderMotor(code) {
+  function renderMotor(code, animate = false) {
     activeMotor = MOTORS[code] ? code : 'M0';
     const m = MOTORS[activeMotor];
     const loc = m[currentLang] || m.tr;
@@ -389,6 +441,36 @@
     setText('motorDetailFile', m.file);
     setText('motorDetailGate', m.gate);
     setText('motorDetailProof', m.proof);
+    if (animate) flashPanel('motorDetailPanel');
+  }
+
+  function updateAutoplayBtn() {
+    document.querySelectorAll('button[data-motor-autoplay]').forEach((btn) => {
+      const playing = motorTimer !== null;
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      btn.textContent = t(playing ? 'autoPlayStop' : 'autoPlayStart');
+    });
+  }
+
+  function stopMotorAutoplay() {
+    if (motorTimer !== null) {
+      window.clearInterval(motorTimer);
+      motorTimer = null;
+    }
+    updateAutoplayBtn();
+  }
+
+  function toggleMotorAutoplay() {
+    if (motorTimer !== null) {
+      stopMotorAutoplay();
+      return;
+    }
+    motorTimer = window.setInterval(() => {
+      const idx = MOTOR_ORDER.indexOf(activeMotor);
+      const next = MOTOR_ORDER[(idx + 1) % MOTOR_ORDER.length];
+      renderMotor(next, true);
+    }, 2600);
+    updateAutoplayBtn();
   }
 
   function renderMcpAndAgents() {
@@ -396,27 +478,30 @@
     const mcpBox = document.getElementById('mcpList');
     if (mcpBox && Array.isArray(siteData.mcpHubs)) {
       mcpBox.textContent = '';
-      for (const name of siteData.mcpHubs) {
-        const row = el('div', 'ms-mcp-row d-flex flex-wrap justify-content-between align-items-baseline gap-2');
-        row.appendChild(el('code', 'ms-chip-dark', `${name}/`));
+      siteData.mcpHubs.forEach((name, idx) => {
+        const row = el('div', 'ms-mcp-row');
+        row.appendChild(el('span', 'ms-mcp-idx ms-num', String(idx + 1).padStart(2, '0')));
+        row.appendChild(el('code', 'ms-chip', `${name}/`));
         const d = MCP_DESCS[name];
-        row.appendChild(el('span', 'small ms-muted-dark', d ? (d[currentLang] || d.tr) : name));
+        row.appendChild(el('span', 'small ms-muted text-end', d ? (d[currentLang] || d.tr) : name));
         mcpBox.appendChild(row);
-      }
+      });
     }
     const agentsBox = document.getElementById('agentHubsGrid');
     if (agentsBox && Array.isArray(siteData.agentHubs)) {
       agentsBox.textContent = '';
       for (const hub of siteData.agentHubs) {
-        const row = el('div', 'ms-agent-row');
+        const col = el('div', 'col-12 col-md-6');
+        const card = el('article', `ms-hub-card ms-hub-${hub.hub}`);
         const head = el('div', 'd-flex align-items-center justify-content-between mb-2');
-        head.appendChild(el('h4', 'h6 fw-bold mb-0 ms-mono text-white', `${hub.hub}/`));
-        head.appendChild(el('span', 'ms-chip-dark ms-num', String(hub.count)));
-        row.appendChild(head);
+        head.appendChild(el('h4', 'h6 fw-bold mb-0 ms-mono', `${hub.hub}/`));
+        head.appendChild(el('span', 'ms-chip-accent ms-num', String(hub.count)));
+        card.appendChild(head);
         const list = el('div', 'd-flex flex-wrap gap-1');
-        for (const a of hub.agents) list.appendChild(el('span', 'ms-chip-dark', a));
-        row.appendChild(list);
-        agentsBox.appendChild(row);
+        for (const a of hub.agents) list.appendChild(el('span', 'ms-chip', a));
+        card.appendChild(list);
+        col.appendChild(card);
+        agentsBox.appendChild(col);
       }
     }
   }
@@ -426,25 +511,26 @@
     setText('detailTitle', domain.title);
     setText('detailSummary', domain.summary);
     setText('detailFile', domain.schemaFile);
+    setText('ideActiveTab', domain.schemaFile);
     setText('detailCountBadge', `${domain.rulesCount} rules / ${domain.toolsCount} tools`);
 
     const extBox = document.getElementById('detailExts');
     if (extBox) {
       extBox.textContent = '';
       const exts = Array.isArray(domain.extensions) && domain.extensions.length ? domain.extensions : ['—'];
-      for (const x of exts) extBox.appendChild(el('span', 'ms-chip-light', x));
+      for (const x of exts) extBox.appendChild(el('span', 'ms-chip', x));
     }
     const rulesBox = document.getElementById('detailRules');
     if (rulesBox) {
       rulesBox.textContent = '';
       const rules = Array.isArray(domain.rules) && domain.rules.length ? domain.rules : ['—'];
-      for (const r of rules) rulesBox.appendChild(el('span', 'ms-chip-ok', r));
+      for (const r of rules) rulesBox.appendChild(el('span', 'ms-chip-accent', r));
     }
     const toolsBox = document.getElementById('detailTools');
     if (toolsBox) {
       toolsBox.textContent = '';
       const tools = Array.isArray(domain.tools) && domain.tools.length ? domain.tools : ['—'];
-      for (const tl of tools) toolsBox.appendChild(el('span', 'ms-chip-light', tl));
+      for (const tl of tools) toolsBox.appendChild(el('span', 'ms-chip', tl));
     }
     const jsonPre = document.getElementById('detailJson');
     if (jsonPre) {
@@ -477,7 +563,7 @@
     if (countEl) countEl.textContent = `${filtered.length} / ${siteData.domains.length}`;
 
     if (!filtered.length) {
-      listBox.appendChild(el('p', 'small text-muted p-3 mb-0', t('detailEmpty')));
+      listBox.appendChild(el('p', 'small ms-muted p-3 mb-0', t('detailEmpty')));
       return;
     }
 
@@ -488,16 +574,15 @@
     for (const d of filtered) {
       const btn = el('button', 'ms-schema-item');
       btn.type = 'button';
-      const isActive = d.id === selectedDomainId;
-      if (isActive) {
+      if (d.id === selectedDomainId) {
         btn.classList.add('is-active');
         btn.setAttribute('aria-current', 'true');
       }
       const left = el('div', 'min-w-0');
       left.appendChild(el('div', 'fw-semibold small text-truncate', d.title));
-      left.appendChild(el('div', 'ms-mono small text-muted text-truncate', d.schemaFile));
+      left.appendChild(el('div', 'ms-mono small ms-muted text-truncate', d.schemaFile));
       btn.appendChild(left);
-      btn.appendChild(el('span', 'ms-chip-light ms-num flex-shrink-0', d.id));
+      btn.appendChild(el('span', 'ms-chip ms-num flex-shrink-0', d.id));
       btn.addEventListener('click', () => {
         selectedDomainId = d.id;
         renderSchemaExplorer();
@@ -532,22 +617,149 @@
     document.querySelectorAll('button[data-lang]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
     });
-    renderMotor(activeMotor);
+    applyTheme(currentTheme, false);
+    updateAutoplayBtn();
+    renderMotor(activeMotor, false);
     renderMcpAndAgents();
     renderSchemaExplorer();
+    renderCmdResults();
+  }
+
+  function animateNumber(id, target) {
+    const node = document.getElementById(id);
+    const end = Number(target);
+    if (!node || !Number.isFinite(end)) return;
+    if (reducedMotion || end === 0) {
+      node.textContent = String(end);
+      return;
+    }
+    const start = performance.now();
+    const duration = 650;
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      node.textContent = String(Math.round(end * eased));
+      if (progress < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
   }
 
   function renderMetrics(data) {
     if (!data) return;
     const c = data.counts || {};
     const s = data.stats || {};
-    setText('wbVersion', `v${data.version || '3.2.78'}`);
-    setText('wbClones', String(s.totalClones ?? 267));
+    setText('wbVersion', `v${data.version || '3.2.80'}`);
+    animateNumber('wbClones', s.totalClones ?? 267);
     setText('wbReleases', String(s.totalReleaseDownloads ?? 0));
-    setText('kpiInstalls', String(s.totalInstalls ?? 267));
+    animateNumber('kpiInstalls', s.totalInstalls ?? 267);
     setText('kpiRulesSkills', `${c.rules || 51} / ${c.skills || 12}`);
-    setText('footerVersion', `v${data.version || '3.2.78'}`);
+    setText('footerVersion', `v${data.version || '3.2.80'}`);
     setText('footerSchemaVer', `schema v${data.schemaVersion || '3.2.0'}`);
+  }
+
+  function buildCmdItems() {
+    const items = [
+      { type: 'section', title: t('navBrain'), meta: '#beyin', target: '#beyin' },
+      { type: 'section', title: t('navSchema'), meta: '#schema', target: '#schema' },
+      { type: 'section', title: t('navArchitecture'), meta: '#mimari', target: '#mimari' },
+      { type: 'section', title: t('navInstall'), meta: '#kurulum', target: '#kurulum' },
+      { type: 'section', title: t('navFaq'), meta: '#sss', target: '#sss' },
+    ];
+    for (const code of MOTOR_ORDER) {
+      const loc = MOTORS[code][currentLang] || MOTORS[code].tr;
+      items.push({ type: 'motor', code, title: loc.title, meta: MOTORS[code].file, target: '#beyin' });
+    }
+    if (siteData && Array.isArray(siteData.domains)) {
+      for (const d of siteData.domains) {
+        items.push({ type: 'schema', id: d.id, title: d.title, meta: d.schemaFile, target: '#schema' });
+      }
+    }
+    if (siteData && Array.isArray(siteData.mcpHubs)) {
+      for (const name of siteData.mcpHubs) {
+        const d = MCP_DESCS[name];
+        items.push({ type: 'mcp', title: `mcp/${name}/`, meta: d ? (d[currentLang] || d.tr) : name, target: '#mimari' });
+      }
+    }
+    return items;
+  }
+
+  function renderCmdResults() {
+    const box = document.getElementById('cmdResults');
+    if (!box) return;
+    const input = document.getElementById('cmdSearch');
+    const q = input ? input.value.trim().toLocaleLowerCase('en-US') : '';
+    const all = buildCmdItems();
+    const hits = all.filter((it) => !q || `${it.type} ${it.title} ${it.meta}`.toLocaleLowerCase('en-US').includes(q)).slice(0, 18);
+
+    box.textContent = '';
+    if (!hits.length) {
+      box.appendChild(el('p', 'small ms-muted p-3 mb-0', t('cmdEmpty')));
+      return;
+    }
+
+    for (const it of hits) {
+      const btn = el('button', 'ms-cmd-item');
+      btn.type = 'button';
+      const left = el('div', 'min-w-0');
+      left.appendChild(el('div', 'fw-semibold small text-truncate', it.title));
+      left.appendChild(el('div', 'ms-mono small ms-muted text-truncate', it.meta));
+      btn.appendChild(left);
+      btn.appendChild(el('span', 'ms-chip flex-shrink-0', it.type));
+      btn.addEventListener('click', () => {
+        const modalEl = document.getElementById('cmdModal');
+        if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+          const inst = window.bootstrap.Modal.getInstance(modalEl);
+          if (inst) inst.hide();
+        }
+        if (it.type === 'motor' && it.code) {
+          stopMotorAutoplay();
+          renderMotor(it.code, true);
+        } else if (it.type === 'schema' && it.id) {
+          activeGroup = 'all';
+          selectedDomainId = it.id;
+          document.querySelectorAll('button[data-group]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-group') === 'all'));
+          renderSchemaExplorer();
+        }
+        const target = document.querySelector(it.target);
+        if (target) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      box.appendChild(btn);
+    }
+  }
+
+  function initRevealAndScrollProgress() {
+    document.documentElement.classList.add('ms-js');
+    const reveals = [...document.querySelectorAll('[data-reveal]')];
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach((n) => n.classList.add('is-visible'));
+    } else {
+      reveals.forEach((n) => n.classList.add('ms-reveal-pending'));
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('ms-reveal-pending');
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12 });
+      reveals.forEach((n) => io.observe(n));
+    }
+
+    const bar = document.getElementById('scrollProgressBar');
+    const topBtn = document.getElementById('scrollTopBtn');
+    const updateScroll = () => {
+      const y = window.scrollY;
+      if (topBtn) topBtn.classList.toggle('is-visible', y > 240);
+      if (bar) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / docH));
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+    if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
   }
 
   async function refreshLiveStats() {
@@ -570,7 +782,7 @@
         if (typeof tr.totalReleaseDownloads === 'number') setText('wbReleases', String(tr.totalReleaseDownloads));
         if (typeof tr.totalInstalls === 'number') setText('kpiInstalls', String(tr.totalInstalls));
       }
-    } catch { /* keep local snapshot */ }
+    } catch { /* keep snapshot */ }
   }
 
   async function loadSiteData() {
@@ -586,6 +798,7 @@
       renderMetrics(siteData);
       renderMcpAndAgents();
       renderSchemaExplorer();
+      renderCmdResults();
     } catch { /* keep static fallback */ }
   }
 
@@ -593,11 +806,20 @@
     document.querySelectorAll('button[data-lang]').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang') || 'tr', true));
     });
+    document.querySelectorAll('button[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true));
+    });
     document.querySelectorAll('button[data-scenario]').forEach((btn) => {
-      btn.addEventListener('click', () => renderWorkbench(btn.getAttribute('data-scenario') || 'php'));
+      btn.addEventListener('click', () => renderWorkbench(btn.getAttribute('data-scenario') || 'php', true));
     });
     document.querySelectorAll('button[data-motor]').forEach((btn) => {
-      btn.addEventListener('click', () => renderMotor(btn.getAttribute('data-motor') || 'M0'));
+      btn.addEventListener('click', () => {
+        stopMotorAutoplay();
+        renderMotor(btn.getAttribute('data-motor') || 'M0', true);
+      });
+    });
+    document.querySelectorAll('button[data-motor-autoplay]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleMotorAutoplay());
     });
     const search = document.getElementById('schemaSearch');
     if (search) search.addEventListener('input', () => renderSchemaExplorer());
@@ -607,6 +829,24 @@
         document.querySelectorAll('button[data-group]').forEach((b) => b.classList.toggle('active', b === btn));
         renderSchemaExplorer();
       });
+    });
+
+    const cmdSearch = document.getElementById('cmdSearch');
+    if (cmdSearch) cmdSearch.addEventListener('input', () => renderCmdResults());
+    const cmdModal = document.getElementById('cmdModal');
+    if (cmdModal) {
+      cmdModal.addEventListener('shown.bs.modal', () => {
+        renderCmdResults();
+        if (cmdSearch) cmdSearch.focus();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal && window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(cmdModal).show();
+        }
+      }
     });
 
     const live = document.getElementById('copyLiveStatus');
@@ -625,19 +865,13 @@
         } catch { /* ignore */ }
       });
     });
-
-    const topBtn = document.getElementById('scrollTopBtn');
-    if (topBtn) {
-      const onScroll = () => topBtn.classList.toggle('is-visible', window.scrollY > 240);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
     wireControls();
-    renderWorkbench('php');
+    initRevealAndScrollProgress();
+    applyTheme(detectInitialTheme(), false);
+    renderWorkbench('php', false);
     applyLang(detectInitialLang(), false);
     await loadSiteData();
     refreshLiveStats();

@@ -178,7 +178,7 @@ function main() {
 
   const siteDataJson = JSON.stringify(siteData, null, 2) + '\n';
   const hash = crypto.createHash('sha256');
-  for (const rel of ['assets/css/site.css', 'assets/js/site.js', 'assets/img/architecture-diagram.svg']) {
+  for (const rel of ['assets/css/site.css', 'assets/js/site.js', 'assets/img/architecture-diagram.svg', 'assets/img/og-cover.png']) {
     const abs = path.join(PAGES_DIR, rel);
     if (fs.existsSync(abs)) hash.update(fs.readFileSync(abs));
   }
@@ -195,6 +195,7 @@ function main() {
       .replace(/assets\/css\/site\.css(?:\?v=[^"']+)?/g, `assets/css/site.css?v=${assetTag}`)
       .replace(/assets\/js\/site\.js(?:\?v=[^"']+)?/g, `assets/js/site.js?v=${assetTag}`)
       .replace(/assets\/img\/architecture-diagram\.svg(?:\?v=[^"']+)?/g, `assets/img/architecture-diagram.svg?v=${assetTag}`)
+      .replace(/assets\/img\/og-cover\.png(?:\?v=[^"']+)?/g, `assets/img/og-cover.png?v=${assetTag}`)
       .replace(/(<meta\s+name="ms-asset-version"\s+content=")[^"]*(")/i, `$1${assetTag}$2`)
       .replace(/("@type":\s*"SoftwareSourceCode"[\s\S]*?"version":\s*")[^"]*(")/, `$1${siteData.version}$2`);
     writeAtomic(indexPath, html);

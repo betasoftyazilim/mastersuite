@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.81 — 2026-12-28
+- Updated .github/pages/assets/css/site.css, .github/pages/assets/img/og-cover.png, .github/pages/assets/js/site.js, .github/pages/data/site-data.json, .github/pages/index.html (+1 more)
+
 ## 3.2.80 — 2026-12-28
 - Updated .github/pages/assets/css/site.css, .github/pages/assets/js/site.js, .github/pages/data/site-data.json, .github/pages/index.html, tools/build_pages_data.js
 
