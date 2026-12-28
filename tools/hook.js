@@ -73,8 +73,16 @@ function isAntigravityPayload(input) {
 
 function normalizeInput(input) {
   const isAgy = isAntigravityPayload(input);
-  const toolArgs = (input && input.toolCall && input.toolCall.args) || (input && input.tool_input) || {};
-  const toolName = String((input && input.toolCall && input.toolCall.name) || (input && input.tool_name) || '');
+  const rawArgs = (input && input.toolCall && input.toolCall.args) || (input && input.tool_input) || {};
+  const rawName = String((input && input.toolCall && input.toolCall.name) || (input && input.tool_name) || '');
+  let toolArgs = rawArgs;
+  let toolName = rawName;
+  if (rawName === 'call_mcp_tool' && rawArgs && typeof rawArgs === 'object') {
+    const mcpServer = String(rawArgs.ServerName || rawArgs.serverName || '').trim();
+    const mcpTool = String(rawArgs.ToolName || rawArgs.toolName || '').trim();
+    if (mcpTool) toolName = mcpServer ? `mcp__${mcpServer}__${mcpTool}` : mcpTool;
+    if (rawArgs.Arguments && typeof rawArgs.Arguments === 'object') toolArgs = rawArgs.Arguments;
+  }
   const sid = String((input && (input.conversationId || input.session_id)) || 'default');
   const cwd = (input && input.cwd)
     || (input && Array.isArray(input.workspacePaths) && input.workspacePaths[0])
@@ -760,6 +768,10 @@ const PRE_SECRET_PATTERNS = [
 
 function pre(input) {
   const norm = normalizeInput(input);
+  if (!norm.isWriteTool) {
+    if (norm.isAgy) process.stdout.write('{}');
+    return;
+  }
   const filePath = String(norm.filePath || '');
   const base = path.basename(filePath).toLowerCase();
   if (/\.test\.|\.spec\.|fixture|example|default/i.test(filePath)) {

@@ -1173,6 +1173,11 @@ test('AI Host Update Shield (host_sync.js): preserves userSettings/other hooks a
   const hooksFile = path.join(geminiCfg, 'hooks.json');
   fs.writeFileSync(hooksFile, JSON.stringify({ 'antigravity-manager-session-activity': otherHook }, null, 2), 'utf8');
 
+  const skillsFile = path.join(geminiCfg, 'skills.json');
+  const shadowCodePath = path.resolve(__dirname, '..', '..', 'skills', 'code').replace(/\\/g, '/');
+  const shadowDesignPath = path.resolve(__dirname, '..', '..', 'skills', 'design').replace(/\\/g, '/');
+  fs.writeFileSync(skillsFile, JSON.stringify({ entries: [{ path: '~/personal-skills' }, { path: shadowCodePath }, { path: shadowDesignPath }] }, null, 2), 'utf8');
+
   const mcpFile = path.join(geminiCfg, 'mcp_config.json');
   fs.writeFileSync(mcpFile, JSON.stringify({ mcpServers: { playwright: { command: 'playwright-mcp', args: ['--headless'] } } }, null, 2), 'utf8');
 
@@ -1189,8 +1194,21 @@ test('AI Host Update Shield (host_sync.js): preserves userSettings/other hooks a
   assert.strictEqual(r1.status, 'repaired');
   assert.ok(r1.repaired.includes('antigravity-hooks'));
   assert.ok(r1.repaired.includes('antigravity-mcp'));
+  assert.ok(r1.repaired.includes('antigravity-skills'));
   assert.ok(r1.repaired.includes('antigravity-plugin-enabled'));
   assert.ok(r1.repaired.includes('claude-plugin-enabled'));
+
+  const hooksAfter1 = JSON.parse(fs.readFileSync(hooksFile, 'utf8'));
+  assert.ok(hooksAfter1['master-suite'].PreToolUse[0].matcher.includes('call_mcp_tool'), 'PreToolUse matcher call_mcp_tool içermeli');
+  assert.ok(hooksAfter1['master-suite'].PostToolUse[0].matcher.includes('call_mcp_tool'), 'PostToolUse matcher call_mcp_tool içermeli');
+
+  const skillsAfter1 = JSON.parse(fs.readFileSync(skillsFile, 'utf8'));
+  assert.ok(skillsAfter1.entries.some((e) => e.path === '~/personal-skills'), 'kullanıcı skills.json girdisi korunmalı');
+  assert.ok(!skillsAfter1.entries.some((e) => String(e.path).replace(/\\/g, '/').endsWith('/skills/code')), '1. seviye skills/code gölge yolu temizlenmeli');
+  assert.ok(!skillsAfter1.entries.some((e) => String(e.path).replace(/\\/g, '/').endsWith('/skills/design')), '1. seviye skills/design gölge yolu temizlenmeli');
+  for (const rel of ['skills/code/html', 'skills/code/html/premium-web-art-director', 'skills/code/html/seo', 'skills/code/mobile', 'skills/design/hallmark', 'skills/design/ui-ux']) {
+    assert.ok(skillsAfter1.entries.some((e) => String(e.path).replace(/\\/g, '/').endsWith('/' + rel)), `${rel} skills.json içinde olmalı`);
+  }
 
   const cfgAfter1 = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
   assert.deepStrictEqual(cfgAfter1.userSettings, origUserSettings, 'userSettings korunmalı');
@@ -1331,4 +1349,89 @@ test('host_sync.js Codex TOML shield & Claude copy/cache sync preserves unrelate
   const entry = installedAfter.plugins['master-suite@local-marketplace'][0];
   assert.strictEqual(entry.version, res.pluginVersion);
   assert.ok(fs.existsSync(path.join(entry.installPath, 'tools', 'brain', 'index.js')), 'claude cache tools/brain/index.js içermeli');
+});
+
+test('hook.js Antigravity call_mcp_tool normalization: guards fs_write, skips non-write, loads rules on fs_read/fs_write', () => {
+  const { spawnSync } = require('node:child_process');
+  const hookScript = path.join(__dirname, '..', 'hook.js');
+  const mcpWork = path.join(tmpBase, 'agy-mcp-hook');
+  fs.mkdirSync(mcpWork, { recursive: true });
+  const phpFile = path.join(mcpWork, 'mcp_bom.php');
+  const csFile = path.join(mcpWork, 'Service.cs');
+  fs.writeFileSync(phpFile, Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from('<?php echo 1;\n')]));
+  fs.writeFileSync(csFile, 'public class Service {}\n', 'utf8');
+
+  const env = { ...process.env, MASTER_SUITE_AUTO_SYNC: '0', MASTER_SUITE_AUTO_UPDATE: '0', MASTER_SUITE_HOME: path.join(tmpBase, 'agy-mcp-ms') };
+  const sid = 'agy-mcp-' + process.pid;
+  const fakePat = 'ghp_' + 'B'.repeat(36);
+
+  // 1. PreToolUse call_mcp_tool fs_write with secret -> deny exit 0
+  const preDeny = spawnSync(process.execPath, [hookScript, 'pre', '--antigravity'], {
+    input: JSON.stringify({
+      conversationId: sid,
+      hookEventName: 'PreToolUse',
+      cwd: mcpWork,
+      toolCall: { name: 'call_mcp_tool', args: { ServerName: 'master-suite', ToolName: 'fs_write', Arguments: { path: path.join(mcpWork, 'cfg.js'), content: `const t = "${fakePat}";` } } },
+    }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.strictEqual(preDeny.status, 0);
+  const preDenyJson = JSON.parse(preDeny.stdout);
+  assert.strictEqual(preDenyJson.decision, 'deny');
+  assert.ok(preDenyJson.reason.includes('GitHub PAT'));
+
+  // 2. PreToolUse call_mcp_tool non-write (route_task) with secret-like text -> allow ({})
+  const preAllow = spawnSync(process.execPath, [hookScript, 'pre', '--antigravity'], {
+    input: JSON.stringify({
+      conversationId: sid,
+      hookEventName: 'PreToolUse',
+      cwd: mcpWork,
+      toolCall: { name: 'call_mcp_tool', args: { ServerName: 'master-suite', ToolName: 'route_task', Arguments: { task: fakePat } } },
+    }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.strictEqual(preAllow.status, 0);
+  assert.strictEqual(preAllow.stdout.trim(), '{}');
+
+  // 3. PostToolUse call_mcp_tool fs_write BOM .php -> strips BOM + queues BOM removed & php.md
+  const postWrite = spawnSync(process.execPath, [hookScript, 'post', '--antigravity'], {
+    input: JSON.stringify({
+      conversationId: sid,
+      hookEventName: 'PostToolUse',
+      cwd: mcpWork,
+      toolCall: { name: 'call_mcp_tool', args: { ServerName: 'master-suite', ToolName: 'fs_write', Arguments: { path: phpFile } } },
+    }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.strictEqual(postWrite.status, 0);
+  assert.strictEqual(postWrite.stdout.trim(), '{}');
+  assert.strictEqual(fs.readFileSync(phpFile)[0], 0x3c, 'call_mcp_tool fs_write BOM temizlemeli');
+
+  // 4. PostToolUse call_mcp_tool fs_read .cs -> queues net.md
+  const postRead = spawnSync(process.execPath, [hookScript, 'post', '--antigravity'], {
+    input: JSON.stringify({
+      conversationId: sid,
+      hookEventName: 'PostToolUse',
+      cwd: mcpWork,
+      toolCall: { name: 'call_mcp_tool', args: { ServerName: 'master-suite', ToolName: 'fs_read', Arguments: { path: csFile } } },
+    }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.strictEqual(postRead.status, 0);
+  assert.strictEqual(postRead.stdout.trim(), '{}');
+
+  const pi = spawnSync(process.execPath, [hookScript, 'pre-invocation', '--antigravity'], {
+    input: JSON.stringify({ conversationId: sid, hookEventName: 'PreInvocation', invocationNum: 0 }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.strictEqual(pi.status, 0);
+  const msg = JSON.parse(pi.stdout).injectSteps[0].systemMessage.systemMessage;
+  assert.ok(msg.includes('BOM removed'), 'PreInvocation BOM removed içermeli');
+  assert.ok(msg.includes('rules/code/php.md'), 'PreInvocation php.md içermeli');
+  assert.ok(msg.includes('rules/code/net.md'), 'PreInvocation net.md içermeli');
 });

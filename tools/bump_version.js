@@ -13,6 +13,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const MANIFEST = path.join(ROOT, '.claude-plugin', 'plugin.json');
+const ROOT_MANIFEST = path.join(ROOT, 'plugin.json');
 const PKG_JSON = path.join(ROOT, 'package.json');
 const CHANGELOG = path.join(ROOT, 'CHANGELOG.md');
 
@@ -30,6 +31,11 @@ function main() {
       console.error(`VERSION_MISMATCH: plugin.json=${manifest.version} package.json=${pkg.version}`);
       process.exit(1);
     }
+    const rootManifest = fs.existsSync(ROOT_MANIFEST) ? readJson(ROOT_MANIFEST) : null;
+    if (rootManifest && rootManifest.version !== manifest.version) {
+      console.error(`VERSION_MISMATCH: .claude-plugin/plugin.json=${manifest.version} plugin.json=${rootManifest.version}`);
+      process.exit(1);
+    }
     console.log(`VERSION_SYNC_OK: ${manifest.version}`);
     return;
   }
@@ -40,6 +46,12 @@ function main() {
   const nextVer = parts.join('.');
   manifest.version = nextVer;
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+  if (fs.existsSync(ROOT_MANIFEST)) {
+    const rootManifest = readJson(ROOT_MANIFEST);
+    rootManifest.version = nextVer;
+    fs.writeFileSync(ROOT_MANIFEST, JSON.stringify(rootManifest, null, 2) + '\n', 'utf8');
+  }
 
   if (fs.existsSync(PKG_JSON)) {
     const pkg = readJson(PKG_JSON);

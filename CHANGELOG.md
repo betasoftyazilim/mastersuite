@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.74 — 2026-12-28
+- Updated plugin.json, tools/brain/m2-hook-arch/host_sync.js, tools/bump_version.js, tools/hook.js, tools/tests/memory-brain.test.js
+
 ## Unreleased — 2026-12-28
 - Added Command Brain (`tools/brain_command.js`) and shared memory core (`tools/lib/brain.js`): unified `0->6` pipeline (`M0` Min-Token Gate, `M1` Router, `M2` Hook + `H7` Architecture Gate, `M3` Memory & Directives, `M4` Research/Approval, `M5` Hygiene, `M6` Observability/Portability)
 - Added single MCP gateway `command_brain` (`tools/mcp/learn_tools.js`) with modes `run | pulse | directive | directives | downvote | archive | handoff`

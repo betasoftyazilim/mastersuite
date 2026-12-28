@@ -68,13 +68,13 @@ function buildAntigravityHookEntry(pluginRoot = ROOT) {
     ],
     PreToolUse: [
       {
-        matcher: 'write_file|edit_file|replace_file_content|multi_replace_file_content|write_to_file|mcp__.*fs_(write|edit)',
+        matcher: 'write_file|edit_file|replace_file_content|multi_replace_file_content|write_to_file|call_mcp_tool|mcp__.*fs_(write|edit)',
         hooks: [{ type: 'command', command: `node "${hookPath}" pre --antigravity`, timeout: 5 }],
       },
     ],
     PostToolUse: [
       {
-        matcher: 'read_file|view_file|write_file|edit_file|replace_file_content|multi_replace_file_content|write_to_file|run_command|mcp__.*fs_(read|write|edit)',
+        matcher: 'read_file|view_file|write_file|edit_file|replace_file_content|multi_replace_file_content|write_to_file|run_command|call_mcp_tool|mcp__.*fs_(read|write|edit)',
         hooks: [{ type: 'command', command: `node "${hookPath}" post --antigravity`, timeout: 10 }],
       },
     ],
@@ -99,6 +99,52 @@ function buildMcpServerEntry(pluginRoot = ROOT, existingEnv = {}) {
       CARGO_TARGET_DIR: path.join(compCache, 'cargo-target'),
     },
   };
+}
+
+function normalizeSkillEntryPath(p) {
+  return String(p || '').trim().replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+}
+
+function collectNestedSkillDirs(skillsDir, rel = '', depth = 0, out = []) {
+  const full = rel ? path.join(skillsDir, rel) : skillsDir;
+  if (!fs.existsSync(full)) return out;
+  let hasSkillMd = false;
+  const subdirs = [];
+  for (const ent of fs.readdirSync(full, { withFileTypes: true })) {
+    if (ent.isFile() && ent.name.toLowerCase() === 'skill.md') hasSkillMd = true;
+    else if (ent.isDirectory()) subdirs.push(ent.name);
+  }
+  if (hasSkillMd && depth >= 2) out.push(`skills/${rel.replace(/\\/g, '/')}`);
+  subdirs.sort();
+  for (const name of subdirs) {
+    collectNestedSkillDirs(skillsDir, rel ? `${rel}/${name}` : name, depth + 1, out);
+  }
+  return out;
+}
+
+function buildAntigravitySkillEntries(homeDir, pluginRoot = ROOT) {
+  const skillsDir = path.join(pluginRoot, 'skills');
+  const nestedRels = collectNestedSkillDirs(skillsDir).sort();
+  const normHome = path.resolve(homeDir).replace(/\\/g, '/').replace(/\/+$/, '');
+  const normRoot = path.resolve(pluginRoot).replace(/\\/g, '/').replace(/\/+$/, '');
+  const underHome = normRoot.toLowerCase().startsWith(normHome.toLowerCase() + '/');
+  return nestedRels.map((rel) => (underHome ? `~/${normRoot.slice(normHome.length + 1)}/${rel}` : `${normRoot}/${rel}`));
+}
+
+function buildTopLevelHubNorms(homeDir, pluginRoot = ROOT) {
+  const skillsDir = path.join(pluginRoot, 'skills');
+  if (!fs.existsSync(skillsDir)) return new Set();
+  const normHome = path.resolve(homeDir).replace(/\\/g, '/').replace(/\/+$/, '');
+  const normRoot = path.resolve(pluginRoot).replace(/\\/g, '/').replace(/\/+$/, '');
+  const underHome = normRoot.toLowerCase().startsWith(normHome.toLowerCase() + '/');
+  const hubNorms = new Set();
+  for (const ent of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+    if (!ent.isDirectory()) continue;
+    const rel = `skills/${ent.name}`;
+    hubNorms.add(normalizeSkillEntryPath(`${normRoot}/${rel}`));
+    if (underHome) hubNorms.add(normalizeSkillEntryPath(`~/${normRoot.slice(normHome.length + 1)}/${rel}`));
+  }
+  return hubNorms;
 }
 
 function readPluginVersion(pluginRoot = ROOT) {
@@ -368,6 +414,33 @@ function syncHostConfig(opts = {}) {
     skipped.push('antigravity-mcp');
   }
 
+  // 2b. ~/.gemini/config/skills.json (register nested skill hubs without touching folder tree)
+  if (hasGemini) {
+    const skillsFile = path.join(geminiCfgDir, 'skills.json');
+    const desiredPaths = buildAntigravitySkillEntries(homeDir, pluginRoot);
+    if (desiredPaths.length > 0) {
+      const cur = readJsonSafe(skillsFile);
+      const base = cur.valid && !Array.isArray(cur.data) ? cur.data : {};
+      const existingEntries = Array.isArray(base.entries) ? base.entries : [];
+      const hubNorms = buildTopLevelHubNorms(homeDir, pluginRoot);
+      const filteredEntries = existingEntries.filter((e) => !hubNorms.has(normalizeSkillEntryPath(e && e.path)));
+      const removedShadow = filteredEntries.length !== existingEntries.length;
+      const existingNorm = new Set(filteredEntries.map((e) => normalizeSkillEntryPath(e && e.path)));
+      const missing = desiredPaths.filter((p) => !existingNorm.has(normalizeSkillEntryPath(p)));
+      if (!cur.valid || removedShadow || missing.length > 0) {
+        drifted.push('antigravity-skills');
+        if (apply) {
+          const nextEntries = [...filteredEntries, ...missing.map((p) => ({ path: p }))];
+          const next = { ...base, entries: nextEntries };
+          writeJsonAtomic(skillsFile, next, { backupCorrupt: true });
+          repaired.push('antigravity-skills');
+        }
+      }
+    }
+  } else {
+    skipped.push('antigravity-skills');
+  }
+
   // 3. ~/.gemini/config/config.json (ONLY touch plugins["master-suite"].enabled; NEVER touch userSettings)
   const agyConfigFile = path.join(geminiCfgDir, 'config.json');
   if (fs.existsSync(agyConfigFile)) {
@@ -564,6 +637,7 @@ function ensureSynced(opts = {}) {
 
 module.exports = {
   buildAntigravityHookEntry,
+  buildAntigravitySkillEntries,
   buildMcpServerEntry,
   computeHostFingerprint,
   ensureCodexPluginEnabled,
