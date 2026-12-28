@@ -165,6 +165,23 @@ function readRealTelemetry(options = {}) {
     };
   }
   const pct = data.contextWindow ? Math.min(100, Math.round((data.contextTokens / data.contextWindow) * 1000) / 10) : 0;
+  if (options.record !== false) {
+    try {
+      const sessDir = data.source ? path.basename(path.dirname(path.dirname(path.dirname(data.source)))) : '';
+      require('./brain/m3-memory/memory_logger').logTokenSnapshot({
+        sessionId: options.session || sessDir || data.provider,
+        provider: data.provider,
+        model: data.model,
+        projectSlug: path.basename(process.cwd()).toLowerCase(),
+        taskTokens: data.taskTokens,
+        totalOutputTokens: data.totalOutputTokens,
+        contextTokens: data.contextTokens,
+        contextWindow: data.contextWindow,
+        cacheReadTokens: data.cacheReadTokens,
+        percentUsed: pct,
+      });
+    } catch { /* non-fatal */ }
+  }
   const winLabel = data.contextWindow >= 1000000 ? '1M' : `${Math.round(data.contextWindow / 1000)}K`;
   const provLabel = data.provider === 'gemini' ? 'Gemini' : data.provider === 'claude' ? 'Claude' : 'OpenAI';
   const lines = [

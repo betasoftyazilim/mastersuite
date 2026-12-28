@@ -1,0 +1,61 @@
+{
+  "$schema": "../domain-detail.schema.json",
+  "domain": "content",
+  "skill": "skills/content/SKILL.md",
+  "description": "Unified Content & Documentation Hub: SEO/E-E-A-T copywriting, technical documentation (OpenAPI, README, CHANGELOG), and anti-AI-slop editorial hygiene.",
+  "layers": [
+    {
+      "id": "copywriting",
+      "responsibility": "SEO/E-E-A-T, inverted-pyramid, conversion-focused Turkish and multilingual copywriting",
+      "owns": ["**/*.md", "**/*.html"]
+    },
+    {
+      "id": "technical-docs",
+      "responsibility": "OpenAPI, README, CHANGELOG, architecture and runbook documentation",
+      "owns": ["README*.md", "CHANGELOG*.md", "docs/**/*.md"]
+    },
+    {
+      "id": "editorial-hygiene",
+      "responsibility": "Anti-AI-slop editorial review, brand voice consistency and readability checks",
+      "owns": ["docs/**", "content/**"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "content-manager",
+      "agent": "content-manager",
+      "responsibility": "Owns editorial workflow, brand voice, anti-AI-slop gates and strategist/writer/SEO coordination.",
+      "how": [
+        "node tools/ui.js --only content <yol>"
+      ]
+    },
+    {
+      "id": "content-strategist",
+      "agent": "content-strategist",
+      "responsibility": "Designs search-intent mapping, topic clusters, Information Gain and E-E-A-T content briefs.",
+      "how": [
+        "node tools/seotools.js topic_cluster <yol>",
+        "node tools/seotools.js information_gain <yol>"
+      ]
+    },
+    {
+      "id": "content-writer",
+      "agent": "content-writer",
+      "responsibility": "Writes original, conversion-focused, E-E-A-T web copy, articles and product descriptions.",
+      "how": [
+        "node tools/ui.js --only content <yol>"
+      ]
+    },
+    {
+      "id": "writer",
+      "agent": "writer",
+      "responsibility": "Writes natural editorial/marketing copy and technical documentation.",
+      "how": [
+        "node tools/ui.js --only content <yol>"
+      ]
+    }
+  ],
+  "verification": [
+    "Editorial hygiene and anti-AI-slop check passes (node tools/ui.js --only content <yol>)"
+  ]
+}

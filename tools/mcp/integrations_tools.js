@@ -244,6 +244,27 @@ const tools = [
       const tavilyKey = getSecret('TAVILY_API_KEY');
       let provider = a.provider || 'auto';
       if (provider === 'auto') provider = braveKey ? 'brave' : tavilyKey ? 'tavily' : 'ddg';
+      const cacheKey = `web:${provider}:${count}:${String(a.query || '').toLowerCase().slice(0, 120)}`;
+      const saveResearch = (src, outText) => {
+        try {
+          const logger = require('../brain/m3-memory/memory_logger');
+          logger.setResearchCache({ cacheKey, source: src, query: a.query, summary: outText.slice(0, 2200), ttlHours: 24 });
+          logger.logResearch({
+            projectSlug: path.basename(process.cwd()).toLowerCase(),
+            topic: a.query,
+            kind: 'web-research',
+            sources: src,
+            summary: outText.slice(0, 1000),
+          });
+        } catch { /* non-fatal */ }
+      };
+      try {
+        const cached = require('../brain/m3-memory/memory_logger').getResearchCache(cacheKey);
+        if (cached && cached.hit && cached.row) {
+          auditLog('web_search', `${provider}-cache`, true, Date.now() - t0);
+          return text(truncate(wrapExternal(`${provider}-cache`, cached.row.summary)));
+        }
+      } catch { /* non-fatal */ }
 
       try {
         if (provider === 'brave') {
@@ -253,8 +274,10 @@ const tools = [
           if (!res.ok) { auditLog('web_search', 'brave', false, Date.now() - t0, `HTTP ${res.status}`); return fail(`Brave Search HTTP ${res.status}`); }
           const data = await res.json();
           const items = (data.web && data.web.results ? data.web.results : []).slice(0, count).map((r) => ({ title: r.title, url: r.url, snippet: r.description }));
+          const outText = JSON.stringify({ provider: 'brave', query: a.query, results: items }, null, 2);
+          saveResearch('brave', outText);
           auditLog('web_search', 'brave', true, Date.now() - t0);
-          return text(truncate(wrapExternal('brave', JSON.stringify({ provider: 'brave', query: a.query, results: items }, null, 2))));
+          return text(truncate(wrapExternal('brave', outText)));
         }
 
         if (provider === 'tavily') {
@@ -267,8 +290,10 @@ const tools = [
           if (!res.ok) { auditLog('web_search', 'tavily', false, Date.now() - t0, `HTTP ${res.status}`); return fail(`Tavily HTTP ${res.status}`); }
           const data = await res.json();
           const items = (data.results || []).slice(0, count).map((r) => ({ title: r.title, url: r.url, snippet: r.content }));
+          const outText = JSON.stringify({ provider: 'tavily', query: a.query, answer: data.answer || null, results: items }, null, 2);
+          saveResearch('tavily', outText);
           auditLog('web_search', 'tavily', true, Date.now() - t0);
-          return text(truncate(wrapExternal('tavily', JSON.stringify({ provider: 'tavily', query: a.query, answer: data.answer || null, results: items }, null, 2))));
+          return text(truncate(wrapExternal('tavily', outText)));
         }
 
         // Keyless DuckDuckGo Lite + Instant Answer fallback
@@ -299,8 +324,10 @@ const tools = [
             }
           }
         }
+        const outText = JSON.stringify({ provider: 'ddg', query: a.query, results: items, note: items.length ? undefined : 'Anahtarsız DuckDuckGo sonuç döndürmedi; BRAVE_API_KEY veya TAVILY_API_KEY tanımlayın.' }, null, 2);
+        if (items.length) saveResearch('ddg', outText);
         auditLog('web_search', 'ddg', true, Date.now() - t0);
-        return text(truncate(wrapExternal('ddg', JSON.stringify({ provider: 'ddg', query: a.query, results: items, note: items.length ? undefined : 'Anahtarsız DuckDuckGo sonuç döndürmedi; BRAVE_API_KEY veya TAVILY_API_KEY tanımlayın.' }, null, 2))));
+        return text(truncate(wrapExternal('ddg', outText)));
       } catch (err) {
         auditLog('web_search', provider, false, Date.now() - t0, err.message);
         return fail(`Web araması başarısız (${provider}): ${err.message}`);

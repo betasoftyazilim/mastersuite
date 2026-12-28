@@ -41,5 +41,17 @@ function stripOutputNoise(text) {
   return collapsed.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-module.exports = { stripOutputNoise };
+/** Applies M0 shared character budget after stripping noise (head 45% + tail 55%). */
+function applyBudget(text, maxChars = 6000) {
+  const cleaned = stripOutputNoise(text);
+  const cap = Math.max(200, Number(maxChars) || 6000);
+  if (cleaned.length <= cap) return { text: cleaned, truncated: false, originalChars: String(text || '').length, outputChars: cleaned.length };
+  const headLen = Math.floor(cap * 0.45);
+  const tailLen = cap - headLen - 48;
+  const marker = `\n[... M0 bütçe kesintisi: ${cleaned.length - cap} krk ...]\n`;
+  const trimmed = cleaned.slice(0, headLen) + marker + cleaned.slice(cleaned.length - Math.max(60, tailLen));
+  return { text: trimmed, truncated: true, originalChars: String(text || '').length, outputChars: trimmed.length };
+}
+
+module.exports = { stripOutputNoise, applyBudget };
 

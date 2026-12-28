@@ -34,6 +34,7 @@ const USAGE = `Kullanım:
   node tools/seo.js gen indexnow <host> <anahtar> <urls.txt|sitemap-url|klasör> [--out=DIR] [--write]
 Modüller: html (başlık/meta/canonical/robots/hreflang/görsel), social (OG/Twitter), headings, schema (JSON-LD),
   links (iç link + çapa metni), vitals (statik CWV + 14KB bütçe), dom (UTF-8/BOM/etiket dengesi), geo (LLMO/AEO/RAG),
+  discover (Google Discover/Haberler: max-image-preview:large, 1200px+, RSS/WebSub, NewsArticle/NewsMediaOrganization),
   robots (robots.txt/sitemap/llms.txt — yalnız URL), psi (--live; PSI_API_KEY veya --key=)
 Seçenekler: --depth=N --max-links=N (iç link taraması), --max-urls=N (sitemap örneği), --max-files=N --ext=.html,.php (klasör taraması),
   --strategy=mobile|desktop (psi). Çıkış: 0 = FAIL yok, 1 = FAIL var, 2 = kullanım hatası.`;

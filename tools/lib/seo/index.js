@@ -16,11 +16,12 @@ const MODULES = {
   vitals: require('./vitals'),
   dom: require('./dom'),
   geo: require('./geo'),
+  discover: require('./discover'),
   robots: require('./robots'),
   psi: require('./psi')
 };
 
-const PAGE = ['html', 'social', 'headings', 'schema', 'links', 'vitals', 'dom', 'geo'];
+const PAGE = ['html', 'social', 'headings', 'schema', 'links', 'vitals', 'dom', 'geo', 'discover'];
 const ALL = Object.keys(MODULES);
 
 /** Runs the named modules against ctx; a crashing module becomes a SKIPPED row, never a crash. */

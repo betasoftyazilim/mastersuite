@@ -7,7 +7,7 @@
 
 | Hub | Commands | Agents | Rules | Schema | Modules |
 |---|---|---|---|---|---|
-| **code** | `/code, /html, /mobile, /seo, /schema, /profesyonel, /api, /backend, /db, /net, /php, /polyglot, /python, /rust, /sec, /ts, /typescript` | `code/developer`, `code/backend-developer`, `code/security-expert` | `code/` | `schema/orchestration.json` | 92 modules (see folders) |
+| **code** | `/code, /html, /mobile, /seo, /schema, /profesyonel, /api, /backend, /db, /net, /php, /polyglot, /python, /rust, /sec, /ts, /typescript` | `code/developer`, `code/backend-developer`, `code/security-expert` | `code/` | `schema/orchestration.json` | 96 modules (see folders) |
 | **content** | `/content, /docs` | `content/content-manager`, `content/content-strategist`, `content/content-writer`, `content/writer`, `code/seo-expert` | - | - | anti-ai-slop/editorial-hygiene.md, copywriting/seo-copywriting.md, technical-docs/technical-writing.md |
 | **design** | `/design, /ui-ux, /taste, /polish, /critique` | `design/ui-ux-designer`, `design/graphic-designer`, `design/product-designer`, `design/software-designer`, `design/application-designer`, `design/ui-ux-reviewer` | `design/`, `code/`, `core.md` | - | 110 modules (see folders) |
 | **devops** | `/devops, /architecture, /observability, /performance, /release` | `devops/devops-engineer` | `devops/` | `schema/orchestration.json` | architecture/architecture.md, docker-k8s/docker-k8s.md, git-guardrails/git-guardrails.md, observability/observability.md, performance/performance.md, release/release.md, standards.md |

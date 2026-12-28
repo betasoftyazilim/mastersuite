@@ -20,13 +20,15 @@
 ### 🛠️ 1. TOOLS (one CLI: `tools/seo.js`; modules via `--only=a,b`, skip via `--skip=a`)
 | Command | Covers |
 |---|---|
-| `node tools/seo.js <url\|file\|dir>` | all modules: html, social, headings, schema, links, vitals, dom, geo (+ robots for a URL) |
+| `node tools/seo.js <url\|file\|dir>` | all modules: html, social, headings, schema, links, vitals, dom, geo, discover (+ robots for a URL) |
+| `--only=discover` | Google Discover & Google News: max-image-preview:large, >=1200px hero, RSS/WebSub, NewsArticle E-E-A-T, NewsMediaOrganization, news-sitemap.xml |
 | `--only=headings` | H1-H6 hierarchy, single H1, landmarks |
 | `--only=schema` | JSON-LD validity (Organization, Product, BreadcrumbList, Article). FAQPage/HowTo/SearchAction are semantic/AEO markup only: Google shows no rich result for them |
 | `--only=social` | og:title, og:image (absolute HTTPS, 1200x630), twitter:card |
 | `--only=links` | internal links, dead links, anchor text |
 | `--only=vitals` | static CWV hints, asset budgets, blocking resources, 14 KB house budget |
 | `--only=dom` | unclosed tags, UTF-8/BOM anomalies (accepts a directory) |
+| `--only=geo` | AI/GEO/AEO/RAG: llms.txt, dcterms/citation provenance, data-chunk-id, hero-answer, NewsArticle entity context, openapi.json |
 | `--only=robots` | robots.txt, sitemap.xml, llms.txt (URL only) |
 | `--live` | adds PageSpeed Insights (`PSI_API_KEY` or `--key=`) |
 | `node tools/bom.js --fix <file>` | removes UTF-8 BOMs from template/PHP files |

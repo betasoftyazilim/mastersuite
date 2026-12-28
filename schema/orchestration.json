@@ -169,6 +169,7 @@
       "id": "writer",
       "path": "agents/content/writer.md",
       "domains": [
+        "content",
         "html"
       ],
       "tier": "lean",
@@ -187,6 +188,7 @@
       "id": "content-manager",
       "path": "agents/content/content-manager.md",
       "domains": [
+        "content",
         "html",
         "project-manager"
       ],
@@ -206,6 +208,7 @@
       "id": "content-strategist",
       "path": "agents/content/content-strategist.md",
       "domains": [
+        "content",
         "html"
       ],
       "tier": "standard",
@@ -225,6 +228,7 @@
       "id": "content-writer",
       "path": "agents/content/content-writer.md",
       "domains": [
+        "content",
         "html"
       ],
       "tier": "lean",
@@ -1422,6 +1426,42 @@
       "detail": "schema/domains/project-manager.json"
     },
     {
+      "id": "content",
+      "skill": "skills/content/SKILL.md",
+      "agent": "content-manager",
+      "commands": [
+        "/content",
+        "/docs"
+      ],
+      "aliases": [
+        "content",
+        "copywriting",
+        "docs",
+        "icerik",
+        "dokumantasyon",
+        "makale",
+        "editorial"
+      ],
+      "module": "content/copywriting/seo-copywriting.md",
+      "rules": [
+        "rules/core.md"
+      ],
+      "tools": [
+        "tools/ui.js"
+      ],
+      "triggers": {
+        "keywords": [
+          "copywriting",
+          "icerik",
+          "makale",
+          "readme",
+          "changelog",
+          "editorial"
+        ]
+      },
+      "detail": "schema/domains/content.json"
+    },
+    {
       "id": "architecture",
       "skill": "skills/devops/SKILL.md",
       "agent": "architecture-reviewer",
@@ -1715,6 +1755,16 @@
         "yeni proje",
         "proje baslat",
         "projesi baslat",
+        "projesine basla",
+        "projesine baslayacagim",
+        "projesine baslayalim",
+        "projeye basla",
+        "proje yapalim",
+        "proje yapacagim",
+        "projesi yap",
+        "projesi yapalim",
+        "proje gelistir",
+        "projesi gelistir",
         "proje olustur",
         "sifirdan proje",
         "proje arastirma",

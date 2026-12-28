@@ -1,4 +1,5 @@
 companents/cache/
+companents/obscura/
 companents/bin/*.exe
 companents/bin/*.phar
 tools/bin/*.exe

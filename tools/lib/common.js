@@ -7,6 +7,7 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const http = require('http');
 const https = require('https');
@@ -142,9 +143,27 @@ async function loadHtml(target) {
  * (0 = no FAIL, 1 = at least one FAIL). Usage: process.exit(emit(report, args)).
  */
 function emit(report, args = {}) {
-  if (args.json) { console.log(JSON.stringify(report.toJson(), null, 2)); return report.summary().fail === 0 ? 0 : 1; }
+  const s = report.summary();
+  const exitCode = s.fail === 0 ? 0 : 1;
+  try {
+    const rawTarget = (Array.isArray(args._) && args._[0]) || process.argv.slice(2).find((a) => !a.startsWith('-')) || '';
+    const isTempNoHome = !process.env.MASTER_SUITE_HOME && rawTarget && path.resolve(rawTarget).toLowerCase().startsWith(os.tmpdir().toLowerCase());
+    if (!isTempNoHome) {
+      require('../brain/m3-memory/memory_logger').logVerificationRun({
+        toolName: path.basename(process.argv[1] || 'tool', '.js'),
+        target: String(rawTarget).slice(0, 180),
+        exitCode,
+        passCount: s.pass,
+        failCount: s.fail,
+        warnCount: s.warn,
+        skippedCount: s.skipped || 0,
+        projectSlug: path.basename(process.cwd()).toLowerCase(),
+      });
+    }
+  } catch { /* non-fatal: never break stdout or tool exit */ }
+  if (args.json) { console.log(JSON.stringify(report.toJson(), null, 2)); return exitCode; }
   console.log(report.toText({ verbose: Boolean(args.verbose) }));
-  return report.summary().fail === 0 ? 0 : 1;
+  return exitCode;
 }
 
 module.exports = { IGNORE_DIRS, parseArgs, findProjectRoot, ensureDir, readText, isBinary, walk, fetchUrl, loadHtml, emit };

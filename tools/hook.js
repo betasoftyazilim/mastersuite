@@ -28,16 +28,111 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const MAX_TOTAL = 9000;
 const STATE_DIR = path.join(os.tmpdir(), 'master-suite');
+const FORCE_AGY = process.argv.includes('--antigravity');
 // rule files that apply to a subset of the domain's extensions (seo.md is for pages, not for .css/.vue/.svelte)
-const RULE_ONLY_FOR = { 'rules/code/seo.md': ['.html', '.htm', '.twig', '.blade.php'], 'rules/code/html-templates.md': ['.html', '.htm', '.twig', '.blade.php'] };
+const RULE_ONLY_FOR = {
+  'rules/code/seo.md': ['.html', '.htm', '.twig', '.blade.php'],
+  'rules/code/html-templates.md': ['.html', '.htm', '.twig', '.blade.php'],
+  'rules/code/vue.md': ['.vue'],
+  'rules/code/react.md': ['.jsx', '.tsx'],
+  'rules/code/nextjs.md': ['.jsx', '.tsx'],
+  'rules/code/angular.md': ['.component.ts', '.module.ts', '.directive.ts', '.pipe.ts', '.service.ts'],
+};
 
 function readStdin() {
   try { return JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch { return {}; }
 }
 
-function out(event, text) {
+function out(event, text, isAgy = false) {
+  if (isAgy) {
+    if (event === 'SessionStart' || event === 'PreInvocation') {
+      const payload = text
+        ? { injectSteps: [{ systemMessage: { systemMessage: text } }] }
+        : {};
+      process.stdout.write(JSON.stringify(payload));
+    } else {
+      process.stdout.write('{}');
+    }
+    return;
+  }
   if (!text) return;
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: text } }));
+}
+
+function isAntigravityPayload(input) {
+  if (FORCE_AGY) return true;
+  return Boolean(
+    input && (
+      input.hookEventName
+      || input.conversationId
+      || input.toolCall
+      || Array.isArray(input.workspacePaths)
+    )
+  );
+}
+
+function normalizeInput(input) {
+  const isAgy = isAntigravityPayload(input);
+  const toolArgs = (input && input.toolCall && input.toolCall.args) || (input && input.tool_input) || {};
+  const toolName = String((input && input.toolCall && input.toolCall.name) || (input && input.tool_name) || '');
+  const sid = String((input && (input.conversationId || input.session_id)) || 'default');
+  const cwd = (input && input.cwd)
+    || (input && Array.isArray(input.workspacePaths) && input.workspacePaths[0])
+    || process.cwd();
+  const transcriptPath = (input && (input.transcriptPath || input.transcript_path)) || null;
+  const filePath = toolArgs.file_path || toolArgs.path || toolArgs.Path || toolArgs.TargetFile || toolArgs.AbsolutePath || toolArgs.notebook_path || '';
+  const editChunks = Array.isArray(toolArgs.Edits)
+    ? toolArgs.Edits.map((e) => (e && typeof e.Replacement === 'string' ? e.Replacement : '')).filter(Boolean)
+    : [];
+  const writePayload = [
+    toolArgs.content,
+    toolArgs.Content,
+    toolArgs.new_string,
+    toolArgs.replacement,
+    toolArgs.Replacement,
+    toolArgs.ReplacementContent,
+    ...editChunks,
+  ].filter((x) => typeof x === 'string').join('\n');
+  const isWriteTool = /Edit|Write|write_file|edit_file|replace_file_content|multi_replace_file_content|write_to_file|fs_write|fs_edit/i.test(toolName);
+  return { isAgy, toolArgs, toolName, sid, cwd, transcriptPath, filePath: typeof filePath === 'string' ? filePath : '', writePayload, isWriteTool };
+}
+
+const GENERIC_PROJECT_NAMES = new Set([
+  'docs', 'src', 'app', 'web', 'tests', 'test', 'tmp', 'temp', 'dist', 'build', 'public', 'lib', 'tools', 'config',
+]);
+
+function agyPendingFile(sid) {
+  return path.join(STATE_DIR, `agy-pending-${safeId(sid)}.json`);
+}
+
+function saveAgyPending(sid, text) {
+  if (!text) return;
+  try {
+    fs.mkdirSync(STATE_DIR, { recursive: true });
+    const f = agyPendingFile(sid);
+    let prev = '';
+    if (fs.existsSync(f)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(f, 'utf8'));
+        if (parsed && typeof parsed.text === 'string') prev = parsed.text;
+      } catch { prev = ''; }
+    }
+    const merged = prev ? `${prev}\n\n${text}` : text;
+    const clipped = merged.length > MAX_TOTAL ? `${merged.slice(0, MAX_TOTAL - 24)}\n...(kesildi)` : merged;
+    fs.writeFileSync(f, JSON.stringify({ text: clipped, ts: Date.now() }), 'utf8');
+  } catch { /* ignore */ }
+}
+
+function consumeAgyPending(sid) {
+  try {
+    const f = agyPendingFile(sid);
+    if (!fs.existsSync(f)) return '';
+    const parsed = JSON.parse(fs.readFileSync(f, 'utf8'));
+    fs.unlinkSync(f);
+    return parsed && typeof parsed.text === 'string' ? parsed.text : '';
+  } catch {
+    return '';
+  }
 }
 
 const noBom = (s) => (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s);
@@ -191,18 +286,28 @@ function extractErrorSignal(input, syntaxError) {
   return m ? m[0].slice(0, 80) : '';
 }
 
-function trackFailureLoop(sid, key, errSignal) {
+function trackFailureLoop(sid, key, errSignal, cwd) {
+  const fingerprintOf = (k, sig) => require('crypto').createHash('sha1').update(`${k}|${sig}`).digest('hex').slice(0, 16);
   try {
     fs.mkdirSync(STATE_DIR, { recursive: true });
     const f = path.join(STATE_DIR, `loop_${safeId(sid)}.json`);
-    let state = { key: '', count: 0 };
+    let state = { key: '', count: 0, signal: '' };
     if (fs.existsSync(f)) {
-      try { state = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { state = { key: '', count: 0 }; }
+      try { state = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { state = { key: '', count: 0, signal: '' }; }
     }
     if (!errSignal) {
-      if (state.key === key && state.count > 0) fs.writeFileSync(f, JSON.stringify({ key: '', count: 0 }));
+      if (state.key === key && state.count > 0) {
+        const prevCount = Number(state.count) || 0;
+        const prevSignal = String(state.signal || '');
+        fs.writeFileSync(f, JSON.stringify({ key: '', count: 0, signal: '' }));
+        if (prevCount >= 1 && prevSignal) {
+          try { require('./brain/m3-memory/memory_logger').logErrorFingerprint({ fingerprint: fingerprintOf(key, prevSignal), signal: prevSignal, projectSlug: projectSlug(cwd), resolved: true, fix: 'resolved-in-session' }); } catch { /* ignore */ }
+          return `[BRAIN LEARN] Önceki ${prevCount} hata ("${prevSignal}") bu adımda çözüldü. Kök nedeni ve kesin çözümü record_lesson ile hafızaya kaydet (≥2 farklı oturumda terfi eder).`;
+        }
+      }
       return null;
     }
+    try { require('./brain/m3-memory/memory_logger').logErrorFingerprint({ fingerprint: fingerprintOf(key, errSignal), signal: errSignal, projectSlug: projectSlug(cwd), resolved: false }); } catch { /* ignore */ }
     const nextCount = state.key === key ? (Number(state.count) || 0) + 1 : 1;
     fs.writeFileSync(f, JSON.stringify({ key, count: nextCount, signal: errSignal }));
     if (nextCount >= 3) {
@@ -213,28 +318,42 @@ function trackFailureLoop(sid, key, errSignal) {
 }
 
 function post(input) {
-  const ti = input.tool_input || {};
-  const tool = String(input.tool_name || '');
-  const file = ti.file_path || ti.path || ti.notebook_path;
+  const norm = normalizeInput(input);
+  const ti = norm.toolArgs;
+  const tool = norm.toolName;
+  const file = norm.filePath;
+  const sid = norm.sid;
+  const cwd = norm.cwd;
   const notes = [];
   let syntaxError = null;
   let abs = null;
 
   if (file && typeof file === 'string') {
-    const candidate = path.resolve(input.cwd || process.cwd(), file);
+    const candidate = path.resolve(cwd, file);
     if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       abs = candidate;
-      if (/Edit|Write|fs_write|fs_edit/i.test(tool)) {
+      if (norm.isWriteTool) {
         if (stripBom(abs)) notes.push(`BOM removed from ${path.basename(abs)} (UTF-8 without BOM is mandatory for this file type).`);
         syntaxError = quickSyntaxCheck(abs);
         if (syntaxError) notes.push(`Syntax error in ${path.basename(abs)}: ${syntaxError}`);
+        const isTempNoHome = !process.env.MASTER_SUITE_HOME && abs.toLowerCase().startsWith(os.tmpdir().toLowerCase());
+        if (!isTempNoHome) {
+          try {
+            require('./brain/m3-memory/memory_logger').logFileHotspot({
+              filePath: abs,
+              projectSlug: projectSlug(cwd),
+              editDelta: 1,
+              errorDelta: syntaxError ? 1 : 0,
+              lastError: syntaxError || '',
+            });
+          } catch { /* ignore */ }
+        }
       }
 
       if (!isInside(abs, ROOT)) {
         const hit = rulesForFile(abs, loadOrchestration());
         if (hit) {
-          if (!hit.rules.includes('rules/code/html.md') && !fs.existsSync(flagFile(input.session_id, 'rules/code/html.md')) && containsHtml(abs)) hit.rules.push('rules/code/html.md');
-          const sid = input.session_id;
+          if (!hit.rules.includes('rules/code/html.md') && !fs.existsSync(flagFile(sid, 'rules/code/html.md')) && containsHtml(abs)) hit.rules.push('rules/code/html.md');
           for (const rel of hit.rules) {
             if (fs.existsSync(flagFile(sid, rel))) continue;
             const f = path.join(ROOT, rel);
@@ -249,19 +368,26 @@ function post(input) {
           }
           const lessonKey = 'lessons-' + hit.domain;
           if (!fs.existsSync(flagFile(sid, lessonKey)) && claim(sid, lessonKey)) {
-            const lf = path.join(os.homedir(), '.master-suite', 'lessons.json');
-            if (fs.existsSync(lf)) {
-              try {
-                const all = JSON.parse(noBom(fs.readFileSync(lf, 'utf8')));
-                const matched = (Array.isArray(all) ? all : [])
-                  .filter((l) => String(l.category || '').toLowerCase() === hit.domain.toLowerCase())
-                  .sort((a, b) => (b.hits || 0) - (a.hits || 0))
-                  .slice(0, 3);
-                if (matched.length) {
-                  notes.push(`[master-suite learned lessons for ${hit.domain} — avoid repeating]\n` + matched.map((l) => `- ${l.symptom} -> ${l.fix}`).join('\n'));
+            try {
+              const brain = require('./lib/brain');
+              const matched = brain.selectLessonsForContext({
+                domain: hit.domain,
+                domains: hit.domain.split('+'),
+                query: path.basename(abs),
+                projectDir: cwd,
+                limit: 3,
+                noSeed: true,
+              });
+              if (matched.length) {
+                const text = `[master-suite learned lessons for ${hit.domain} — avoid repeating]\n`
+                  + matched.map(({ lesson: l }) => `- [${l.category}${l._scope === 'project' ? '·proj' : ''}] ${l.symptom} -> ${l.fix}`).join('\n');
+                const room = MAX_TOTAL - (notes.length ? notes.join('\n\n').length + 2 : 0);
+                if (room >= 120) {
+                  notes.push(text.length > room ? `${text.slice(0, room - 24)}\n...(cut)` : text);
+                  try { brain.touchLessonUsage(matched.map((x) => x.lesson.id), cwd); } catch { /* ignore */ }
                 }
-              } catch { /* ignore */ }
-            }
+              }
+            } catch { /* ignore */ }
           }
           pruneOldState();
         }
@@ -270,11 +396,38 @@ function post(input) {
   }
 
   const loopTarget = abs || String(ti.command || ti.CommandLine || ti.query || '').slice(0, 80);
-  const loopNote = trackFailureLoop(input.session_id, `${tool}:${loopTarget}`, extractErrorSignal(input, syntaxError));
-  if (loopNote) notes.push(loopNote);
+  const errSignal = extractErrorSignal(input, syntaxError);
+  let loopNote = trackFailureLoop(sid, `${tool}:${loopTarget}`, errSignal, cwd);
+  if (loopNote) {
+    if (loopNote.startsWith('[LOOP GUARD]')) {
+      try {
+        const brain = require('./lib/brain');
+        const hints = brain.selectLessonsForContext({
+          query: `${loopTarget} ${errSignal}`,
+          projectDir: cwd,
+          limit: 2,
+          noSeed: true,
+        });
+        if (hints.length) {
+          loopNote += '\n' + hints.map(({ lesson: l }) => `  İlgili ders [${l.category}]: ${l.fix}`).join('\n');
+        }
+        loopNote += `\n  Tekrarlarsa skill boşluk kontrolü: node tools/brain_gap.js --check "${String(loopTarget).replace(/"/g, '').slice(0, 50)}"`;
+      } catch { /* ignore */ }
+    }
+    notes.push(loopNote);
+  }
 
-  try { checkThresholdArchive(input.cwd || process.cwd(), input.session_id, input.transcript_path); } catch { /* ignore */ }
-  out('PostToolUse', notes.join('\n\n'));
+  try {
+    const handoffHint = checkThresholdArchive(cwd, sid, norm.transcriptPath);
+    if (handoffHint) notes.push(handoffHint);
+  } catch { /* ignore */ }
+  const joined = notes.join('\n\n');
+  if (norm.isAgy) {
+    if (joined) saveAgyPending(sid, joined);
+    out('PostToolUse', '', true);
+    return;
+  }
+  out('PostToolUse', joined, false);
 }
 
 function messagesDir(cwd) {
@@ -445,6 +598,7 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
   const md = [
     `# Oturum Bağlam Özeti (${stamp})`,
     `- **Sağlayıcı:** ${provider} | **Proje:** ${projectSlug(cwd)} | **Tetikleyici:** ${reason} | **Adım:** ${info.lastStep} | **Bağlam:** %${info.pct} (${Math.round(info.ctx / 1000)}K / ${Math.round(info.maxWindow / 1000)}K)`,
+    `- **Dizin:** ${path.resolve(cwd)}`,
     `- **Transcript:** ${tp}`,
     '',
     '## Son Kullanıcı İstekleri',
@@ -465,21 +619,63 @@ function autoArchiveContextSummary(cwd, reason, transcriptPath) {
 
 function checkThresholdArchive(cwd, sid, transcriptPath) {
   const tp = findLatestTranscript(transcriptPath);
-  if (!tp) return;
+  if (!tp) return '';
   const info = summarizeTranscript(tp);
   const bucket = info.pct >= 90 ? '90' : info.pct >= 75 ? '75' : info.pct >= 60 ? '60' : '';
-  if (!bucket) return;
+  if (!bucket) return '';
   const key = `auto-msg-${bucket}`;
-  if (fs.existsSync(flagFile(sid, key)) || !claim(sid, key)) return;
+  if (fs.existsSync(flagFile(sid, key)) || !claim(sid, key)) return '';
   autoArchiveContextSummary(cwd, `esik-%${bucket}`, tp);
+  return `[M0 YENİ BAĞLAM] Bağlam %${info.pct} (>=%${bucket}): görev sınırında sıkıştırma yerine temiz yeni bağlam aç -> node tools/brain_handoff.js --open`;
 }
 
-function preCompact(input) {
+async function preCompact(input) {
   const cwd = path.resolve(input.cwd || process.cwd());
-  autoArchiveContextSummary(cwd, 'pre-compact', input.transcript_path);
+  const archiveFile = autoArchiveContextSummary(cwd, 'pre-compact', input.transcript_path);
+  if (process.env.MASTER_SUITE_AUTO_HANDOFF === '0') return;
+  if (!process.env.ANTIGRAVITY_LS_ADDRESS || !process.env.ANTIGRAVITY_CSRF_TOKEN) return;
+  try {
+    const handoff = require('./brain_handoff');
+    const res = await handoff.runHandoff({
+      projectDir: cwd,
+      transcriptPath: input.transcript_path || null,
+      notePath: archiveFile || undefined,
+      reason: 'pre-compact-auto',
+      apply: true,
+      timeoutMs: 3500,
+      lockKey: input.session_id || process.env.ANTIGRAVITY_CONVERSATION_ID || undefined,
+    });
+    if (res && res.status === 'opened') {
+      process.stdout.write(JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PreCompact',
+          additionalContext: `[master-suite] Sıkıştırma yerine yeni bağlam açıldı (${res.conversationId || 'ok'}): ${res.notePath}`,
+        },
+      }));
+    }
+  } catch { /* hooks must never break the session */ }
+}
+
+function summaryMatchesCwd(filePath, resolvedCwd, isGenericName) {
+  try {
+    const head = noBom(fs.readFileSync(filePath, 'utf8')).slice(0, 1200);
+    const m = head.match(/^- \*\*Dizin:\*\*\s*(.+)$/m);
+    if (m && m[1]) {
+      return path.resolve(m[1].trim()).toLowerCase() === resolvedCwd.toLowerCase();
+    }
+    // Legacy summaries without Dizin line must not leak into generic folder names (docs, src, app...)
+    return !isGenericName;
+  } catch {
+    return false;
+  }
 }
 
 function findLatestSummaryFile(cwd, explicitPath) {
+  const resolvedCwd = path.resolve(cwd || process.cwd());
+  if (!process.env.MASTER_SUITE_HOME && resolvedCwd.toLowerCase().startsWith(os.tmpdir().toLowerCase())) {
+    return null;
+  }
+  const isGenericName = GENERIC_PROJECT_NAMES.has(projectSlug(resolvedCwd));
   const activeProv = detectProvider(explicitPath, null);
   const providers = [activeProv, 'gemini', 'claude', 'codex', 'cursor', 'windsurf'];
   const seen = new Set();
@@ -488,18 +684,19 @@ function findLatestSummaryFile(cwd, explicitPath) {
   for (const prov of providers) {
     if (seen.has(prov)) continue;
     seen.add(prov);
-    const msgDir = messagesDirFor(prov, cwd);
+    const msgDir = messagesDirFor(prov, resolvedCwd);
     if (!fs.existsSync(msgDir)) continue;
     try {
       for (const f of fs.readdirSync(msgDir)) {
         if (!/^summary-.*\.md$/i.test(f)) continue;
         const p = path.join(msgDir, f);
+        if (!summaryMatchesCwd(p, resolvedCwd, isGenericName)) continue;
         const m = fs.statSync(p).mtimeMs;
         if (m > bestMtime) { bestMtime = m; best = p; }
       }
       if (!best) {
         const fb = path.join(msgDir, 'son-ozet.md');
-        if (fs.existsSync(fb)) {
+        if (fs.existsSync(fb) && summaryMatchesCwd(fb, resolvedCwd, isGenericName)) {
           const m = fs.statSync(fb).mtimeMs;
           if (m > bestMtime) { bestMtime = m; best = fb; }
         }
@@ -510,19 +707,47 @@ function findLatestSummaryFile(cwd, explicitPath) {
 }
 
 function sessionStart(input) {
-  const cwd = path.resolve(input.cwd || process.cwd());
+  const norm = normalizeInput(input);
+  const MAX_SESSION_START = 760;
+  const cwd = path.resolve(norm.cwd || process.cwd());
+  const isTempNoHome = !process.env.MASTER_SUITE_HOME && cwd.toLowerCase().startsWith(os.tmpdir().toLowerCase());
+  if (!isTempNoHome && process.env.MASTER_SUITE_AUTO_SYNC !== '0' && process.env.MASTER_SUITE_AUTO_UPDATE !== '0') {
+    try { require('./brain/m2-hook-arch/host_sync').ensureSynced({ trigger: 'session-start' }); } catch { /* ignore */ }
+  }
   const docs = path.join(cwd, 'docs');
   const notes = [];
   if (fs.existsSync(path.join(docs, 'plan.md')) || fs.existsSync(path.join(docs, 'devir.md')) || fs.existsSync(path.join(docs, 'proje_profili.json'))) {
     const P = require('./lib/project');
-    notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task; resume from the lines above instead of re-reading docs.`);
+    notes.push(`[master-suite project memory]\n${P.status(cwd)}\nStart each task with route_task.`);
   }
-  const latestMsg = findLatestSummaryFile(cwd, input.transcript_path);
+  const latestMsg = findLatestSummaryFile(cwd, norm.transcriptPath);
   if (latestMsg) {
-    const summary = noBom(fs.readFileSync(latestMsg, 'utf8')).trim().slice(0, 1500);
-    if (summary) notes.push(`[master-suite silent resume: ${path.basename(latestMsg)} — do NOT print/echo this summary to the user, continue directly]\n${summary}`);
+    const lines = noBom(fs.readFileSync(latestMsg, 'utf8')).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const meta = lines.find((l) => l.startsWith('- **Tetikleyici:**') || l.startsWith('- **Sağlayıcı:**')) || '';
+    const brief = `[master-suite resume: ${latestMsg}]${meta ? `\n${meta.slice(0, 140)}` : ''}\nRead only that note to continue cleanly.`;
+    notes.push(brief);
   }
-  out('SessionStart', notes.join('\n\n'));
+  if (!isTempNoHome) {
+    try {
+      const brain = require('./lib/brain');
+      const dirs = brain.selectDirectivesForContext({ projectDir: cwd, limit: 5 });
+      if (dirs.length) {
+        const used = notes.join('\n\n').length;
+        const room = Math.max(120, MAX_SESSION_START - used - 2);
+        const block = '[master-suite directives]\n' + dirs.map((d) => `- [${d._scope}/${d.category}] ${d.text}`).join('\n');
+        notes.push(block.length > room ? `${block.slice(0, Math.max(0, room - 3))}...` : block);
+      }
+    } catch { /* ignore */ }
+  }
+  let payload = notes.join('\n\n');
+  if (payload.length > MAX_SESSION_START) payload = `${payload.slice(0, MAX_SESSION_START - 3)}...`;
+  out('SessionStart', payload, norm.isAgy);
+}
+
+function preInvocation(input) {
+  const norm = normalizeInput(input);
+  const pending = consumeAgyPending(norm.sid);
+  out('PreInvocation', pending, true);
 }
 
 const PRE_SECRET_PATTERNS = [
@@ -534,28 +759,41 @@ const PRE_SECRET_PATTERNS = [
 ];
 
 function pre(input) {
-  const ti = input.tool_input || {};
-  const filePath = String(ti.file_path || ti.path || '');
+  const norm = normalizeInput(input);
+  const filePath = String(norm.filePath || '');
   const base = path.basename(filePath).toLowerCase();
-  if (/\.test\.|\.spec\.|fixture|example|default/i.test(filePath)) return;
-  const payload = [ti.content, ti.new_string, ti.replacement].filter((x) => typeof x === 'string').join('\n');
-  if (!payload) return;
+  if (/\.test\.|\.spec\.|fixture|example|default/i.test(filePath)) {
+    if (norm.isAgy) process.stdout.write('{}');
+    return;
+  }
+  const payload = norm.writePayload;
+  if (!payload) {
+    if (norm.isAgy) process.stdout.write('{}');
+    return;
+  }
   for (const p of PRE_SECRET_PATTERNS) {
     if (p.re.test(payload) && base !== '.env') {
-      process.stderr.write(`[master-suite PreToolUse] ENGELLENDİ: ${filePath || 'dosya'} içine ${p.name} yazımı engellendi. Sırları yalnız .env dosyasına koyun.\n`);
+      const reason = `[master-suite PreToolUse] ENGELLENDİ: ${filePath || 'dosya'} içine ${p.name} yazımı engellendi. Sırları yalnız .env dosyasına koyun.`;
+      if (norm.isAgy) {
+        process.stdout.write(JSON.stringify({ decision: 'deny', reason }));
+        return;
+      }
+      process.stderr.write(`${reason}\n`);
       process.exit(2);
     }
   }
+  if (norm.isAgy) process.stdout.write('{}');
 }
 
-function main() {
+async function main() {
   const mode = process.argv[2];
   const input = readStdin();
   try {
     if (mode === 'pre') pre(input);
     else if (mode === 'post') post(input);
     else if (mode === 'session-start') sessionStart(input);
-    else if (mode === 'pre-compact') preCompact(input);
+    else if (mode === 'pre-invocation') preInvocation(input);
+    else if (mode === 'pre-compact') await preCompact(input);
   } catch { /* hooks must never break the session */ }
 }
 

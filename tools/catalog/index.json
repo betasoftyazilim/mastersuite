@@ -4,7 +4,7 @@
   "categories": {
     "orchestration": {
       "purpose": "Task routing, project memory, plans and suite lifecycle.",
-      "tools": ["route.js", "project.js", "suite.js", "validate.js"]
+      "tools": ["route.js", "project.js", "suite.js", "validate.js", "brain/", "brain_command.js", "brain_handoff.js", "brain_gap.js", "brain_evolve.js", "memory_hygiene.js", "memory_report.js"]
     },
     "quality-security": {
       "purpose": "Verification, tests, audits, encoding, static security and external linters, including API/IaC/.NET contracts.",
@@ -32,7 +32,7 @@
     },
     "integration": {
       "purpose": "Claude hook, MCP transport, MCP modules and local E2E server helper.",
-      "tools": ["hook.js", "mcp_server.js", "mcp/", "with_server.py"]
+      "tools": ["hook.js", "sync_host_config.js", "mcp_server.js", "mcp/", "with_server.py"]
     },
     "shared-runtime": {
       "purpose": "Internal reusable code; not direct user entry points.",

@@ -1,6 +1,6 @@
 ---
 name: mcp
-description: "Model Context Protocol (MCP) engineering hub and all bundled MCP tool folders (GitHub, Brave Search, Database, Cloudflare/AWS, Slack/Notion, OpenRouter, REA, Playwright, Agent Browser, ast-grep, Context7, Repomix)."
+description: "Model Context Protocol (MCP) engineering hub and all bundled MCP tool folders (GitHub, Brave Search, Database, Cloudflare/AWS, Slack/Notion, OpenRouter, REA, Playwright, Agent Browser, Obscura, ast-grep, Context7, Repomix)."
 command: "/mcp"
 rules:
   - "rules/code/typescript.md"
@@ -19,6 +19,7 @@ Follow JSON-RPC 2.0 specification, strict schema typing, and clean stdio/SSE tra
 
 ## MCP Folders (`mcp/<name>/`)
 - [agent-browser/agent-browser.md](agent-browser/agent-browser.md) — `agent_browser_*` browser snapshots & smoke checks
+- [obscura/obscura.md](obscura/obscura.md) — `obscura_*` lightweight V8 headless render, smoke & local CDP server
 - [ast-grep/ast-grep.md](ast-grep/ast-grep.md) — `ast_grep_search` structural AST search & rewrite
 - [brave-search/brave-search.md](brave-search/brave-search.md) — `web_search` (Brave Search, Tavily, DuckDuckGo)
 - [cloudflare-aws/cloudflare-aws.md](cloudflare-aws/cloudflare-aws.md) — `cloud_ops` (Cloudflare API v4 & AWS CLI)

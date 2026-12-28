@@ -148,7 +148,7 @@ function validateOrchestration() {
       const txt = fs.readFileSync(f, 'utf8');
       for (const m of txt.matchAll(/`([a-z][a-z0-9]+_[a-z0-9_]+)`/g)) {
         const name = m[1];
-        if (/^(?:db|web|github|workspace|cloud|openrouter|rea|ast_grep|repomix|context7|skills|agent_browser)_/.test(name) && !name.endsWith('_') && !exportedTools.has(name)) {
+        if (/^(?:db|web|github|workspace|cloud|openrouter|rea|ast_grep|repomix|context7|skills|agent_browser|obscura)_/.test(name) && !name.endsWith('_') && !exportedTools.has(name)) {
           r.fail('orch.mcp.tool', `${path.relative(ROOT, f).replace(/\\/g, '/')}: documents unknown MCP tool "${name}"`);
           brokenMcpRefs++;
         }

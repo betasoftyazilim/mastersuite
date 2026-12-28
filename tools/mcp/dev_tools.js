@@ -165,6 +165,13 @@ const tools = [
       query: str('Topic or API question (e.g. "useState", "middleware", "modal")'),
     }, ['library', 'query']),
     handler: async (a) => {
+      const cacheKey = `context7:${String(a.library || '').toLowerCase()}:${String(a.query || '').toLowerCase().slice(0, 120)}`;
+      try {
+        const cached = require('../brain/m3-memory/memory_logger').getResearchCache(cacheKey);
+        if (cached && cached.hit && cached.row) {
+          return text(truncate(`[research_cache HIT]\n${cached.row.summary}`));
+        }
+      } catch { /* non-fatal */ }
       try {
         const searchUrl = `https://context7.com/api/v2/libs/search?libraryName=${encodeURIComponent(a.library)}&query=${encodeURIComponent(a.query)}`;
         const sRes = await fetch(searchUrl, { signal: AbortSignal.timeout(15000) });
@@ -177,7 +184,19 @@ const tools = [
         const cRes = await fetch(ctxUrl, { signal: AbortSignal.timeout(20000) });
         if (!cRes.ok) return fail(`Context7 doküman hatası: HTTP ${cRes.status}`);
         const body = await cRes.text();
-        return text(truncate(`Kaynak: ${first.title || first.id} (${first.id})\n\n${body}`));
+        const outText = `Kaynak: ${first.title || first.id} (${first.id})\n\n${body}`;
+        try {
+          const logger = require('../brain/m3-memory/memory_logger');
+          logger.setResearchCache({ cacheKey, source: 'context7', query: `${a.library} ${a.query}`, summary: outText.slice(0, 2200), ttlHours: 168 });
+          logger.logResearch({
+            projectSlug: path.basename(process.cwd()).toLowerCase(),
+            topic: `${a.library}: ${a.query}`,
+            kind: 'library-doc',
+            sources: String(first.id),
+            summary: outText.slice(0, 1200),
+          });
+        } catch { /* non-fatal */ }
+        return text(truncate(outText));
       } catch (err) {
         return fail(`Context7 isteği başarısız: ${err.message}`);
       }

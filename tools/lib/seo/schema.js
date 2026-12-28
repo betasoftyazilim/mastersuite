@@ -21,10 +21,10 @@ const name = 'schema';
 const scope = 'page';
 
 const LOCAL_BUSINESS = new Set(['LocalBusiness', 'Restaurant', 'Store', 'Hotel', 'FoodEstablishment', 'MedicalBusiness', 'ProfessionalService', 'HealthAndBeautyBusiness', 'AutomotiveBusiness', 'Dentist', 'LegalService', 'RealEstateAgent', 'TravelAgency', 'HomeAndConstructionBusiness', 'FinancialService', 'LodgingBusiness', 'EntertainmentBusiness', 'SportsActivityLocation', 'Physician', 'Hospital', 'Pharmacy', 'Bakery', 'CafeOrCoffeeShop', 'BarOrPub']);
-const ORG_ALIASES = new Set(['Corporation', 'NGO', 'OnlineStore', 'EducationalOrganization', 'GovernmentOrganization', 'SportsOrganization']);
-const ARTICLE_ALIASES = new Set(['TechArticle', 'Report', 'ScholarlyArticle']);
+const ORG_ALIASES = new Set(['Corporation', 'NGO', 'OnlineStore', 'EducationalOrganization', 'GovernmentOrganization', 'SportsOrganization', 'NewsMediaOrganization']);
+const ARTICLE_ALIASES = new Set(['TechArticle', 'Report', 'ScholarlyArticle', 'ReportageNewsArticle', 'OpinionNewsArticle', 'AnalysisNewsArticle', 'BackgroundNewsArticle', 'ReviewNewsArticle']);
 const SOFTWARE_ALIASES = new Set(['MobileApplication', 'WebApplication']);
-const ENTITY_TYPES = new Set(['Organization', 'Person', 'WebSite', 'LocalBusiness', 'Corporation']);
+const ENTITY_TYPES = new Set(['Organization', 'Person', 'WebSite', 'LocalBusiness', 'Corporation', 'NewsMediaOrganization']);
 
 // must    = property Google lists as required for the rich result  -> FAIL when missing
 // project = project-mandated, not required by Google                -> WARN "(proje kuralı)"

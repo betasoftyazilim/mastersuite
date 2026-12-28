@@ -387,6 +387,42 @@ function route({ task = '', paths = [], project = null } = {}) {
   const swarmRecommended = complexityScore >= 5 || nonMeta.length >= 2 || paths.length >= 4;
   const parallelRoles = [...new Set([leadId, ...supportIds].filter(Boolean))];
 
+  // Engine 1 <-> Engine 3 + Command Brain bridge: attach top <=3 lessons & <=3 directives (cache-stable order, zero seed side effects)
+  let lessons = [];
+  let directives = [];
+  try {
+    const brain = require('./brain');
+    lessons = brain.selectLessonsForContext({
+      domain: primary || '',
+      domains: domainIds,
+      query: task,
+      projectDir: project || process.cwd(),
+      limit: 3,
+      noSeed: true,
+    }).map((x) => ({
+      id: x.lesson.id,
+      category: x.lesson.category,
+      scope: x.lesson._scope || 'global',
+      symptom: x.lesson.symptom,
+      fix: x.lesson.fix,
+    }));
+    directives = brain.selectDirectivesForContext({
+      domains: domainIds,
+      query: task,
+      projectDir: project || process.cwd(),
+      limit: 3,
+    }).map((d) => ({
+      id: d.id,
+      scope: d._scope,
+      category: d.category,
+      text: d.text,
+    }));
+  } catch { /* optional memory lookup must never break routing */ }
+
+  const gapHint = confidence === 'low' && task.trim().length >= 6 && intent.id !== 'status'
+    ? `node tools/brain_gap.js --check "${task.trim().replace(/"/g, '').slice(0, 60)}"`
+    : null;
+
   return {
     task: task.trim().slice(0, 160),
     intent: { id: intent.id, title: intent.title, hits: top.score > 0 ? top.hits : [], confidence },
@@ -411,7 +447,10 @@ function route({ task = '', paths = [], project = null } = {}) {
     tokenMode: intent.tokenMode,
     crossRules: crossRules.map((r) => ({ condition: r.condition, action: r.action })),
     gates: o.qualityGates.map((g) => g.id),
-    profileUsed: Boolean(profile)
+    profileUsed: Boolean(profile),
+    directives,
+    lessons,
+    gapHint
   };
 }
 
@@ -436,7 +475,20 @@ function renderCard(c) {
   for (const r of c.crossRules) L.push(`Cross: ${r.action.length > 170 ? r.action.slice(0, r.action.lastIndexOf(';', 170) > 60 ? r.action.lastIndexOf(';', 170) : 170) + ' ...' : r.action}`);
   L.push(`Gates: ${c.gates.join(', ')} | mode=${c.tokenMode}`);
   if (c.complexity && c.complexity.swarmRecommended) L.push(`Swarm: recommended (score=${c.complexity.score}/10, roles=${c.complexity.parallelRoles.join('+') || 'lead'})`);
-  if (c.intent.confidence === 'low') L.push('Note: low confidence - state the intent in one line and proceed with the lead above.');
+  if (Array.isArray(c.directives) && c.directives.length) {
+    const dCap = Math.max(0, Math.min(2, o.tokenPolicy.caps.cardLines - L.length - 1));
+    for (const d of c.directives.slice(0, dCap)) {
+      L.push(`Directive [${d.scope}/${d.category}]: ${String(d.text || '').slice(0, 95)}`);
+    }
+  }
+  if (Array.isArray(c.lessons) && c.lessons.length) {
+    const cap = Math.max(0, o.tokenPolicy.caps.cardLines - L.length - (c.gapHint || c.intent.confidence === 'low' ? 1 : 0));
+    const shown = c.lessons.slice(0, Math.min(3, cap));
+    for (const l of shown) {
+      L.push(`Lesson [${l.category}${l.scope === 'project' ? '·proj' : ''}]: ${String(l.symptom || '').slice(0, 60)} -> ${String(l.fix || '').slice(0, 80)}`);
+    }
+  }
+  if (c.intent.confidence === 'low') L.push(`Note: low confidence - state intent in one line${c.gapHint ? `; check skill gap: ${c.gapHint}` : ''}.`);
   return L.slice(0, o.tokenPolicy.caps.cardLines).join('\n');
 }
 

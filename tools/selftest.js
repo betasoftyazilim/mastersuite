@@ -65,7 +65,11 @@ function hookTests(check) {
   fs.writeFileSync(path.join(T, 'c.php'), 'ok\n');
 
   const run = (mode, payload, raw) => {
-    const r = require('child_process').spawnSync(process.execPath, [HOOK, mode], { input: raw !== undefined ? raw : JSON.stringify(payload), encoding: 'utf8', env: { ...process.env } });
+    const r = require('child_process').spawnSync(process.execPath, [HOOK, mode], {
+      input: raw !== undefined ? raw : JSON.stringify(payload),
+      encoding: 'utf8',
+      env: { ...process.env, MASTER_SUITE_HOME: path.join(T, '.ms-home'), MASTER_SUITE_AUTO_SYNC: '0', MASTER_SUITE_AUTO_UPDATE: '0' },
+    });
     let json = null; try { json = JSON.parse(r.stdout); } catch { /* sessiz */ }
     return { code: r.status, out: r.stdout, ctx: json ? json.hookSpecificOutput.additionalContext : '', event: json && json.hookSpecificOutput.hookEventName, err: r.stderr };
   };
@@ -188,7 +192,7 @@ const web = http.createServer((req, res) => {
   try {
   console.log('== yönlendirme ve proje hafızası ==');
   let r = await call('route_task', { task: 'PHP login sayfasındaki hatayı düzelt' });
-  check('route_task fix-bug + developer', r.txt.includes('intent=fix-bug') && /Lead: (master-suite:)?developer\b/.test(r.txt) && r.txt.includes('rules/code/php.md'), r.txt);
+  check('route_task fix-bug + developer', r.txt.includes('intent=fix-bug') && /Lead: (master-suite:(?:[a-z-]+:)?)?developer\b/.test(r.txt) && r.txt.includes('rules/code/php.md'), r.txt);
   check('route_task kartı kısa (<= 22 satır, < 1800 karakter)', r.txt.split('\n').length <= 22 && r.txt.length < 1800, r.txt.length);
   r = await call('route_task', { task: 'seo taraması yap https://example.com' });
   check('route_task seo-audit + seo-expert, URL devops tetiklemez', r.txt.includes('intent=seo-audit') && r.txt.includes('seo-expert') && !r.txt.includes('devops'), r.txt);

@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — 2026-12-28
+- Added Command Brain (`tools/brain_command.js`) and shared memory core (`tools/lib/brain.js`): unified `0->6` pipeline (`M0` Min-Token Gate, `M1` Router, `M2` Hook + `H7` Architecture Gate, `M3` Memory & Directives, `M4` Research/Approval, `M5` Hygiene, `M6` Observability/Portability)
+- Added single MCP gateway `command_brain` (`tools/mcp/learn_tools.js`) with modes `run | pulse | directive | directives | downvote | archive | handoff`
+- Added `tools/brain/` modular folder tree (`m0-token-handoff/`, `m1-router/`, `m2-hook-arch/`, `m3-memory/`, `m4-evolve/`, `m5-hygiene/`, `m6-observability/`) keeping root CLI paths stable
+- Added `tools/brain/m0-token-handoff/rollover.js` (`>=10` `auto-handoff` consolidation into verified `master-ozet.md` -> grouped `CreateConversation` -> automatic JSON+MD backup -> `UpdateConversation` archive default or `DeleteConversation` with `--confirm-delete`)
+- Added hybrid sub-context policy (`preferSubcontext` in `M0`) and `conversationGroupId` grouping in `tools/brain_handoff.js` / `rollover.js`; fixed empty `apiUrl: ''` fallback bug (`!== undefined`)
+- Added Phase-0 Project-Start Gate (`evaluateProjectDiscoveryGate()` in `tools/brain_command.js`): detects new/large projects (`ask-discovery` -> `docs/arge.md` -> `await-project-start` -> `execute`) without false positives on small fixes
+- Added full autonomous brain modules (Gaps 1-8): native `plan-project` Turkish kickoff keywords (`schema/orchestration.json`), `tools/brain/dispatch.js`, `tools/brain/m4-evolve/project_bootstrap.js`, `tools/brain/m2-hook-arch/verify_matrix.js` (runtime checks + snapshot checkpoints), `tools/brain/m5-hygiene/resolve_conflict.js`, `tools/brain/m6-observability/roi_report.js`, `tools/brain/m6-observability/schema_feed.js`, `applyBudget()` (`output-filter.js`), `findGlobalLeakRisk()` (`brain.js` + `learn_tools.js` PII guard), and `recommendedModel`/`outputBudgetChars`/proxy `%` (`brain_command.js`)
+- Added `tools/brain/m4-evolve/skill_deficiency.js` (`decision: 'upgrade-skill'`): detects user complaints of half-done/skipped work by an existing skill (with question false-positive guards), plans research (`context7`/web) + `CB3` approval targeting the existing skill path, and queues upgrades for `brain_evolve.js --verify`
+- Added `tools/brain/m2-hook-arch/structure_check.js` enforcing fixed project priorities (`1. Tasarım`, `2. Güvenlik`, `3. Derli Toplu Klasör Ağacı`) and warning on flat-pile themes/folders automatically
+- Added `tools/brain/m6-observability/result_gate.js` post-result control gate (`accepted` -> deliver | `retry` -> loop back to `CB2`, max 3 | `escalate` -> ask owner), upgraded with `evidenceVerified` (6th required check) and `independentQa` (`authorRole !== verifierRole`)
+- Added `tools/brain/m4-evolve/skill_index.js` persistent inverted skill index (`~/.master-suite/skill-index.json`) and overlap/collision detector wired into `tools/brain_gap.js`
+- Added `tools/brain/m3-memory/brain_db.js` (11-table `node:sqlite` + `FTS5` + `WAL` database at `~/.master-suite/brain.db`, storing metadata-only index for `skills/rules/agents` without full `.md` bodies) and real-time `tools/brain/m3-memory/memory_logger.js` wired into `brain.js`, `brain_command.js`, `brain_handoff.js`, `rollover.js`, `result_gate.js`, `project_bootstrap.js`, and `skill_deficiency.js`
+- Added `tools/brain/m3-memory/task_queue.js` non-blocking instruction queue (now backed by `brain.db` `task_queue` table with JSON fallback) and upgraded `brain.db` schema to `v3` (`16` tables: `schema_meta`, `task_queue`, `error_fingerprints`, `checkpoints_log`, and `skill_incidents` tracking `half-done | directive-violation | missing | upgrade` across `skill_deficiency.js`, `brain_command.js`, `brain_gap.js`, and `brain_evolve.js`)
+- Wired the 4 remaining live `brain.db` writers: `project_instructions` (`brain.js` + `brain_db.js --sync`), `error_fingerprints` (`hook.js`), `architecture_decisions` (`project_bootstrap.js` + `brain_db.js --sync` / `--adr`), and `context_summaries` (`brain_handoff.js`)
+- Upgraded `brain.db` schema to `v4` (`21` tables + `4` `FTS5`): added `token_history` (`token_telemetry.js`), `verification_runs` (`common.js emit()`), `file_hotspots` (`hook.js`), `research_cache` (`TTL` cache in `context7_docs`/`web_search`), and `research_logs` + `research_fts` (Araştırma Kayıtları in `context7_docs`, `web_search`, `project_bootstrap.js`, and `brain_db.js --sync/--research`)
+- Added `tools/brain_handoff.js` (lossless new-context handoff via `ConversationService/CreateConversation` with `O_EXCL` single-tab lock, `>=60%` `M0` threshold and `PreCompact` auto-handoff hook)
+- Added `tools/brain_gap.js`, `tools/brain_evolve.js`, `tools/memory_hygiene.js`, `tools/memory_report.js` (`--html`, `--export`, `--import`) and `tools/tests/memory-brain.test.js`
+- Updated `tools/hook.js` (`SessionStart` directives, global+project lessons with domain aliases, single-error `[BRAIN LEARN]` signal) and `tools/lib/orchestration.js` (card directives/lessons/gapHint)
+
 ## 3.2.73 — 2026-12-24
 - Updated README.md
 

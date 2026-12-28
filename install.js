@@ -25,33 +25,30 @@ function buildEnv() {
   };
 }
 
-function registerAntigravity() {
-  const cfgPath = path.join(os.homedir(), '.gemini', 'config', 'mcp_config.json');
-  fs.mkdirSync(path.dirname(cfgPath), { recursive: true });
-  let cfg = { mcpServers: {} };
-  if (fs.existsSync(cfgPath)) {
-    try { cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, '')); } catch { /* reset */ }
-  }
-  if (!cfg.mcpServers || typeof cfg.mcpServers !== 'object') cfg.mcpServers = {};
-  cfg.mcpServers['master-suite'] = {
-    command: 'node',
-    args: [SERVER],
-    env: buildEnv(),
-  };
-  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n', 'utf8');
-  console.log(`REGISTERED_ANTIGRAVITY: ${cfgPath}`);
+function registerAntigravity(force = true) {
+  const hostSync = require(path.join(ROOT, 'tools', 'brain', 'm2-hook-arch', 'host_sync.js'));
+  const res = hostSync.syncHostConfig({ pluginRoot: ROOT, apply: true, force, syncCopies: true, trigger: 'install' });
+  console.log(`REGISTERED_ANTIGRAVITY: status=${res.status} repaired=[${res.repaired.join(',')}]`);
+  return res;
 }
 
 function main() {
-  const dry = process.argv.includes('--print');
-  if (!dry) registerAntigravity();
-  else {
+  if (process.argv.includes('--print')) {
     console.log(JSON.stringify({
       mcpServers: {
         'master-suite': { command: 'node', args: [SERVER], env: buildEnv() },
       },
     }, null, 2));
+    return;
   }
+  if (process.argv.includes('--check')) {
+    const hostSync = require(path.join(ROOT, 'tools', 'brain', 'm2-hook-arch', 'host_sync.js'));
+    const res = hostSync.syncHostConfig({ pluginRoot: ROOT, apply: false, trigger: 'install-check' });
+    console.log(`CHECK_ANTIGRAVITY: status=${res.status} drifted=[${res.drifted.join(',')}]`);
+    process.exit(res.ok ? 0 : 1);
+  }
+  const res = registerAntigravity(true);
+  process.exit(res.ok ? 0 : 1);
 }
 
 main();

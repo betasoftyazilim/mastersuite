@@ -45,6 +45,7 @@ const USAGE = `Kullanım:
      readability        : İçerik okunabilirlik skoru, cümle karmaşıklığı ve UX analizi
      keywords           : N-Gram anahtar kelime yoğunluğu ve aşırı optimizasyon tespiti
      geo_aeo            : Generative Engine (GEO) & Answer Engine Optimization (AEO) denetimi
+     discover           : Google Discover & Google Haberler (News) uyumluluk ve WebSub denetimi
 
 Seçenekler:
   --json                 : Çıktıyı JSON formatında verir
@@ -175,6 +176,12 @@ async function main() {
       case 'aeo':
       case 'geo':
         rep = await tools.geo_aeo.auditGeoAeo(subOrTarget);
+        break;
+
+      case 'discover':
+      case 'discover_news':
+      case 'news':
+        rep = await tools.discover_news.auditDiscoverNews(subOrTarget);
         break;
 
       case 'ping':

@@ -32,6 +32,7 @@ const topic_cluster = require('./topic_cluster');
 const serp_score_booster = require('./serp_score_booster');
 const dwell_time_optimizer = require('./dwell_time_optimizer');
 const entity_graph = require('./entity_graph');
+const discover_news = require('./discover_news');
 
 module.exports = {
   advertools,
@@ -61,5 +62,6 @@ module.exports = {
   topic_cluster,
   serp_score_booster,
   dwell_time_optimizer,
-  entity_graph
+  entity_graph,
+  discover_news
 };

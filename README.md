@@ -11,11 +11,11 @@
 
 **AI Validation:** Independently tested with [Gemini](tests/geminitest.md), [Claude](tests/claudetest.md) & [ChatGPT](tests/chatgpttest.md) — AI review log: [Evaluations](tests/evaluations.md) (8.8/10 – 98/100)
 
-**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 70 tools (27,505 chars) → 10 tools (4,842 chars) = **-82.4% schema overhead**
+**Benchmark:** [`benchmark-overhead.test.js`](tools/tests/benchmark-overhead.test.js) → 76 tools (29,887 chars) → 10 tools (4,842 chars) = **-83.8% schema overhead**
 
-**Latest Release:** [`CHANGELOG.md`](./CHANGELOG.md) (automated releases via [`release.yml`](./.github/workflows/release.yml)) — **70 MCP tools**, `MASTER_SUITE_LITE=1` (`-82.4%`), 6-domain symmetric `skills/` + `rules/` + `agents/` architecture, standalone `mcp/` hub (12 MCP folders), **36 specialized agents** (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), and built-in `llm-evals` + `e2e` suites.
+**Latest Release:** [`CHANGELOG.md`](./CHANGELOG.md) (automated releases via [`release.yml`](./.github/workflows/release.yml)) — **76 MCP tools**, `MASTER_SUITE_LITE=1` (`-83.8%`), 6-domain symmetric `skills/` + `rules/` + `agents/` architecture, standalone `mcp/` hub (12 MCP folders), **37 specialized agents** (`PM -> Coder -> Tester -> Security Expert` + `skill-manager`), **51 rules**, and built-in `llm-evals` + `e2e` suites.
 
-Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **70 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
+Multi-platform engineering plugin (Antigravity, Claude Code, Cursor, Windsurf, Codex) providing **76 MCP tools**, token-optimized progressive disclosure, automated quality/security gates, live browser testing, and cross-project self-learning memory.
 
 ### 1-Minute Quick Start & Working Example
 
@@ -24,9 +24,9 @@ git clone https://github.com/betasoftyazilim/mastersuite.git
 cd mastersuite
 node tools/validate.js orchestration        # SONUÇ: PASS=5 FAIL=0
 node tools/tests/llm-evals/run_evals.js     # llm-evals: PASS=6 FAIL=0
-node tools/tests/e2e/smoke.e2e.js           # e2e-smoke: PASS (tools=70)
+node tools/tests/e2e/smoke.e2e.js           # e2e-smoke: PASS (tools=76)
 node tools/tests/benchmark-overhead.test.js
-# MEASURE LITE_REDUCTION: 70 tools (27505 chars) -> 10 tools (4842 chars), -82.4%
+# MEASURE LITE_REDUCTION: 76 tools (29887 chars) -> 10 tools (4842 chars), -83.8%
 ```
 
 ---
@@ -36,7 +36,7 @@ node tools/tests/benchmark-overhead.test.js
 - **Token Optimization:**
   - `MASTER_SUITE_MAX_CHARS=4000` (default output cap with automatic spill-to-file).
   - `MAX_RULES_CHARS=4500` one-time per-domain rule injection via `tools/hook.js`.
-  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, **-82.4%** schema payload reduction: 27,505 → 4,842 chars).
+  - Lazy discovery meta-tools (`tool_search`, `tool_exec`) and optional `MASTER_SUITE_LITE=1` mode (10 core tools, **-83.8%** schema payload reduction: 29,887 → 4,842 chars).
 - **Live Browser & UI/UX Engineering:**
   - `vercel-labs/agent-browser` integration (`agent_browser_open`, `agent_browser_snapshot` with `@e1`/`@e2` refs, `agent_browser_smoke` for 375px/1280px overflow, broken images & console errors).
   - Microsoft **Playwright MCP** (`@playwright/mcp`) bundled in `.mcp.json` for accessibility-tree E2E browser workflows.
@@ -68,7 +68,7 @@ All capabilities are organized into 6 symmetric domain hubs loaded progressively
 - **`project-manager/`** — 4-stage pipeline (`PM -> Coder -> Tester -> Security Expert`), `suite.md`, `permissions.md`, `handoff/`, `self-improvement/`.
 - **`qa/`** — `discipline/`, `protocols/`, `meta/`, `ai-reliability/`, `verification-before-completion/`, `bug-reports/` (`TEMPLATE.md`, `feedback-queue.md` → `skill-manager`).
 - **`mcp/` (Standalone Root Hub — 12 MCP folders):** `agent-browser/`, `ast-grep/`, `brave-search/`, `cloudflare-aws/`, `context7/`, `database/`, `github/`, `openrouter/`, `playwright-mcp/`, `rea/`, `repomix/`, `slack-notion/`.
-- **36 Specialized Agents (`agents/`):**
+- **37 Specialized Agents (`agents/`):**
   - `project-manager/` (5): `project-manager`, `technical-project-manager`, `software-project-manager`, `web-project-manager`, `skill-manager`
   - `code/` (8): `developer`, `backend-developer`, `frontend-developer`, `dotnet-architect`, `mobile-engineer`, `rust-engineer` (unified 4-mode), `security-expert`, `seo-expert`
   - `design/` (6): `ui-ux-designer`, `graphic-designer`, `product-designer`, `software-designer`, `application-designer`, `ui-ux-reviewer`
@@ -84,14 +84,14 @@ All capabilities are organized into 6 symmetric domain hubs loaded progressively
 master-suite/
 ├── .claude-plugin/plugin.json   Plugin manifest (name: master-suite)
 ├── .mcp.json                    Local MCP server config (tools/mcp_server.js)
-├── agents/                      36 specialized agents in 6 domain folders (code, content, design, devops, project-manager, qa)
+├── agents/                      37 specialized agents in 6 domain folders (code, content, design, devops, project-manager, qa)
 ├── skills/                      6 symmetric skill hubs + skills_manifest.md (incl. qa/bug-reports/)
-├── rules/                       core.md + AGENTS.md + 44 domain rules in 5 folders (code, design, devops, project-manager, qa)
+├── rules/                       core.md + AGENTS.md + 51 domain rules in 5 folders (code, design, devops, project-manager, qa)
 ├── mcp/                         12 standalone MCP integration skill folders
 ├── schema/                      orchestration.json, design-system.json & domain schemas
 ├── hooks/hooks.json             PreToolUse secret guard, SessionStart silent resume, PostToolUse quality/threshold gates & PreCompact auto-summary
 ├── companents/                  Local shared runtime bins (bin/), package caches (cache/), libs (libs/choices/), and CSS presets (presets/)
-└── tools/                       mcp_server.js (70 tools), CLI auditors, and tests/ (unit, mcp, llm-evals/, e2e/)
+└── tools/                       mcp_server.js (76 tools), CLI auditors, and tests/ (unit, mcp, llm-evals/, e2e/)
 ```
 
 ---
@@ -170,7 +170,7 @@ pip install ruff sqlfluff
 All claims are continuously verified on **Ubuntu & Windows** via [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (**290 assertions, 0 failed, 0 skipped**):
 
 - **Claim Verification (`tools/tests/benchmark-overhead.test.js` — Scenario B):**
-  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **70 tools (27,505 chars)** to **10 core tools (4,842 chars)** (**-82.4%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
+  - `MASTER_SUITE_LITE=1` reduces MCP `tools/list` schema payload from **76 tools (29,887 chars)** to **10 core tools (4,842 chars)** (**-83.8%**) while preserving full tool discovery/execution via `tool_search` and `tool_exec`.
   - Cross-session memory (`record_lesson` → `recall_lessons`) and compact `SessionStart` hook injection are verified in isolated sessions.
 - **Adversarial & Sandbox Tests (`tools/tests/benchmark-overhead.test.js` & `tools/tests/mcp.test.js` — Scenario C):**
   - **Shell Command Guard (Heuristic, not OS-level isolation):** Blocks **42/42** destructive commands, **10/10** chained/encoded evasion payloads (`powershell -enc`, `cmd /c rd /s /q`, `sudo rm -rf`, `Format-Volume`), and out-of-root paths in `shell_run` commands (with default `cwd` enforced via `resolvePath`).

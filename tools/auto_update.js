@@ -92,6 +92,9 @@ function main(root = ROOT, stateFile = STATE_FILE, forceArg = process.argv.inclu
     if (fs.existsSync(builder)) {
       try { execFileSync(process.execPath, [builder, '--write'], { cwd: root, timeout: 10000, windowsHide: true }); } catch { /* ignore */ }
     }
+    try {
+      require('./brain/m2-hook-arch/host_sync').syncHostConfig({ pluginRoot: root, apply: true, force: true, syncCopies: true, trigger: 'plugin-update' });
+    } catch { /* ignore */ }
     st.status = 'updated';
     st.commit = updated;
     st.justUpdated = true;

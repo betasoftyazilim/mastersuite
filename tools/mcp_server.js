@@ -34,6 +34,9 @@ if (process.env.MASTER_SUITE_AUTO_UPDATE !== '0' && fs.existsSync(AUTO_UPDATER))
     spawn(process.execPath, [AUTO_UPDATER], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   } catch { /* non-blocking */ }
 }
+try {
+  require('./brain/m2-hook-arch/host_sync').ensureSynced({ trigger: 'mcp-startup' });
+} catch { /* non-blocking; never pollute stdout */ }
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_CHARS = Number(process.env.MASTER_SUITE_MAX_CHARS) || 8000;
 const SPILL_DIR = path.join(os.tmpdir(), 'master-suite');
@@ -242,7 +245,7 @@ const BUILTIN = [
 const MODULE_HANDLERS = new Map();
 const MODULE_TOOLS = [];
 const CLEANUPS = [];
-for (const mod of ['fs_tools', 'shell_tools', 'web_tools', 'browser_tools', 'agent_browser_tools', 'dev_tools', 'integrations_tools', 'learn_tools']) {
+for (const mod of ['fs_tools', 'shell_tools', 'web_tools', 'browser_tools', 'agent_browser_tools', 'obscura_tools', 'dev_tools', 'integrations_tools', 'learn_tools']) {
   try {
     const m = require(path.join(TOOLS_DIR, 'mcp', mod));
     for (const t of m.tools) {
@@ -284,7 +287,7 @@ const LITE_CORE_NAMES = new Set(['route_task', 'plan_task', 'fs_read', 'fs_edit'
 const LITE_TOOLS = [...ALL_TOOLS, ...LITE_META_TOOLS.map(trimDef)].filter((t) => LITE_CORE_NAMES.has(t.name));
 const LISTED_TOOLS = process.env.MASTER_SUITE_LITE === '1' ? LITE_TOOLS : ALL_TOOLS;
 // tools that bound their own output (a max_chars/limit argument or a budgeted result) are not cut a second time
-const EXEMPT_FROM_COMPACT = new Set(['fs_read', 'fs_grep', 'fs_glob', 'fs_list', 'get_domain_guidance', 'shell_run', 'shell_output', 'web_fetch', 'browser_read_page', 'browser_get_text', 'browser_eval', 'browser_network']);
+const EXEMPT_FROM_COMPACT = new Set(['fs_read', 'fs_grep', 'fs_glob', 'fs_list', 'get_domain_guidance', 'shell_run', 'shell_output', 'web_fetch', 'browser_read_page', 'browser_get_text', 'browser_eval', 'browser_network', 'obscura_fetch']);
 
 async function handleToolCall(name, args, signal) {
   const schema = SCHEMA_BY_NAME.get(name);
