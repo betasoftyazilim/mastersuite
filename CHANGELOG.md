@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.76 — 2026-12-28
+- Updated README.md
+
 ## 3.2.75 — 2026-12-28
 - Updated .github/workflows/release.yml, README.md
 
