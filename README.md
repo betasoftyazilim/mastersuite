@@ -10,6 +10,8 @@
 [![Total Clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/betasoftyazilim/mastersuite/main/.github/stats/clones-badge.json&style=flat)](https://github.com/betasoftyazilim/mastersuite/graphs/traffic)
 [![Total Installs](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/betasoftyazilim/mastersuite/main/.github/stats/total-downloads-badge.json&style=flat)](https://github.com/betasoftyazilim/mastersuite/releases)
 [![Glama MCP Server](https://glama.ai/mcp/servers/betasoftyazilim/mastersuite/badges/score.svg)](https://glama.ai/mcp/servers/betasoftyazilim/mastersuite)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-betasoftyazilim-mastersuite-80843e14/badge.svg)](https://www.tensorblock.co/mcp/servers/github-betasoftyazilim-mastersuite-80843e14)
+
 
 **Showcase & Schema Explorer (TR / EN):** [betasoftyazilim.github.io/mastersuite](https://betasoftyazilim.github.io/mastersuite/) · **MCP Directory:** [Glama MCP Server](https://glama.ai/mcp/servers/betasoftyazilim/mastersuite) (browse tools, quality score & test online with [MCP Inspector](https://glama.ai/mcp/inspector))
 
